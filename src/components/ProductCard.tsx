@@ -1,0 +1,135 @@
+'use client';
+
+import Image from 'next/image';
+import Link from 'next/link';
+import { Heart, Eye, ShoppingCart, MessageCircle, ArrowLeftRight } from 'lucide-react';
+import { Product, formatLkr, buildWhatsAppOrderUrl } from '@/data/catalog';
+import { useStore } from '@/store/useStore';
+
+interface ProductCardProps {
+  product: Product;
+  onQuickView?: (product: Product) => void;
+}
+
+export function ProductCard({ product, onQuickView }: ProductCardProps) {
+  const { addToCart, toggleWishlist, wishlist, toggleCompare, compareIds } = useStore();
+  const isWishlisted = wishlist.includes(product.id);
+  const isCompared = compareIds.includes(product.id);
+
+  const waUrl = buildWhatsAppOrderUrl(
+    `Hello RD Computers, I would like to enquire about:\n• ${product.name}\n• Listed Price: ${formatLkr(product.priceLkr)}\nPlease confirm availability.`
+  );
+
+  return (
+    <div className="group bg-white border border-gray-200 rounded-xl overflow-hidden hover:border-[#D71920]/40 hover:shadow-lg transition-all duration-300 flex flex-col">
+      <div className="relative aspect-square bg-white p-4 overflow-hidden border-b border-gray-100">
+        <Link href={`/product/${product.slug}`} className="block w-full h-full relative">
+          <Image
+            src={product.image}
+            alt={product.name}
+            fill
+            sizes="(max-width: 640px) 50vw, (max-width: 1024px) 33vw, 25vw"
+            className="object-contain group-hover:scale-105 transition-transform duration-300"
+          />
+        </Link>
+
+        <div className="absolute top-2.5 left-2.5 flex flex-col gap-1">
+          {product.discountPercent && (
+            <span className="px-2 py-0.5 rounded bg-[#D71920] text-white text-[10px] font-bold">
+              -{product.discountPercent}% OFF
+            </span>
+          )}
+          {product.isChristmasOffer && (
+            <span className="px-2 py-0.5 rounded bg-[#FFB800] text-[#101114] text-[10px] font-bold">
+              XMAS OFFER
+            </span>
+          )}
+          {product.isDemo && (
+            <span className="px-2 py-0.5 rounded bg-gray-800 text-white text-[10px] font-semibold">
+              DEMO ITEM
+            </span>
+          )}
+        </div>
+
+        <div className="absolute top-2.5 right-2.5 flex flex-col gap-1.5">
+          <button
+            type="button"
+            onClick={() => toggleWishlist(product.id)}
+            aria-label="Toggle wishlist"
+            className={`w-8 h-8 rounded-full border flex items-center justify-center transition ${
+              isWishlisted ? 'bg-[#D71920] text-white border-[#D71920]' : 'bg-white text-gray-600 border-gray-200 hover:text-[#D71920]'
+            }`}
+          >
+            <Heart className="w-4 h-4" fill={isWishlisted ? 'currentColor' : 'none'} />
+          </button>
+          {onQuickView && (
+            <button
+              type="button"
+              onClick={() => onQuickView(product)}
+              aria-label="Quick view"
+              className="w-8 h-8 rounded-full bg-white text-gray-600 border border-gray-200 hover:text-[#101114] flex items-center justify-center transition"
+            >
+              <Eye className="w-4 h-4" />
+            </button>
+          )}
+          <button
+            type="button"
+            onClick={() => toggleCompare(product.id)}
+            aria-label="Compare product"
+            className={`w-8 h-8 rounded-full border flex items-center justify-center transition ${
+              isCompared ? 'bg-[#101114] text-white border-[#101114]' : 'bg-white text-gray-600 border-gray-200 hover:text-[#101114]'
+            }`}
+          >
+            <ArrowLeftRight className="w-3.5 h-3.5" />
+          </button>
+        </div>
+      </div>
+
+      <div className="p-3.5 flex-1 flex flex-col justify-between">
+        <div>
+          <div className="flex items-center justify-between text-[11px] text-gray-500 mb-1">
+            <span className="font-semibold uppercase tracking-wider">{product.brand}</span>
+            <span className={product.stockStatus === 'In Stock' ? 'text-emerald-600 font-semibold' : 'text-amber-600 font-semibold'}>
+              {product.stockStatus}
+            </span>
+          </div>
+          <Link href={`/product/${product.slug}`} className="font-heading font-bold text-sm text-[#101114] hover:text-[#D71920] line-clamp-2">
+            {product.name}
+          </Link>
+          <p className="text-xs text-gray-500 mt-1 line-clamp-2">{product.shortSpecs}</p>
+        </div>
+
+        <div className="mt-3 pt-3 border-t border-gray-100">
+          <div className="flex items-baseline gap-2 mb-2.5">
+            <span className="font-heading font-bold text-base text-[#D71920]">
+              {formatLkr(product.priceLkr)}
+            </span>
+            {product.originalPriceLkr && (
+              <span className="text-xs text-gray-400 line-through">
+                {formatLkr(product.originalPriceLkr)}
+              </span>
+            )}
+          </div>
+          <div className="grid grid-cols-5 gap-1.5">
+            <button
+              type="button"
+              onClick={() => addToCart(product, 1)}
+              className="col-span-4 py-2 px-2.5 rounded-lg bg-[#101114] hover:bg-[#D71920] text-white text-xs font-semibold flex items-center justify-center gap-1.5 transition"
+            >
+              <ShoppingCart className="w-3.5 h-3.5" /> Add to Cart
+            </button>
+            <a
+              href={waUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="WhatsApp enquiry"
+              className="col-span-1 py-2 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white flex items-center justify-center transition"
+            >
+              <MessageCircle className="w-4 h-4" />
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+}

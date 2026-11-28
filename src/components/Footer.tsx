@@ -1,0 +1,122 @@
+'use client';
+
+import Image from 'next/image';
+import Link from 'next/link';
+import { useState } from 'react';
+import { MapPin, Phone, Mail, Instagram, MessageCircle, Send } from 'lucide-react';
+import { BUSINESS_INFO, CATEGORIES } from '@/data/catalog';
+
+export function Footer() {
+  const [email, setEmail] = useState('');
+  const [subscribed, setSubscribed] = useState(false);
+
+  const handleSubscribe = (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!email.trim()) return;
+    setSubscribed(true);
+    setEmail('');
+  };
+
+  return (
+    <footer className="bg-[#101114] text-gray-300 pt-14 pb-8 border-t border-gray-800">
+      <div className="max-w-7xl mx-auto px-4 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10">
+        <div>
+          <div className="inline-block bg-white rounded-xl px-3.5 py-2 mb-4 shadow-sm">
+            <Image
+              src="/images/rd-logo.webp"
+              alt="RD Computers"
+              width={116}
+              height={58}
+              className="h-10 w-auto object-contain"
+            />
+          </div>
+          <p className="text-sm text-gray-400 leading-relaxed mb-4">
+            Your trusted Sri Lankan destination for brand-new & certified used laptops, custom gaming PCs, enterprise networking, CCTV and chip-level computer repairs.
+          </p>
+          <div className="space-y-2 text-xs">
+            <a href={BUSINESS_INFO.mapsUrl} target="_blank" rel="noopener noreferrer" className="flex items-start gap-2 hover:text-white">
+              <MapPin className="w-4 h-4 text-[#D71920] shrink-0 mt-0.5" />
+              <span>{BUSINESS_INFO.address}</span>
+            </a>
+            <a href={`tel:${BUSINESS_INFO.telephone.replace(/\s/g, '')}`} className="flex items-center gap-2 hover:text-white">
+              <Phone className="w-4 h-4 text-[#D71920]" /> {BUSINESS_INFO.telephone}
+            </a>
+            <a href={`mailto:${BUSINESS_INFO.email}`} className="flex items-center gap-2 hover:text-white">
+              <Mail className="w-4 h-4 text-[#D71920]" /> {BUSINESS_INFO.email}
+            </a>
+          </div>
+        </div>
+
+        <div>
+          <h3 className="font-heading font-bold text-white text-sm uppercase tracking-wider mb-4">Shop Categories</h3>
+          <ul className="space-y-2 text-sm">
+            {CATEGORIES.slice(0, 8).map((cat) => (
+              <li key={cat.slug}>
+                <Link href={`/category/${cat.slug}`} className="hover:text-[#FFB800] transition">
+                  {cat.name}
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </div>
+
+        <div>
+          <h3 className="font-heading font-bold text-white text-sm uppercase tracking-wider mb-4">Quick Links</h3>
+          <ul className="space-y-2 text-sm">
+            <li><Link href="/special-offers" className="hover:text-[#FFB800]">Christmas Special Offers</Link></li>
+            <li><Link href="/pc-builder" className="hover:text-[#FFB800]">Custom PC Builder</Link></li>
+            <li><Link href="/services" className="hover:text-[#FFB800]">Repair & CCTV Services</Link></li>
+            <li><Link href="/about" className="hover:text-[#FFB800]">About Us</Link></li>
+            <li><Link href="/warranty" className="hover:text-[#FFB800]">Warranty Information</Link></li>
+            <li><Link href="/privacy-policy" className="hover:text-[#FFB800]">Privacy Policy</Link></li>
+            <li><Link href="/terms" className="hover:text-[#FFB800]">Terms & Conditions</Link></li>
+          </ul>
+        </div>
+
+        <div>
+          <h3 className="font-heading font-bold text-white text-sm uppercase tracking-wider mb-4">Deals & Support</h3>
+          <p className="text-xs text-gray-400 mb-3">Subscribe for seasonal price drops and new stock alerts.</p>
+          <form onSubmit={handleSubscribe} className="flex gap-2 mb-4">
+            <input
+              type="email"
+              required
+              value={email}
+              onChange={(e) => setEmail(e.target.value)}
+              placeholder="Enter email address"
+              className="flex-1 px-3 py-2 rounded-lg bg-[#181A20] border border-gray-700 text-xs text-white focus:outline-none focus:border-[#D71920]"
+            />
+            <button type="submit" className="px-3 py-2 rounded-lg bg-[#D71920] text-white hover:bg-[#B01218]" aria-label="Subscribe">
+              <Send className="w-4 h-4" />
+            </button>
+          </form>
+          {subscribed && <p className="text-xs text-emerald-400 mb-3">Subscribed to RD Computers alerts!</p>}
+          <div className="flex items-center gap-3">
+            <a
+              href={BUSINESS_INFO.whatsapp}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg bg-emerald-600 text-white text-xs font-semibold hover:bg-emerald-700"
+            >
+              <MessageCircle className="w-4 h-4" /> WhatsApp Us
+            </a>
+            <a
+              href={BUSINESS_INFO.instagram}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg bg-[#181A20] border border-gray-700 text-white text-xs hover:border-[#D71920]"
+            >
+              <Instagram className="w-4 h-4" /> {BUSINESS_INFO.instagramHandle}
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <div className="max-w-7xl mx-auto px-4 mt-10 pt-6 border-t border-gray-800 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-gray-400">
+        <p>© 2026 RD Computers. All rights reserved.</p>
+        <p>
+          Designed & Developed by <span className="text-white font-semibold">{BUSINESS_INFO.developer}</span>.
+        </p>
+      </div>
+    </footer>
+  );
+}

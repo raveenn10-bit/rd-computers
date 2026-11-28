@@ -1,0 +1,58 @@
+import Image from 'next/image';
+import type { Metadata } from 'next';
+import { MessageCircle, CheckCircle2 } from 'lucide-react';
+import { SERVICES, buildWhatsAppOrderUrl } from '@/data/catalog';
+
+export const metadata: Metadata = {
+  title: 'IT, Computer Repair & CCTV Services',
+  description: 'Computer repairs, custom PC assembly, networking, CCTV installation & hardware upgrades in Minuwangoda.',
+};
+
+export default function ServicesPage() {
+  return (
+    <div className="max-w-7xl mx-auto px-4 py-10">
+      <div className="mb-8">
+        <span className="text-xs font-bold uppercase tracking-wider text-[#D71920]">Technical Excellence</span>
+        <h1 className="font-heading font-bold text-3xl text-[#101114]">Our Services</h1>
+        <p className="text-sm text-gray-600 mt-1">
+          Certified diagnostics, custom builds, structured networking & CCTV installations across Minuwangoda and Gampaha District.
+        </p>
+      </div>
+
+      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        {SERVICES.map((svc) => (
+          <div key={svc.id} className="bg-white border border-gray-200 rounded-2xl overflow-hidden shadow-sm flex flex-col">
+            <div className="relative h-48 bg-gray-100">
+              <Image src={svc.image} alt={svc.title} fill className="object-cover" />
+            </div>
+            <div className="p-6 flex-1 flex flex-col justify-between">
+              <div>
+                <span className="text-xs font-bold uppercase tracking-wider text-[#D71920]">{svc.turnaround}</span>
+                <h2 className="font-heading font-bold text-xl text-[#101114] mt-1">{svc.title}</h2>
+                <p className="text-xs text-gray-600 mt-2 leading-relaxed">{svc.description}</p>
+                <ul className="mt-4 space-y-1.5">
+                  {svc.features.map((f) => (
+                    <li key={f} className="flex items-center gap-2 text-xs text-gray-700">
+                      <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600 shrink-0" /> {f}
+                    </li>
+                  ))}
+                </ul>
+              </div>
+              <div className="mt-5 pt-4 border-t border-gray-100 flex items-center justify-between">
+                <span className="text-xs font-bold text-[#101114]">{svc.startingPrice}</span>
+                <a
+                  href={buildWhatsAppOrderUrl(`Hello RD Computers, I would like to book/enquire about: ${svc.title}`)}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="px-3.5 py-2 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold flex items-center gap-1.5"
+                >
+                  <MessageCircle className="w-3.5 h-3.5" /> Book via WhatsApp
+                </a>
+              </div>
+            </div>
+          </div>
+        ))}
+      </div>
+    </div>
+  );
+}
