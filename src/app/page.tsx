@@ -8,6 +8,7 @@ import { HeroSlider } from '@/components/HeroSlider';
 import { ProductCard } from '@/components/ProductCard';
 import { QuickViewModal } from '@/components/QuickViewModal';
 import { CustomPCBuilder } from '@/components/CustomPCBuilder';
+import { ChristmasScene3D } from '@/components/christmas/ChristmasScene3D';
 import { BRANDS, CATEGORIES, PRODUCTS, SERVICES, Product } from '@/data/catalog';
 
 const PROMO_BANNERS = [
@@ -27,10 +28,12 @@ export default function HomePage() {
 
   return (
     <div>
-      <HeroSlider />
+      <div data-fx="hero-out" className="overflow-hidden">
+        <HeroSlider />
+      </div>
 
       <section className="bg-[#101114] text-white border-y border-gray-800">
-        <div className="max-w-7xl mx-auto px-4 py-4 grid grid-cols-2 lg:grid-cols-4 gap-4 text-xs sm:text-sm">
+        <div data-fx="stagger3d" className="max-w-7xl mx-auto px-4 py-4 grid grid-cols-2 lg:grid-cols-4 gap-4 text-xs sm:text-sm">
           <div className="flex items-center gap-2.5"><Gift className="w-5 h-5 text-[#FFB800] shrink-0" /><span>Free Laptop Backpack Included</span></div>
           <div className="flex items-center gap-2.5"><Laptop className="w-5 h-5 text-[#FFB800] shrink-0" /><span>Genuine Windows 11 Pre-installed</span></div>
           <div className="flex items-center gap-2.5"><ShieldCheck className="w-5 h-5 text-[#FFB800] shrink-0" /><span>Hardware & Service Warranty</span></div>
@@ -48,7 +51,7 @@ export default function HomePage() {
             View All <ArrowRight className="w-4 h-4" />
           </Link>
         </div>
-        <div className="flex gap-4 overflow-x-auto no-scrollbar pb-2">
+        <div data-fx="stagger3d" className="flex gap-4 overflow-x-auto no-scrollbar pb-2 pt-2">
           {CATEGORIES.map((cat) => (
             <Link
               key={cat.slug}
@@ -75,30 +78,36 @@ export default function HomePage() {
         </div>
       </section>
 
-      <section className="max-w-7xl mx-auto px-4 py-12">
+      <ChristmasScene3D />
+
+      <section className="xmas-offers relative overflow-hidden py-14">
+        <div className="candy-stripe absolute top-0 inset-x-0 h-2" aria-hidden />
+        <div className="max-w-7xl mx-auto px-4 relative">
         <div className="flex flex-wrap items-end justify-between gap-4 mb-6">
           <div>
             <span className="text-[11px] font-bold uppercase tracking-widest text-[#D71920]">02 / Seasonal Deals</span>
-            <h2 className="font-heading font-bold text-2xl sm:text-3xl text-[#101114] tracking-tight">Christmas Special Offers</h2>
+            <h2 className="font-heading font-bold text-2xl sm:text-3xl text-[#101114] tracking-tight">🎁 Christmas Special Offers</h2>
           </div>
           <Link href="/special-offers" className="text-sm font-semibold text-[#D71920] flex items-center gap-1 hover:underline">
             All Special Offers <ArrowRight className="w-4 h-4" />
           </Link>
         </div>
-        <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-4">
+        <div data-fx="stagger3d" className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-4">
           {christmasOffers.map((product) => (
             <ProductCard key={product.id} product={product} onQuickView={setQuickViewProduct} />
           ))}
         </div>
+        </div>
       </section>
 
       {/* Promotional Banners Bento Grid */}
-      <section className="max-w-7xl mx-auto px-4 pb-12">
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+      <section className="max-w-7xl mx-auto px-4 py-12 [perspective:1400px]">
+        <div data-fx="stagger3d" className="grid grid-cols-1 md:grid-cols-2 gap-4">
           {PROMO_BANNERS.map((b) => (
             <Link
               key={b.title}
               href={b.href}
+              data-fx="parallax"
               className="group relative h-56 rounded-2xl overflow-hidden border border-gray-200 shadow-sm flex items-end p-6"
             >
               <Image src={b.img} alt={b.title} fill className="object-cover group-hover:scale-105 transition-transform duration-500" />
@@ -124,7 +133,7 @@ export default function HomePage() {
               Browse Shop <ArrowRight className="w-4 h-4" />
             </Link>
           </div>
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
+          <div data-fx="stagger3d" className="grid grid-cols-2 md:grid-cols-4 gap-4">
             {featured.map((product) => (
               <ProductCard key={product.id} product={product} onQuickView={setQuickViewProduct} />
             ))}
@@ -138,7 +147,7 @@ export default function HomePage() {
             <h2 className="font-heading font-bold text-2xl text-[#101114] tracking-tight">Gaming Essentials</h2>
             <Link href="/category/gaming-pcs" className="text-sm font-semibold text-[#D71920]">View Gaming →</Link>
           </div>
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
+          <div data-fx="stagger3d" className="grid grid-cols-2 md:grid-cols-4 gap-4">
             {gaming.map((product) => (
               <ProductCard key={product.id} product={product} onQuickView={setQuickViewProduct} />
             ))}
@@ -150,7 +159,7 @@ export default function HomePage() {
             <h2 className="font-heading font-bold text-2xl text-[#101114] tracking-tight">Computer Components</h2>
             <Link href="/shop?group=components" className="text-sm font-semibold text-[#D71920]">All Components →</Link>
           </div>
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
+          <div data-fx="stagger3d" className="grid grid-cols-2 md:grid-cols-4 gap-4">
             {components.map((product) => (
               <ProductCard key={product.id} product={product} onQuickView={setQuickViewProduct} />
             ))}
@@ -164,7 +173,9 @@ export default function HomePage() {
             <span className="text-[11px] font-bold uppercase tracking-widest text-[#D71920]">04 / Interactive Configurator</span>
             <h2 className="font-heading font-bold text-2xl sm:text-3xl text-[#101114] tracking-tight">Custom PC Builder</h2>
           </div>
-          <CustomPCBuilder />
+          <div data-fx="rise3d">
+            <CustomPCBuilder />
+          </div>
         </div>
       </section>
 
@@ -176,7 +187,7 @@ export default function HomePage() {
           </div>
           <Link href="/services" className="text-sm font-semibold text-[#D71920]">All Services →</Link>
         </div>
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        <div data-fx="stagger3d" className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
           {SERVICES.slice(0, 6).map((svc) => (
             <div key={svc.id} className="bg-white border border-gray-200 rounded-2xl overflow-hidden shadow-sm flex flex-col">
               <div className="relative h-44 bg-gray-100">

@@ -9,6 +9,7 @@ import {
 } from 'lucide-react';
 import { ANNOUNCEMENTS, BUSINESS_INFO, CATEGORIES, PRODUCTS } from '@/data/catalog';
 import { useStore } from '@/store/useStore';
+import { ChristmasLights } from '@/components/christmas/ChristmasLights';
 
 export function Header() {
   const router = useRouter();
@@ -43,7 +44,7 @@ export function Header() {
 
   return (
     <header className="sticky top-0 z-50 bg-white/95 backdrop-blur-md border-b border-gray-200/80 shadow-sm">
-      <div className="bg-[#101114] text-white text-xs py-2 px-4">
+      <div className="xmas-bar relative bg-[#101114] text-white text-xs py-2 px-4 overflow-hidden">
         <div className="max-w-7xl mx-auto flex items-center justify-between gap-4">
           <span className="truncate font-medium text-[#FFB800]">{ANNOUNCEMENTS[announcementIdx]}</span>
           <div className="hidden md:flex items-center gap-4 shrink-0 text-gray-300">
@@ -249,6 +250,7 @@ export function Header() {
           </div>
         </div>
       )}
+      <ChristmasLights />
     </header>
   );
 }

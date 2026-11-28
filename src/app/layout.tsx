@@ -5,6 +5,9 @@ import { Header } from '@/components/Header';
 import { Footer } from '@/components/Footer';
 import { MobileBottomNav } from '@/components/MobileBottomNav';
 import { CompareBar } from '@/components/CompareBar';
+import { WhatsAppFloat } from '@/components/WhatsAppFloat';
+import { ScrollFX } from '@/components/ScrollFX';
+import { SnowFall } from '@/components/christmas/SnowFall';
 
 const spaceGrotesk = Space_Grotesk({
   subsets: ['latin'],
@@ -40,12 +43,15 @@ export const metadata: Metadata = {
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="en" className={`${spaceGrotesk.variable} ${inter.variable}`}>
-      <body className="min-h-screen bg-white text-[#101114] antialiased pb-16 md:pb-0">
+      <body className="min-h-screen overflow-x-clip bg-white text-[#101114] antialiased pb-16 md:pb-0">
         <Header />
         <main>{children}</main>
         <CompareBar />
         <Footer />
         <MobileBottomNav />
+        <WhatsAppFloat />
+        <SnowFall />
+        <ScrollFX />
       </body>
     </html>
   );

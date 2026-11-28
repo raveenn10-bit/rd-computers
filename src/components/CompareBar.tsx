@@ -14,7 +14,7 @@ export function CompareBar() {
 
   return (
     <>
-      <div className="fixed bottom-16 md:bottom-4 right-4 z-40 bg-[#101114] text-white px-4 py-2.5 rounded-xl shadow-2xl border border-gray-700 flex items-center gap-3">
+      <div className="fixed bottom-20 md:bottom-4 left-4 z-40 bg-[#101114] text-white px-4 py-2.5 rounded-xl shadow-2xl border border-gray-700 flex items-center gap-3">
         <ArrowLeftRight className="w-4 h-4 text-[#FFB800]" />
         <span className="text-xs font-semibold">{items.length} products in compare</span>
         <button
