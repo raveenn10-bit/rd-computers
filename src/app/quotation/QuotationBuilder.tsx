@@ -1,21 +1,20 @@
 'use client';
 
-import Image from 'next/image';
 import Link from 'next/link';
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { useSearchParams } from 'next/navigation';
-import { Download, FileText, Loader2, MessageCircle, Minus, Plus, Printer, Trash2 } from 'lucide-react';
-import { BUSINESS_INFO, PAYMENT_METHODS, PRODUCTS, buildWhatsAppOrderUrl, formatLkr, priceLabel } from '@/data/catalog';
+import { CheckCircle2, Download, Loader2, MessageCircle, Minus, Plus, Printer, Share2, Trash2 } from 'lucide-react';
+import { PRODUCTS, buildWhatsAppOrderUrl, formatLkr, priceLabel } from '@/data/catalog';
 import { useStore } from '@/store/useStore';
+import { QuoteSheet } from '@/components/QuoteSheet';
 import {
   type Quote,
   type QuoteCustomer,
   type QuoteItem,
+  buildQuotePdf,
   downloadQuotePdf,
-  formatQuoteDate,
-  QUOTE_VALID_DAYS,
-  quoteValidUntil,
   newQuoteNumber,
+  quoteShareUrl,
   quoteTotals,
   quoteWhatsAppText,
   readStashedQuoteItems,
@@ -70,6 +69,63 @@ export function QuotationBuilder() {
     if (!p) return;
     setItems((list) => [...list, { name: p.name, description: p.warranty ? `Warranty: ${p.warranty}` : undefined, qty: 1, unitPriceLkr: p.priceLkr }]);
     setAddSlug('');
+  };
+
+  const canSend = items.length > 0 && !!customer.name.trim() && !!customer.phone.trim();
+  const [canShareFiles, setCanShareFiles] = useState(false);
+  const [sent, setSent] = useState(false);
+  const pdfCache = useRef<{ key: string; blob: Blob } | null>(null);
+  const quoteKey = JSON.stringify({ customer, items, includeOnlineFee });
+
+  // Web Share with files (Android / iOS) lets the customer attach the real PDF in WhatsApp
+  useEffect(() => {
+    try {
+      const probe = new File([new Blob(['%PDF'])], 'probe.pdf', { type: 'application/pdf' });
+      setCanShareFiles(typeof navigator.canShare === 'function' && navigator.canShare({ files: [probe] }));
+    } catch {
+      setCanShareFiles(false);
+    }
+  }, []);
+
+  // Pre-build the PDF so sharing happens inside the tap (iOS requires a fresh user gesture)
+  useEffect(() => {
+    if (!canShareFiles || !canSend) return;
+    const key = quoteKey;
+    const t = setTimeout(async () => {
+      const blob = await buildQuotePdf(quote);
+      pdfCache.current = { key, blob };
+    }, 700);
+    return () => clearTimeout(t);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [canShareFiles, canSend, quoteKey]);
+
+  /** Opens WhatsApp to RD Computers with the quotation + preview link, and downloads the PDF. */
+  const onSendWhatsApp = async () => {
+    const link = quoteShareUrl(quote);
+    window.open(buildWhatsAppOrderUrl(quoteWhatsAppText(quote, link)), '_blank', 'noopener');
+    setBusy(true);
+    try {
+      await downloadQuotePdf(quote);
+      setSent(true);
+    } finally {
+      setBusy(false);
+    }
+  };
+
+  /** Shares the actual PDF file through the phone's share sheet (choose WhatsApp → RD Computers). */
+  const onSharePdf = async () => {
+    const blob = pdfCache.current?.key === quoteKey ? pdfCache.current.blob : await buildQuotePdf(quote);
+    const file = new File([blob], `${meta.number}.pdf`, { type: 'application/pdf' });
+    try {
+      await navigator.share({
+        files: [file],
+        title: `RD Computers quotation ${meta.number}`,
+        text: `Quotation ${meta.number} for RD Computers (077 393 5750)`,
+      });
+      setSent(true);
+    } catch (err) {
+      if ((err as DOMException)?.name !== 'AbortError') await downloadQuotePdf(quote);
+    }
   };
 
   const onDownload = async () => {
@@ -149,134 +205,42 @@ export function QuotationBuilder() {
           >
             {busy ? <Loader2 className="w-4 h-4 animate-spin" /> : <Download className="w-4 h-4" />} Download PDF
           </button>
-          <a
-            href={buildWhatsAppOrderUrl(quoteWhatsAppText(quote))}
-            target="_blank"
-            rel="noopener noreferrer"
-            aria-disabled={items.length === 0}
-            className={`h-12 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-semibold text-sm flex items-center justify-center gap-2 ${items.length === 0 ? 'pointer-events-none opacity-40' : ''}`}
+          <button
+            type="button"
+            onClick={onSendWhatsApp}
+            disabled={busy || !canSend}
+            className="h-12 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-semibold text-sm flex items-center justify-center gap-2 disabled:opacity-40 disabled:cursor-not-allowed"
           >
-            <MessageCircle className="w-4 h-4" /> Send on WhatsApp
-          </a>
+            <MessageCircle className="w-4 h-4" /> Send to WhatsApp
+          </button>
+          {canShareFiles && (
+            <button
+              type="button"
+              onClick={onSharePdf}
+              disabled={!canSend}
+              className="sm:col-span-2 h-12 rounded-xl bg-[#101114] hover:bg-black text-white font-semibold text-sm flex items-center justify-center gap-2 disabled:opacity-40 disabled:cursor-not-allowed"
+            >
+              <Share2 className="w-4 h-4" /> Share PDF file (WhatsApp, Viber, Email…)
+            </button>
+          )}
           <button type="button" onClick={() => window.print()} disabled={items.length === 0} className="sm:col-span-2 h-11 rounded-xl border border-gray-300 text-sm font-semibold flex items-center justify-center gap-2 hover:border-[#101114] disabled:opacity-40">
             <Printer className="w-4 h-4" /> Print
           </button>
         </div>
         {(!customer.name.trim() || !customer.phone.trim()) && items.length > 0 && (
-          <p className="text-xs text-gray-500 -mt-3">Enter your name and phone number to download the PDF.</p>
+          <p className="text-xs text-gray-500 -mt-3">Enter your name and phone number to download or send the PDF.</p>
+        )}
+        {sent && (
+          <p className="-mt-3 text-xs text-emerald-700 flex items-start gap-1.5">
+            <CheckCircle2 className="w-4 h-4 shrink-0" />
+            <span>The PDF was downloaded to your device and your quotation link (with preview) is in the WhatsApp message. You can also attach the downloaded PDF in the chat.</span>
+          </p>
         )}
       </div>
 
       {/* Live preview (also the print layout) */}
       <div className="lg:col-span-3 min-w-0">
-        <div id="quote-sheet" className="bg-white border border-gray-200 rounded-2xl shadow-[0_30px_60px_-30px_rgba(16,17,20,0.35)] overflow-hidden print:shadow-none print:border-0 print:rounded-none">
-          <div className="h-1.5 bg-[#D71920]" />
-          <div className="p-6 sm:p-8">
-            <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-4">
-              <Image src="/images/rd-logo.webp" alt="RD Computers" width={900} height={111} className="h-7 sm:h-9 w-auto max-w-full" />
-              <div className="text-[11px] leading-relaxed text-gray-500 sm:text-right">
-                <p className="font-semibold text-[#101114]">{BUSINESS_INFO.name}</p>
-                <p>{BUSINESS_INFO.address}</p>
-                <p>Tel / WhatsApp: {BUSINESS_INFO.telephone}</p>
-                <p>{BUSINESS_INFO.email}</p>
-                <p>Open {BUSINESS_INFO.openingHours}</p>
-              </div>
-            </div>
-
-            <div className="mt-6 pt-6 border-t border-gray-100 flex flex-wrap items-end justify-between gap-3">
-              <h2 data-fx-skip className="font-heading font-bold text-3xl tracking-tight text-[#101114] flex items-center gap-2">
-                <FileText className="w-6 h-6 text-[#D71920]" /> QUOTATION
-              </h2>
-              <dl className="text-xs grid grid-cols-[auto_auto] gap-x-4 gap-y-1">
-                <dt className="text-gray-500">Quotation No.</dt>
-                <dd className="font-bold text-right">{meta.number}</dd>
-                <dt className="text-gray-500">Date</dt>
-                <dd className="font-bold text-right">{formatQuoteDate(meta.date)}</dd>
-                <dt className="text-gray-500">Valid Until</dt>
-                <dd className="font-bold text-right text-[#D71920]">{formatQuoteDate(quoteValidUntil(meta.date))}</dd>
-              </dl>
-            </div>
-
-            <div className="mt-5 rounded-xl bg-[#F6F7F9] p-4">
-              <p className="text-[10px] font-bold uppercase tracking-widest text-[#D71920]">Prepared for</p>
-              <p className="font-semibold text-[#101114] mt-1">{customer.name || 'Your name'}</p>
-              <p className="text-xs text-gray-500 mt-0.5">
-                {[customer.company, customer.phone, customer.email].filter(Boolean).join(' • ') || 'Phone • Email'}
-              </p>
-            </div>
-
-            <div className="mt-5 -mx-2 sm:mx-0 overflow-x-auto">
-              <table className="w-full text-xs sm:text-sm min-w-[460px]">
-                <thead>
-                  <tr className="bg-[#101114] text-white text-left">
-                    <th className="p-2.5 w-8 text-center">#</th>
-                    <th className="p-2.5">Item</th>
-                    <th className="p-2.5 w-12 text-center">Qty</th>
-                    <th className="p-2.5 text-right">Unit Price</th>
-                    <th className="p-2.5 text-right">Amount</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  {items.map((it, i) => (
-                    <tr key={`${it.name}-${i}`} className="border-b border-gray-100 even:bg-gray-50/60 align-top">
-                      <td className="p-2.5 text-center text-gray-500">{i + 1}</td>
-                      <td className="p-2.5">
-                        <p className="font-medium text-[#101114]">{it.name}</p>
-                        {it.description && <p className="text-[11px] text-gray-500 mt-0.5">{it.description}</p>}
-                      </td>
-                      <td className="p-2.5 text-center">{it.qty}</td>
-                      <td className="p-2.5 text-right whitespace-nowrap">{it.unitPriceLkr === null ? 'On request' : formatLkr(it.unitPriceLkr)}</td>
-                      <td className="p-2.5 text-right font-semibold whitespace-nowrap">{it.unitPriceLkr === null ? 'On request' : formatLkr(it.unitPriceLkr * it.qty)}</td>
-                    </tr>
-                  ))}
-                  {items.length === 0 && (
-                    <tr>
-                      <td colSpan={5} className="p-6 text-center text-gray-400">
-                        {ready ? 'No items — add products to build your quotation.' : 'Loading…'}
-                      </td>
-                    </tr>
-                  )}
-                </tbody>
-              </table>
-            </div>
-
-            <div className="mt-5 ml-auto max-w-xs space-y-1.5 text-sm">
-              <div className="flex justify-between text-gray-500"><span>Subtotal</span><span className="text-[#101114]">{formatLkr(totals.subtotal)}</span></div>
-              {includeOnlineFee && (
-                <div className="flex justify-between text-gray-500"><span>Online Order Fee (3%)</span><span className="text-[#101114]">{formatLkr(totals.onlineFee)}</span></div>
-              )}
-              <div className="flex justify-between border-t-2 border-[#D71920] pt-2 font-heading font-bold text-lg">
-                <span>Total</span><span>{formatLkr(totals.total)}</span>
-              </div>
-              {totals.hasUnpriced && <p className="text-[11px] text-gray-500 text-right">+ items “On request” will be priced by RD Computers</p>}
-            </div>
-
-            <div className="mt-6 grid sm:grid-cols-2 gap-4 text-[11px] text-gray-500 leading-relaxed">
-              <div>
-                <p className="font-semibold text-[#101114] text-xs mb-1">Payment methods</p>
-                <p>{PAYMENT_METHODS.map((m) => m.label).join(' • ')}</p>
-                {customer.notes && (
-                  <>
-                    <p className="font-semibold text-[#101114] text-xs mt-3 mb-1">Customer notes</p>
-                    <p className="whitespace-pre-line">{customer.notes}</p>
-                  </>
-                )}
-              </div>
-              <div>
-                <p className="font-semibold text-[#101114] text-xs mb-1">Terms</p>
-                <p>• Valid for {QUOTE_VALID_DAYS} days from the date of issue (until {formatQuoteDate(quoteValidUntil(meta.date))}), subject to stock availability.</p>
-                <p>• Prices are in Sri Lankan Rupees (LKR).</p>
-                <p>• Generated online by the customer — please confirm with RD Computers before purchase.</p>
-                {includeOnlineFee && <p>• A 3% online order fee applies to orders placed through the website.</p>}
-                <p>• Warranty as stated for each product.</p>
-              </div>
-            </div>
-          </div>
-          <div className="bg-[#101114] text-white text-[11px] px-6 sm:px-8 py-3 flex flex-wrap justify-between gap-2">
-            <span>Thank you for choosing RD Computers!</span>
-            <span className="text-[#FFB800]">077 393 5750 • rdcomputers.lk</span>
-          </div>
-        </div>
+        <QuoteSheet quote={quote} emptyText={ready ? 'No items — add products to build your quotation.' : 'Loading…'} />
         <p className="text-xs text-gray-400 mt-3 print:hidden">
           Live preview. Need help? <Link href="/contact" className="text-[#D71920] font-semibold">Contact us</Link>.
         </p>

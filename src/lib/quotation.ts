@@ -1,3 +1,4 @@
+import { compressToEncodedURIComponent, decompressFromEncodedURIComponent } from 'lz-string';
 import { BUSINESS_INFO, ONLINE_ORDER_FEE_RATE, PAYMENT_METHODS, formatLkr } from '@/data/catalog';
 
 export interface QuoteItem {
@@ -70,7 +71,7 @@ export function formatQuoteDate(d: Date) {
   return d.toLocaleDateString('en-GB', { day: '2-digit', month: 'short', year: 'numeric' });
 }
 
-export function quoteWhatsAppText(q: Quote) {
+export function quoteWhatsAppText(q: Quote, link?: string) {
   const t = quoteTotals(q.items, q.includeOnlineFee);
   const lines = q.items.map(
     (i) => `• ${i.name} × ${i.qty} — ${i.unitPriceLkr === null ? 'Price on request' : formatLkr(i.unitPriceLkr * i.qty)}`
@@ -83,7 +84,8 @@ export function quoteWhatsAppText(q: Quote) {
     (q.includeOnlineFee ? `\nOnline Order Fee (3%): ${formatLkr(t.onlineFee)}` : '') +
     `\nTotal: ${formatLkr(t.total)}${t.hasUnpriced ? ' + items priced on request' : ''}` +
     `\nValid until: ${formatQuoteDate(quoteValidUntil(q.date))} (${QUOTE_VALID_DAYS} days)` +
-    `\n\nPlease confirm availability.`
+    `\n\nPlease confirm availability.` +
+    (link ? `\n\n📄 View / download the PDF quotation:\n${link}` : '')
   );
 }
 
@@ -101,8 +103,69 @@ async function loadImageDataUrl(src: string): Promise<{ data: string; w: number;
   return { data: canvas.toDataURL('image/png'), w: img.naturalWidth, h: img.naturalHeight };
 }
 
-/** Builds a branded A4 quotation PDF and triggers a download. */
+/* ── Shareable quotation links ─────────────────────────────────────────────
+   The whole quotation is compressed into the URL (/q/<data>), so no database is needed.
+   WhatsApp shows the link with a preview image of the quotation (app/q/[data]/opengraph-image). */
+const MAX_ITEMS = 40;
+const clip = (v: unknown, n: number) => String(v ?? '').slice(0, n);
+
+export function encodeQuote(q: Quote): string {
+  const compact = {
+    n: q.number,
+    d: q.date.toISOString().slice(0, 10),
+    c: [q.customer.name, q.customer.phone, q.customer.email, q.customer.company, q.customer.notes],
+    i: q.items.slice(0, MAX_ITEMS).map((i) => [i.name, i.qty, i.unitPriceLkr, i.description ?? '']),
+    f: q.includeOnlineFee ? 1 : 0,
+  };
+  // '+' and '$' are not path-safe in every router/messenger: map them to '_' and '~'
+  return compressToEncodedURIComponent(JSON.stringify(compact)).replace(/\+/g, '_').replace(/\$/g, '~');
+}
+
+/** Parses untrusted link data defensively; returns null if it is not a valid quotation. */
+export function decodeQuote(data: string): Quote | null {
+  try {
+    const safe = decodeURIComponent(data).replace(/_/g, '+').replace(/~/g, '$').replace(/ /g, '+');
+    const raw = JSON.parse(decompressFromEncodedURIComponent(safe) ?? '');
+    if (!raw || !Array.isArray(raw.i) || !Array.isArray(raw.c)) return null;
+    const date = new Date(`${clip(raw.d, 10)}T00:00:00+05:30`);
+    if (Number.isNaN(date.getTime())) return null;
+    const [name, phone, email, company, notes] = raw.c;
+    return {
+      number: clip(raw.n, 32),
+      date,
+      customer: { name: clip(name, 80), phone: clip(phone, 30), email: clip(email, 80), company: clip(company, 80), notes: clip(notes, 500) },
+      items: raw.i.slice(0, MAX_ITEMS).map((it: unknown[]) => ({
+        name: clip(it[0], 200),
+        qty: Math.min(999, Math.max(1, Math.floor(Number(it[1]) || 1))),
+        unitPriceLkr: typeof it[2] === 'number' && Number.isFinite(it[2]) && it[2] >= 0 ? it[2] : null,
+        description: clip(it[3], 120) || undefined,
+      })),
+      includeOnlineFee: raw.f === 1,
+    };
+  } catch {
+    return null;
+  }
+}
+
+export function quoteShareUrl(q: Quote, origin = typeof window !== 'undefined' ? window.location.origin : `https://${BUSINESS_INFO.domain}`) {
+  return `${origin}/q/${encodeQuote(q)}`;
+}
+
+/** Builds the branded A4 quotation PDF and saves it. */
 export async function downloadQuotePdf(q: Quote) {
+  const blob = await buildQuotePdf(q);
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = `${q.number}.pdf`;
+  document.body.appendChild(a);
+  a.click();
+  a.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 10_000);
+}
+
+/** Builds the branded A4 quotation PDF as a Blob. */
+export async function buildQuotePdf(q: Quote): Promise<Blob> {
   const [{ jsPDF }, { default: autoTable }] = await Promise.all([import('jspdf'), import('jspdf-autotable')]);
   const doc = new jsPDF({ unit: 'mm', format: 'a4' });
   const W = doc.internal.pageSize.getWidth();
@@ -273,5 +336,5 @@ export async function downloadQuotePdf(q: Quote) {
   doc.setTextColor(255, 184, 0);
   doc.text('077 393 5750  •  rdcomputers.lk', W - M, H - 5.5, { align: 'right' });
 
-  doc.save(`${q.number}.pdf`);
+  return doc.output('blob');
 }

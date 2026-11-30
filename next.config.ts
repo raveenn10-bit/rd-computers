@@ -14,6 +14,10 @@ const nextConfig: NextConfig = {
     // Original product photos are served from the live WordPress media library.
     remotePatterns: [{ protocol: 'https', hostname: 'rdcomputers.lk', pathname: '/wp-content/uploads/**' }],
   },
+  // The quotation preview image reads the logo from disk at request time
+  outputFileTracingIncludes: {
+    '/q/[data]/opengraph-image': ['./public/images/rd-logo-quote.png'],
+  },
   async redirects() {
     return legacyRedirects;
   },

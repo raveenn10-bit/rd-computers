@@ -25,7 +25,10 @@ const inter = Inter({
 });
 
 export const metadata: Metadata = {
-  metadataBase: new URL('https://rdcomputers.lk'),
+  // Vercel's production domain (rd-computers.vercel.app now, rdcomputers.lk once the domain is attached)
+  metadataBase: new URL(
+    process.env.VERCEL_PROJECT_PRODUCTION_URL ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}` : 'https://rdcomputers.lk'
+  ),
   title: {
     default: 'RD Computers Minuwangoda | Laptops, Printers & Computer Accessories Sri Lanka',
     template: '%s | RD Computers Minuwangoda',
