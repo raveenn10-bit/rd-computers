@@ -26,6 +26,15 @@ export interface Quote {
 
 const HANDOFF_KEY = 'rd-quote-items';
 
+/** Quotations are valid for 90 days from the date of issue (client confirmed 2026-11-30). */
+export const QUOTE_VALID_DAYS = 90;
+
+export function quoteValidUntil(date: Date) {
+  const d = new Date(date);
+  d.setDate(d.getDate() + QUOTE_VALID_DAYS);
+  return d;
+}
+
 /** Lets another page (PC builder) hand a list of items to /quotation. */
 export function stashQuoteItems(items: QuoteItem[]) {
   try {
@@ -73,6 +82,7 @@ export function quoteWhatsAppText(q: Quote) {
     `\n\nSubtotal: ${formatLkr(t.subtotal)}` +
     (q.includeOnlineFee ? `\nOnline Order Fee (3%): ${formatLkr(t.onlineFee)}` : '') +
     `\nTotal: ${formatLkr(t.total)}${t.hasUnpriced ? ' + items priced on request' : ''}` +
+    `\nValid until: ${formatQuoteDate(quoteValidUntil(q.date))} (${QUOTE_VALID_DAYS} days)` +
     `\n\nPlease confirm availability.`
   );
 }
@@ -141,30 +151,33 @@ export async function downloadQuotePdf(q: Quote) {
   doc.setTextColor(...GREY);
   doc.text('Quotation No.', W - M - 78, 49);
   doc.text('Date', W - M - 78, 55);
+  doc.text('Valid Until', W - M - 78, 61);
   doc.setTextColor(...INK);
   doc.setFont('helvetica', 'bold');
   doc.text(q.number, W - M, 49, { align: 'right' });
   doc.text(formatQuoteDate(q.date), W - M, 55, { align: 'right' });
+  doc.setTextColor(...RED);
+  doc.text(formatQuoteDate(quoteValidUntil(q.date)), W - M, 61, { align: 'right' });
 
   // Customer box
   doc.setFillColor(246, 247, 249);
-  doc.roundedRect(M, 62, W - 2 * M, 24, 2, 2, 'F');
+  doc.roundedRect(M, 66, W - 2 * M, 24, 2, 2, 'F');
   doc.setFontSize(8);
   doc.setTextColor(...RED);
-  doc.text('PREPARED FOR', M + 5, 69);
+  doc.text('PREPARED FOR', M + 5, 73);
   doc.setFontSize(10);
   doc.setTextColor(...INK);
-  doc.text(q.customer.name || 'Customer', M + 5, 75);
+  doc.text(q.customer.name || 'Customer', M + 5, 79);
   doc.setFont('helvetica', 'normal');
   doc.setFontSize(8.5);
   doc.setTextColor(...GREY);
   const contact = [q.customer.company, q.customer.phone, q.customer.email].filter(Boolean).join('   •   ');
-  if (contact) doc.text(contact, M + 5, 80.5);
+  if (contact) doc.text(contact, M + 5, 84.5);
 
   // Items
   const t = quoteTotals(q.items, q.includeOnlineFee);
   autoTable(doc, {
-    startY: 92,
+    startY: 96,
     margin: { left: M, right: M },
     head: [['#', 'Item', 'Qty', 'Unit Price', 'Amount']],
     body: q.items.map((i, idx) => [
@@ -243,7 +256,8 @@ export async function downloadQuotePdf(q: Quote) {
   doc.setFont('helvetica', 'normal');
   doc.setTextColor(...GREY);
   const terms = [
-    'Prices are in Sri Lankan Rupees and are subject to change and stock availability.',
+    `This quotation is valid for ${QUOTE_VALID_DAYS} days from the date of issue (until ${formatQuoteDate(quoteValidUntil(q.date))}), subject to stock availability.`,
+    'Prices are in Sri Lankan Rupees (LKR).',
     'This quotation was generated online by the customer. Please confirm with RD Computers before purchase.',
     q.includeOnlineFee ? 'A 3% online order fee applies to orders placed through the website.' : '',
     'Warranty as stated for each product.',

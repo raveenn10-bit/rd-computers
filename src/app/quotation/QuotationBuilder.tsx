@@ -13,6 +13,8 @@ import {
   type QuoteItem,
   downloadQuotePdf,
   formatQuoteDate,
+  QUOTE_VALID_DAYS,
+  quoteValidUntil,
   newQuoteNumber,
   quoteTotals,
   quoteWhatsAppText,
@@ -190,6 +192,8 @@ export function QuotationBuilder() {
                 <dd className="font-bold text-right">{meta.number}</dd>
                 <dt className="text-gray-500">Date</dt>
                 <dd className="font-bold text-right">{formatQuoteDate(meta.date)}</dd>
+                <dt className="text-gray-500">Valid Until</dt>
+                <dd className="font-bold text-right text-[#D71920]">{formatQuoteDate(quoteValidUntil(meta.date))}</dd>
               </dl>
             </div>
 
@@ -260,7 +264,8 @@ export function QuotationBuilder() {
               </div>
               <div>
                 <p className="font-semibold text-[#101114] text-xs mb-1">Terms</p>
-                <p>• Prices are in LKR and subject to change and stock availability.</p>
+                <p>• Valid for {QUOTE_VALID_DAYS} days from the date of issue (until {formatQuoteDate(quoteValidUntil(meta.date))}), subject to stock availability.</p>
+                <p>• Prices are in Sri Lankan Rupees (LKR).</p>
                 <p>• Generated online by the customer — please confirm with RD Computers before purchase.</p>
                 {includeOnlineFee && <p>• A 3% online order fee applies to orders placed through the website.</p>}
                 <p>• Warranty as stated for each product.</p>
