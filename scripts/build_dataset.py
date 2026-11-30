@@ -114,7 +114,64 @@ CATEGORIES = [
   ('printer-accessories', 'Printer Accessories', 'printers', 'new'),
   ('toners', 'Toners', 'printer-accessories', 'new'), ('cartridges', 'Cartridges', 'printer-accessories', 'new'),
   ('ink-bottles', 'Ink Bottles', 'printer-accessories', 'new'),
+  # ── Category expansion (client brief 2026-11-30), merged non-destructively ──
+  # Reused existing records (no new rows): Components -> computer-components, Computer Cases -> computer-casing,
+  # Monitors -> monitors-displays (cross-listed under Components), Accessories -> accessories-cables,
+  # Pre-Built Desktops -> desktops, Special Offers -> /special-offers (dynamic page, not a category).
+  ('processors', 'Processors (CPU)', 'computer-components', 'new'),
+  ('hard-disk-drives', 'Hard Disk Drives (HDD)', 'computer-components', 'new'),
+  ('cpu-coolers', 'CPU Coolers', 'computer-components', 'new'),
+  ('solid-state-drives', 'Solid State Drives (SSD)', 'computer-components', 'new'),
+  ('motherboards', 'Motherboards', 'computer-components', 'new'),
+  ('power-supplies', 'Power Supplies (PSU)', 'computer-components', 'new'),
+  ('memory-ram', 'Memory (RAM)', 'computer-components', 'new'),
+  ('optical-disk-drives', 'Optical Disk Drives (ODD)', 'computer-components', 'new'),
+  ('graphics-cards', 'Graphics Cards (GPU)', 'computer-components', 'new'),
+  ('gaming-chairs', 'Gaming Chairs', None, 'new'),
+  ('mouse-mats', 'Mouse Mats', 'accessories-cables', 'new'),
+  ('usb-rgb-hubs', 'USB & RGB Hubs', 'accessories-cables', 'new'),
+  ('cables-adapters', 'Cables & Adapters', 'accessories-cables', 'new'),
+  ('led-strips', 'LED Strips', 'accessories-cables', 'new'),
+  ('thermal-paste', 'Thermal Paste', 'accessories-cables', 'new'),
+  ('cooling-fans', 'Cooling Fans', 'accessories-cables', 'new'),
+  ('streaming-devices', 'Streaming Devices', 'accessories-cables', 'new'),
+  ('laptop-cooling-pads', 'Laptop Cooling Pads', 'accessories-cables', 'new'),
+  ('gaming-backpacks', 'Gaming Backpacks', 'accessories-cables', 'new'),
+  ('peripherals', 'Peripherals', None, 'new'),
+  ('keyboards', 'Keyboards', 'peripherals', 'new'),
+  ('mice', 'Mice', 'peripherals', 'new'),
+  ('headsets', 'Headsets', 'peripherals', 'new'),
+  ('speakers', 'Speakers', 'peripherals', 'new'),
+  ('headset-stands', 'Headset Stands', 'peripherals', 'new'),
+  ('gaming-controllers', 'Gaming Controllers', 'peripherals', 'new'),
+  ('external-hard-drives', 'External Hard Drives', 'peripherals', 'new'),
+  ('webcams', 'Webcams', 'peripherals', 'new'),
+  ('microphones', 'Microphones', 'peripherals', 'new'),
 ]
+
+# Names from the brief that map onto existing records (searchable aliases) and cross-listings.
+CATEGORY_ALIASES = {
+  'computer-components': ['Components'], 'computer-casing': ['Computer Cases'], 'monitors-displays': ['Monitors'],
+  'accessories-cables': ['Accessories'], 'desktops': ['Pre-Built Desktops', 'Prebuilt Desktops'],
+}
+CATEGORY_ALSO_IN = {'monitors-displays': ['computer-components']}
+
+import re as _re
+def _norm(n):
+    n = _re.sub(r'\(.*?\)', '', n.lower()).replace('&', ' ').replace(' and ', ' ')
+    n = _re.sub(r'[^a-z0-9 ]+', ' ', n)
+    return ' '.join(w[:-1] if w.endswith('s') and len(w) > 3 else w for w in n.split())
+
+# Guard: no duplicate slugs or equivalent names (aliases count as names of their record)
+_seen = {}
+for _slug, _name, _parent, _ in CATEGORIES:
+    assert _slug not in {v for v in _seen.values()} or False, f'duplicate slug {_slug}'
+    for _n in [_name] + CATEGORY_ALIASES.get(_slug, []):
+        _k = _norm(_n)
+        assert _seen.get(_k, _slug) == _slug, f'duplicate category name: {_n!r} ({_slug}) vs {_seen[_k]}'
+        _seen[_k] = _slug
+assert len({c[0] for c in CATEGORIES}) == len(CATEGORIES), 'duplicate slug'
+assert all(c[2] is None or c[2] in {x[0] for x in CATEGORIES} for c in CATEGORIES), 'unknown parent'
 
 def wp_cat_path(slug):
     chain = [slug]
@@ -143,7 +200,8 @@ cat_rows = []
 for slug, name, parent, wpid in CATEGORIES:
     count = sum(1 for p in products if slug in p['categories'])
     is_new = wpid == 'new'
-    cat_rows.append({'slug': slug, 'name': name, 'parent': parent, 'wpId': None if is_new else wpid, 'productCount': count,
+    cat_rows.append({'slug': slug, 'name': name, 'parent': parent, 'aliases': CATEGORY_ALIASES.get(slug, []), 'alsoIn': CATEGORY_ALSO_IN.get(slug, []),
+                     'wpId': None if is_new else wpid, 'productCount': count,
                      'sourceUrl': None if is_new else SRC + wp_cat_path(slug), 'newPath': f'/category/{slug}',
                      'note': 'New category requested by client (not on live site)' if is_new else (None if wpid else 'Shown in live site menu but has no published products')})
 

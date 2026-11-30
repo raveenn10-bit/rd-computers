@@ -4,7 +4,7 @@ import Image from 'next/image';
 import Link from 'next/link';
 import { useState } from 'react';
 import { MapPin, Phone, Mail, Instagram, MessageCircle, Send, Clock } from 'lucide-react';
-import { BUSINESS_INFO, CATEGORIES } from '@/data/catalog';
+import { BUSINESS_INFO, TOP_LEVEL_CATEGORIES } from '@/data/catalog';
 import { PaymentLogos } from '@/components/PaymentLogos';
 
 export function Footer() {
@@ -54,7 +54,7 @@ export function Footer() {
         <div>
           <h3 className="font-heading font-bold text-white text-sm uppercase tracking-wider mb-4">Shop Categories</h3>
           <ul className="space-y-2 text-sm">
-            {CATEGORIES.slice(0, 8).map((cat) => (
+            {TOP_LEVEL_CATEGORIES.map((cat) => (
               <li key={cat.slug}>
                 <Link href={`/category/${cat.slug}`} className="hover:text-[#FFB800] transition">
                   {cat.name}

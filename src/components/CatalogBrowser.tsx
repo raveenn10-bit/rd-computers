@@ -2,84 +2,223 @@
 
 import Link from 'next/link';
 import { useMemo, useState } from 'react';
-import { SlidersHorizontal } from 'lucide-react';
-import { BRANDS, CATEGORIES, PRODUCTS, Product, formatLkr } from '@/data/catalog';
+import { ChevronRight, Home, SlidersHorizontal, X } from 'lucide-react';
+import {
+  CATEGORIES,
+  PRODUCTS,
+  TOP_LEVEL_CATEGORIES,
+  formatLkr,
+  getCategoryPath,
+  getDescendantSlugs,
+  getSubcategories,
+  isOnSale,
+  type Category,
+  type Product,
+} from '@/data/catalog';
 import { ProductCard } from '@/components/ProductCard';
 import { QuickViewModal } from '@/components/QuickViewModal';
+import { CategoryIcon } from '@/components/CategoryIcon';
 
 interface CatalogBrowserProps {
-  subcategories?: { slug: string; name: string }[];
   title: string;
   subtitle?: string;
   initialCategory?: string;
   initialQuery?: string;
-  onlyChristmas?: boolean;
+  /** Only products with an active discount (Special Offers). */
+  onlyOnSale?: boolean;
+  /** Breadcrumb trail; defaults to the category path when a category is set. */
+  breadcrumbs?: { href: string; label: string }[];
 }
+
+type SortKey = 'featured' | 'price-asc' | 'price-desc' | 'discount' | 'name';
+
+/** Category options for the filter select: depth-first, indented. */
+function categoryOptions() {
+  const out: { slug: string; label: string }[] = [];
+  const walk = (c: Category, depth: number) => {
+    out.push({ slug: c.slug, label: `${'— '.repeat(depth)}${c.name}${c.count ? ` (${c.count})` : ''}` });
+    getSubcategories(c.slug)
+      .filter((s) => s.parent === c.slug)
+      .forEach((s) => walk(s, depth + 1));
+  };
+  TOP_LEVEL_CATEGORIES.forEach((c) => walk(c, 0));
+  return out;
+}
+const CATEGORY_OPTIONS = categoryOptions();
 
 export function CatalogBrowser({
   title,
   subtitle,
   initialCategory = 'all',
   initialQuery = '',
-  onlyChristmas = false,
-  subcategories = [],
+  onlyOnSale = false,
+  breadcrumbs,
 }: CatalogBrowserProps) {
   const [selectedCategory, setSelectedCategory] = useState(initialCategory);
-  const [selectedBrand, setSelectedBrand] = useState('all');
-  const [maxPrice, setMaxPrice] = useState(700000);
-  const [sortBy, setSortBy] = useState<'featured' | 'price-asc' | 'price-desc'>('featured');
+  const [selectedBrands, setSelectedBrands] = useState<string[]>([]);
+  const [inStockOnly, setInStockOnly] = useState(false);
+  const [sortBy, setSortBy] = useState<SortKey>('featured');
   const [searchText, setSearchText] = useState(initialQuery);
   const [quickView, setQuickView] = useState<Product | null>(null);
+  const [filtersOpen, setFiltersOpen] = useState(false);
 
-  const filtered = useMemo(() => {
+  // Products in scope before brand/price/stock filters (drives facet options)
+  const scoped = useMemo(() => {
     let list = [...PRODUCTS];
-    if (onlyChristmas) {
-      list = list.filter((p) => p.isChristmasOffer);
-    }
+    if (onlyOnSale) list = list.filter(isOnSale);
     if (selectedCategory !== 'all') {
-      list = list.filter((p) => p.categorySlugs.includes(selectedCategory));
-    }
-    if (selectedBrand !== 'all') {
-      list = list.filter((p) => p.brand.toLowerCase() === selectedBrand.toLowerCase());
+      const slugs = new Set(getDescendantSlugs(selectedCategory));
+      list = list.filter((p) => p.categorySlugs.some((s) => slugs.has(s)));
     }
     if (searchText.trim()) {
       const q = searchText.toLowerCase();
-      list = list.filter((p) =>
-        `${p.name} ${p.brand} ${p.category} ${p.shortSpecs}`.toLowerCase().includes(q)
-      );
+      list = list.filter((p) => `${p.name} ${p.brand} ${p.category} ${p.shortSpecs}`.toLowerCase().includes(q));
     }
-    list = list.filter((p) => p.priceLkr <= maxPrice);
+    return list;
+  }, [onlyOnSale, selectedCategory, searchText]);
 
+  const priceCeiling = useMemo(() => {
+    const max = Math.max(0, ...PRODUCTS.map((p) => p.priceLkr));
+    return Math.ceil(max / 5000) * 5000 || 5000;
+  }, []);
+  const [maxPrice, setMaxPrice] = useState(priceCeiling);
+
+  const brandFacets = useMemo(() => {
+    const counts = new Map<string, number>();
+    scoped.forEach((p) => counts.set(p.brand, (counts.get(p.brand) ?? 0) + 1));
+    return [...counts.entries()].sort((a, b) => a[0].localeCompare(b[0]));
+  }, [scoped]);
+
+  const filtered = useMemo(() => {
+    let list = scoped.filter((p) => p.priceLkr <= maxPrice);
+    if (selectedBrands.length) list = list.filter((p) => selectedBrands.includes(p.brand));
+    if (inStockOnly) list = list.filter((p) => p.stockStatus === 'In Stock');
     if (sortBy === 'price-asc') list.sort((a, b) => a.priceLkr - b.priceLkr);
     else if (sortBy === 'price-desc') list.sort((a, b) => b.priceLkr - a.priceLkr);
+    else if (sortBy === 'discount') list.sort((a, b) => (b.discountPercent ?? 0) - (a.discountPercent ?? 0));
+    else if (sortBy === 'name') list.sort((a, b) => a.name.localeCompare(b.name));
     return list;
-  }, [onlyChristmas, selectedCategory, selectedBrand, maxPrice, sortBy, searchText]);
+  }, [scoped, maxPrice, selectedBrands, inStockOnly, sortBy]);
+
+  const currentCat = selectedCategory !== 'all' ? CATEGORIES.find((c) => c.slug === selectedCategory) : undefined;
+  const subcategories = currentCat ? getSubcategories(currentCat.slug) : [];
+  const crumbs =
+    breadcrumbs ??
+    (currentCat ? getCategoryPath(currentCat.slug).map((c) => ({ href: `/category/${c.slug}`, label: c.name })) : []);
+
+  // Search: categories whose name or alias matches the query
+  const matchingCategories = useMemo(() => {
+    const q = searchText.trim().toLowerCase();
+    if (!q || currentCat) return [];
+    return CATEGORIES.filter((c) => [c.name, ...c.aliases].some((n) => n.toLowerCase().includes(q))).slice(0, 8);
+  }, [searchText, currentCat]);
+
+  const activeFilterCount = selectedBrands.length + (inStockOnly ? 1 : 0) + (maxPrice < priceCeiling ? 1 : 0);
+  const resetFilters = () => {
+    setSelectedBrands([]);
+    setInStockOnly(false);
+    setMaxPrice(priceCeiling);
+  };
 
   return (
-    <div className="max-w-7xl mx-auto px-4 py-10">
-      <div className="mb-8">
-        <h1 className="font-heading font-bold text-3xl text-[#101114]">{title}</h1>
-        {subtitle && <p className="text-sm text-gray-600 mt-1">{subtitle}</p>}
-        {subcategories.length > 0 && (
-          <div className="mt-4 flex flex-wrap gap-2">
-            {subcategories.map((sc) => (
-              <Link key={sc.slug} href={`/category/${sc.slug}`} className="px-3.5 py-1.5 rounded-full border border-gray-200 bg-white text-xs font-semibold text-[#101114] hover:border-[#D71920] hover:text-[#D71920]">
-                {sc.name}
-              </Link>
-            ))}
-          </div>
-        )}
+    <div className="max-w-7xl mx-auto px-4 py-8 md:py-10">
+      {/* Breadcrumbs */}
+      <nav aria-label="Breadcrumb" className="mb-4">
+        <ol className="flex flex-wrap items-center gap-1 text-xs text-gray-500">
+          <li>
+            <Link href="/" className="inline-flex items-center gap-1 hover:text-[#D71920]"><Home className="w-3.5 h-3.5" /> Home</Link>
+          </li>
+          <li className="flex items-center gap-1">
+            <ChevronRight className="w-3 h-3" />
+            <Link href="/shop" className="hover:text-[#D71920]">Shop</Link>
+          </li>
+          {crumbs.map((c, i) => (
+            <li key={c.href} className="flex items-center gap-1">
+              <ChevronRight className="w-3 h-3" />
+              {i === crumbs.length - 1 ? (
+                <span aria-current="page" className="font-semibold text-[#101114]">{c.label}</span>
+              ) : (
+                <Link href={c.href} className="hover:text-[#D71920]">{c.label}</Link>
+              )}
+            </li>
+          ))}
+        </ol>
+      </nav>
+
+      <div className="mb-6">
+        <h1 data-fx-skip className="font-heading font-bold text-2xl sm:text-3xl text-[#101114] flex items-center gap-3">
+          {currentCat && (
+            <span className="grid place-items-center w-10 h-10 rounded-xl bg-[#D71920]/10 text-[#D71920]">
+              <CategoryIcon name={currentCat.icon} className="w-5 h-5" />
+            </span>
+          )}
+          {title}
+        </h1>
+        {subtitle && <p className="text-sm text-gray-600 mt-1.5">{subtitle}</p>}
       </div>
 
-      <div className="grid grid-cols-1 lg:grid-cols-4 gap-8">
-        <aside className="bg-[#F4F5F7] rounded-2xl p-5 border border-gray-200 h-fit space-y-5">
-          <div className="flex items-center gap-2 font-heading font-bold text-sm text-[#101114]">
-            <SlidersHorizontal className="w-4 h-4 text-[#D71920]" /> Filter Products
+      {/* Sub-category cards */}
+      {subcategories.length > 0 && (
+        <div className="mb-8 grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-6 gap-2.5">
+          {subcategories.map((sc) => (
+            <Link
+              key={sc.slug}
+              href={`/category/${sc.slug}`}
+              className="group flex items-center gap-2.5 rounded-xl border border-gray-200 bg-white px-3 py-2.5 hover:border-[#D71920]/50 hover:-translate-y-0.5 hover:shadow-md transition-all duration-300"
+            >
+              <span className="grid place-items-center w-8 h-8 shrink-0 rounded-lg bg-[#F4F5F7] text-gray-600 group-hover:bg-[#D71920] group-hover:text-white transition">
+                <CategoryIcon name={sc.icon} className="w-4 h-4" />
+              </span>
+              <span className="min-w-0">
+                <span className="block text-xs font-semibold text-[#101114] leading-tight line-clamp-2">{sc.name}</span>
+                <span className="block text-[10px] text-gray-400 mt-0.5">{sc.count} item{sc.count === 1 ? '' : 's'}</span>
+              </span>
+            </Link>
+          ))}
+        </div>
+      )}
+
+      {matchingCategories.length > 0 && (
+        <div className="mb-6 flex flex-wrap items-center gap-2">
+          <span className="text-xs text-gray-500">Categories:</span>
+          {matchingCategories.map((c) => (
+            <Link key={c.slug} href={`/category/${c.slug}`} className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full border border-gray-200 bg-white text-xs font-semibold hover:border-[#D71920] hover:text-[#D71920]">
+              <CategoryIcon name={c.icon} className="w-3.5 h-3.5" /> {c.name}
+            </Link>
+          ))}
+        </div>
+      )}
+
+      <div className="grid grid-cols-1 lg:grid-cols-4 gap-6 lg:gap-8">
+        <button
+          type="button"
+          onClick={() => setFiltersOpen((o) => !o)}
+          aria-expanded={filtersOpen}
+          aria-controls="catalog-filters"
+          className="lg:hidden h-11 rounded-xl border border-gray-200 bg-[#F4F5F7] text-sm font-semibold flex items-center justify-center gap-2"
+        >
+          <SlidersHorizontal className="w-4 h-4 text-[#D71920]" /> Filters{activeFilterCount ? ` (${activeFilterCount})` : ''}
+        </button>
+
+        <aside
+          id="catalog-filters"
+          className={`${filtersOpen ? 'block' : 'hidden'} lg:block bg-[#F4F5F7] rounded-2xl p-5 border border-gray-200 h-fit space-y-5 lg:sticky lg:top-40`}
+        >
+          <div className="flex items-center justify-between">
+            <span className="flex items-center gap-2 font-heading font-bold text-sm text-[#101114]">
+              <SlidersHorizontal className="w-4 h-4 text-[#D71920]" /> Filter Products
+            </span>
+            {activeFilterCount > 0 && (
+              <button type="button" onClick={resetFilters} className="text-[11px] font-semibold text-[#D71920] inline-flex items-center gap-0.5">
+                <X className="w-3 h-3" /> Clear
+              </button>
+            )}
           </div>
 
           <div>
-            <label className="block text-xs font-semibold text-gray-600 mb-1.5">Keyword</label>
+            <label htmlFor="cb-keyword" className="block text-xs font-semibold text-gray-600 mb-1.5">Keyword</label>
             <input
+              id="cb-keyword"
               type="text"
               value={searchText}
               onChange={(e) => setSearchText(e.target.value)}
@@ -89,63 +228,83 @@ export function CatalogBrowser({
           </div>
 
           <div>
-            <label className="block text-xs font-semibold text-gray-600 mb-1.5">Category</label>
+            <label htmlFor="cb-category" className="block text-xs font-semibold text-gray-600 mb-1.5">Category</label>
             <select
+              id="cb-category"
               value={selectedCategory}
               onChange={(e) => setSelectedCategory(e.target.value)}
               className="w-full h-9 px-2.5 rounded-lg bg-white border border-gray-200 text-xs"
             >
               <option value="all">All Categories</option>
-              {CATEGORIES.map((c) => (
-                <option key={c.slug} value={c.slug}>{c.name}</option>
+              {CATEGORY_OPTIONS.map((c) => (
+                <option key={c.slug} value={c.slug}>{c.label}</option>
               ))}
             </select>
           </div>
 
-          <div>
-            <label className="block text-xs font-semibold text-gray-600 mb-1.5">Brand</label>
-            <select
-              value={selectedBrand}
-              onChange={(e) => setSelectedBrand(e.target.value)}
-              className="w-full h-9 px-2.5 rounded-lg bg-white border border-gray-200 text-xs"
-            >
-              <option value="all">All Brands</option>
-              {BRANDS.map((b) => (
-                <option key={b} value={b}>{b}</option>
-              ))}
-            </select>
-          </div>
+          <fieldset>
+            <legend className="block text-xs font-semibold text-gray-600 mb-1.5">Brand</legend>
+            {brandFacets.length === 0 ? (
+              <p className="text-[11px] text-gray-400">No brands in this selection</p>
+            ) : (
+              <div className="space-y-1.5">
+                {brandFacets.map(([brand, n]) => (
+                  <label key={brand} className="flex items-center gap-2 text-xs text-[#101114] cursor-pointer">
+                    <input
+                      type="checkbox"
+                      checked={selectedBrands.includes(brand)}
+                      onChange={(e) =>
+                        setSelectedBrands((b) => (e.target.checked ? [...b, brand] : b.filter((x) => x !== brand)))
+                      }
+                      className="w-3.5 h-3.5 accent-[#D71920]"
+                    />
+                    <span className="flex-1">{brand}</span>
+                    <span className="text-gray-400">{n}</span>
+                  </label>
+                ))}
+              </div>
+            )}
+          </fieldset>
 
           <div>
             <div className="flex justify-between text-xs font-semibold text-gray-600 mb-1.5">
-              <span>Max Price</span>
+              <label htmlFor="cb-price">Max Price</label>
               <span className="text-[#D71920]">{formatLkr(maxPrice)}</span>
             </div>
             <input
+              id="cb-price"
               type="range"
-              min={25000}
-              max={700000}
+              min={5000}
+              max={priceCeiling}
               step={5000}
               value={maxPrice}
               onChange={(e) => setMaxPrice(Number(e.target.value))}
               className="w-full accent-[#D71920]"
             />
           </div>
+
+          <label className="flex items-center gap-2 text-xs font-semibold text-gray-600 cursor-pointer">
+            <input type="checkbox" checked={inStockOnly} onChange={(e) => setInStockOnly(e.target.checked)} className="w-3.5 h-3.5 accent-[#D71920]" />
+            In stock only
+          </label>
         </aside>
 
-        <div className="lg:col-span-3">
+        <div className="lg:col-span-3 min-w-0">
           <div className="flex flex-wrap items-center justify-between gap-3 mb-5">
-            <p className="text-xs text-gray-600 font-medium">
-              Showing <span className="font-bold text-[#101114]">{filtered.length}</span> products
+            <p className="text-xs text-gray-600 font-medium" aria-live="polite">
+              Showing <span className="font-bold text-[#101114]">{filtered.length}</span> product{filtered.length === 1 ? '' : 's'}
             </p>
             <select
+              aria-label="Sort products"
               value={sortBy}
-              onChange={(e) => setSortBy(e.target.value as typeof sortBy)}
+              onChange={(e) => setSortBy(e.target.value as SortKey)}
               className="h-9 px-3 rounded-lg bg-[#F4F5F7] border border-gray-200 text-xs font-medium"
             >
               <option value="featured">Sort: Featured</option>
               <option value="price-asc">Price: Low to High</option>
               <option value="price-desc">Price: High to Low</option>
+              <option value="discount">Biggest Discount</option>
+              <option value="name">Name: A–Z</option>
             </select>
           </div>
 

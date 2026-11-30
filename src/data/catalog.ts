@@ -31,7 +31,15 @@ export interface Product {
 export interface Category {
   slug: string;
   name: string;
+  /** Short label for the nav bar (falls back to name). */
+  navLabel: string;
+  /** Lucide icon name, rendered by <CategoryIcon>. */
+  icon: string;
   parent: string | null;
+  /** Other names this category is known by (search + duplicate detection). */
+  aliases: string[];
+  /** Extra parents this category is cross-listed under (e.g. Monitors in Components). */
+  alsoIn: string[];
   image: string;
   count: number;
   description: string;
@@ -146,33 +154,101 @@ export const HERO_SLIDES: HeroSlide[] = [
   },
 ];
 
-const CATEGORY_META: Record<string, { image: string; description: string }> = {
-  laptops: { image: '/images/prod-business-laptop.webp', description: 'Brand new, gaming and used laptops' },
-  'brand-new-laptops': { image: '/images/prod-business-laptop.webp', description: 'Brand new ASUS, Dell & HP laptops' },
-  'gaming-laptops': { image: '/images/promo-gaming-laptops.webp', description: 'Gaming laptops' },
-  'used-laptops': { image: '/images/prod-business-laptop.webp', description: 'Used laptops' },
-  desktops: { image: '/images/prod-desktop-pc.webp', description: 'Desktop computers' },
-  'accessories-cables': { image: '/images/prod-peripherals.webp', description: 'Accessories & cables' },
-  'computer-components': { image: '/images/prod-motherboard.webp', description: 'PC components and casings' },
-  'computer-casing': { image: '/images/prod-desktop-pc.webp', description: 'PC casings' },
-  'gaming-gear': { image: '/images/prod-peripherals.webp', description: 'Gaming gear' },
-  'monitors-displays': { image: '/images/prod-monitor.webp', description: 'Monitors & displays' },
-  printers: { image: '/images/prod-printer.webp', description: 'HP, Epson & Canon ink tank printers' },
-  'printer-accessories': { image: '/images/prod-printer.webp', description: 'Toners, cartridges & ink bottles' },
-  toners: { image: '/images/prod-printer.webp', description: 'Printer toners' },
-  cartridges: { image: '/images/prod-printer.webp', description: 'Printer ink cartridges' },
-  'ink-bottles': { image: '/images/prod-printer.webp', description: 'Refill ink bottles for ink tank printers' },
+type Meta = { image: string; description: string; icon: string; navLabel?: string };
+const IMG = {
+  laptop: '/images/prod-business-laptop.webp', gaming: '/images/promo-gaming-laptops.webp', desktop: '/images/prod-desktop-pc.webp',
+  periph: '/images/prod-peripherals.webp', board: '/images/prod-motherboard.webp', monitor: '/images/prod-monitor.webp',
+  printer: '/images/prod-printer.webp', gpu: '/images/promo-gpu.webp',
+};
+const CATEGORY_META: Record<string, Meta> = {
+  laptops: { image: IMG.laptop, description: 'Brand new, gaming and used laptops', icon: 'Laptop' },
+  'brand-new-laptops': { image: IMG.laptop, description: 'Brand new ASUS, Dell & HP laptops', icon: 'Laptop' },
+  'gaming-laptops': { image: IMG.gaming, description: 'Gaming laptops', icon: 'Gamepad2' },
+  'used-laptops': { image: IMG.laptop, description: 'Used laptops', icon: 'Laptop' },
+  desktops: { image: IMG.desktop, description: 'Pre-built desktop computers', icon: 'Computer' },
+  'accessories-cables': { image: IMG.periph, description: 'Accessories, cables & adapters', icon: 'Cable', navLabel: 'Accessories' },
+  'computer-components': { image: IMG.board, description: 'CPUs, GPUs, RAM, storage and more', icon: 'Cpu', navLabel: 'Components' },
+  'computer-casing': { image: IMG.desktop, description: 'PC casings', icon: 'PcCase' },
+  'gaming-gear': { image: IMG.periph, description: 'Gaming gear', icon: 'Joystick' },
+  'monitors-displays': { image: IMG.monitor, description: 'Monitors & displays', icon: 'Monitor', navLabel: 'Monitors' },
+  printers: { image: IMG.printer, description: 'HP, Epson & Canon ink tank printers', icon: 'Printer' },
+  'printer-accessories': { image: IMG.printer, description: 'Toners, cartridges & ink bottles', icon: 'Package' },
+  toners: { image: IMG.printer, description: 'Printer toners', icon: 'Package' },
+  cartridges: { image: IMG.printer, description: 'Printer ink cartridges', icon: 'Package' },
+  'ink-bottles': { image: IMG.printer, description: 'Refill ink bottles for ink tank printers', icon: 'Droplets' },
+  processors: { image: IMG.board, description: 'Intel & AMD processors', icon: 'Cpu' },
+  'hard-disk-drives': { image: IMG.board, description: 'Internal hard disk drives', icon: 'HardDrive' },
+  'cpu-coolers': { image: IMG.board, description: 'Air and liquid CPU coolers', icon: 'Fan' },
+  'solid-state-drives': { image: IMG.board, description: 'SATA & NVMe SSDs', icon: 'HardDriveDownload' },
+  motherboards: { image: IMG.board, description: 'Motherboards', icon: 'CircuitBoard' },
+  'power-supplies': { image: IMG.board, description: 'Power supply units', icon: 'PlugZap' },
+  'memory-ram': { image: IMG.board, description: 'Desktop & laptop memory', icon: 'MemoryStick' },
+  'optical-disk-drives': { image: IMG.board, description: 'DVD writers & optical drives', icon: 'Disc3' },
+  'graphics-cards': { image: IMG.gpu, description: 'Graphics cards', icon: 'Microchip' },
+  'gaming-chairs': { image: IMG.periph, description: 'Gaming chairs', icon: 'Armchair' },
+  'mouse-mats': { image: IMG.periph, description: 'Mouse mats & desk pads', icon: 'RectangleHorizontal' },
+  'usb-rgb-hubs': { image: IMG.periph, description: 'USB & RGB hubs', icon: 'Usb' },
+  'cables-adapters': { image: IMG.periph, description: 'Cables & adapters', icon: 'Cable' },
+  'led-strips': { image: IMG.periph, description: 'LED strips', icon: 'Lightbulb' },
+  'thermal-paste': { image: IMG.board, description: 'Thermal paste', icon: 'Droplet' },
+  'cooling-fans': { image: IMG.board, description: 'Case & cooling fans', icon: 'Fan' },
+  'streaming-devices': { image: IMG.periph, description: 'Capture cards & streaming gear', icon: 'Cast' },
+  'laptop-cooling-pads': { image: IMG.laptop, description: 'Laptop cooling pads', icon: 'Wind' },
+  'gaming-backpacks': { image: IMG.laptop, description: 'Gaming & laptop backpacks', icon: 'Backpack' },
+  peripherals: { image: IMG.periph, description: 'Keyboards, mice, headsets & more', icon: 'Keyboard' },
+  keyboards: { image: IMG.periph, description: 'Keyboards', icon: 'Keyboard' },
+  mice: { image: IMG.periph, description: 'Mice', icon: 'Mouse' },
+  headsets: { image: IMG.periph, description: 'Headsets', icon: 'Headphones' },
+  speakers: { image: IMG.periph, description: 'Speakers', icon: 'Speaker' },
+  'headset-stands': { image: IMG.periph, description: 'Headset stands', icon: 'Headset' },
+  'gaming-controllers': { image: IMG.periph, description: 'Gaming controllers', icon: 'Gamepad2' },
+  'external-hard-drives': { image: IMG.periph, description: 'External hard drives', icon: 'HardDrive' },
+  webcams: { image: IMG.periph, description: 'Webcams', icon: 'Webcam' },
+  microphones: { image: IMG.periph, description: 'Microphones', icon: 'Mic' },
 };
 
-/** Live-site category tree (rdcomputers.lk menu). Count = published products. */
-export const CATEGORIES: Category[] = categoriesData.map((c) => ({
-  slug: c.slug,
-  name: c.name,
-  parent: c.parent,
-  image: CATEGORY_META[c.slug]?.image ?? '/images/prod-business-laptop.webp',
-  count: c.productCount,
-  description: CATEGORY_META[c.slug]?.description ?? c.name,
-}));
+/** Children of a category, including cross-listed ones (alsoIn). */
+function childrenOf(slug: string) {
+  return categoriesData.filter((c) => c.parent === slug || (c.alsoIn as string[]).includes(slug)).map((c) => c.slug);
+}
+
+/** The category and every category beneath it (used for filtering and counts). */
+export function getDescendantSlugs(slug: string): string[] {
+  const out = new Set<string>([slug]);
+  const walk = (s: string) =>
+    childrenOf(s).forEach((c) => {
+      if (!out.has(c)) {
+        out.add(c);
+        walk(c);
+      }
+    });
+  walk(slug);
+  return [...out];
+}
+
+/** Root → … → category, for breadcrumbs. */
+export function getCategoryPath(slug: string): { slug: string; name: string }[] {
+  const path: { slug: string; name: string }[] = [];
+  let cur = categoriesData.find((c) => c.slug === slug);
+  while (cur) {
+    path.unshift({ slug: cur.slug, name: cur.name });
+    const parent: string | null = cur.parent;
+    cur = parent ? categoriesData.find((c) => c.slug === parent) : undefined;
+  }
+  return path;
+}
+
+export function getSubcategories(slug: string): Category[] {
+  return childrenOf(slug)
+    .map((s) => CATEGORIES.find((c) => c.slug === s))
+    .filter((c): c is Category => Boolean(c));
+}
+
+/** Top-level order for the nav bar, mega menu and footer. */
+export const TOP_LEVEL_ORDER = [
+  'laptops', 'desktops', 'computer-components', 'peripherals', 'accessories-cables', 'monitors-displays',
+  'printers', 'gaming-chairs', 'gaming-gear',
+];
 
 export const BRANDS: string[] = brandsData.map((b) => b.name);
 
@@ -214,6 +290,32 @@ export const PRODUCTS: Product[] = productsData.map((p) => {
     sourceUrl: p.sourceUrl,
   };
 });
+
+/** Unified category tree: live-site categories + client-added ones (data/categories.json). Count = real products in the category or below it. */
+export const CATEGORIES: Category[] = categoriesData.map((c) => {
+  const meta = CATEGORY_META[c.slug];
+  const slugs = new Set(getDescendantSlugs(c.slug));
+  return {
+    slug: c.slug,
+    name: c.name,
+    navLabel: meta?.navLabel ?? c.name,
+    icon: meta?.icon ?? 'LayoutGrid',
+    parent: c.parent,
+    aliases: c.aliases as string[],
+    alsoIn: c.alsoIn as string[],
+    image: meta?.image ?? IMG.laptop,
+    count: PRODUCTS.filter((p) => p.categorySlugs.some((s) => slugs.has(s))).length,
+    description: meta?.description ?? c.name,
+  };
+});
+
+export const TOP_LEVEL_CATEGORIES: Category[] = [
+  ...TOP_LEVEL_ORDER.map((s) => CATEGORIES.find((c) => c.slug === s)).filter((c): c is Category => Boolean(c)),
+  ...CATEGORIES.filter((c) => !c.parent && !TOP_LEVEL_ORDER.includes(c.slug)),
+];
+
+/** Products currently on sale (regular price above selling price). */
+export const isOnSale = (p: Product) => !!p.originalPriceLkr && p.originalPriceLkr > p.priceLkr;
 
 export const SERVICES: ServiceItem[] = [
   {

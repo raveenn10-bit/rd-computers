@@ -9,7 +9,7 @@ export default async function SearchPage({
   return (
     <CatalogBrowser
       title={q ? `Search Results for "${q}"` : 'Search Catalog'}
-      subtitle="Instant search across laptops, gaming PCs, components, monitors & accessories."
+      subtitle="Search across laptops, printers, components, peripherals & accessories."
       initialQuery={q}
     />
   );

@@ -4,10 +4,13 @@ import Image from 'next/image';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { useEffect, useState } from 'react';
+import { createPortal } from 'react-dom';
 import {
   Search, Heart, ShoppingCart, User, Phone, Clock, Menu, X, ChevronDown, Cpu, MessageCircle,
 } from 'lucide-react';
-import { ANNOUNCEMENTS, BUSINESS_INFO, CATEGORIES, PRODUCTS } from '@/data/catalog';
+import { ANNOUNCEMENTS, BUSINESS_INFO, PRODUCTS, TOP_LEVEL_CATEGORIES } from '@/data/catalog';
+import { MegaMenu } from '@/components/nav/MegaMenu';
+import { MobileCategoryNav } from '@/components/nav/MobileCategoryNav';
 import { useStore } from '@/store/useStore';
 import { ChristmasLights } from '@/components/christmas/ChristmasLights';
 
@@ -18,7 +21,6 @@ export function Header() {
   const [query, setQuery] = useState('');
   const [showSuggestions, setShowSuggestions] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
-  const [megaMenuOpen, setMegaMenuOpen] = useState(false);
 
   useEffect(() => {
     const timer = setInterval(() => {
@@ -28,6 +30,19 @@ export function Header() {
   }, []);
 
   const cartCount = cart.reduce((sum, item) => sum + item.quantity, 0);
+  const [portalReady, setPortalReady] = useState(false);
+  useEffect(() => setPortalReady(true), []);
+  useEffect(() => {
+    if (!mobileMenuOpen) return;
+    const prev = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+    const onKey = (e: KeyboardEvent) => e.key === 'Escape' && setMobileMenuOpen(false);
+    document.addEventListener('keydown', onKey);
+    return () => {
+      document.body.style.overflow = prev;
+      document.removeEventListener('keydown', onKey);
+    };
+  }, [mobileMenuOpen]);
   const [scrolled, setScrolled] = useState(false);
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 12);
@@ -165,45 +180,14 @@ export function Header() {
       <nav className="hidden lg:block bg-[#F4F5F7]/80 border-t border-gray-200/80 relative">
         <div className="max-w-7xl mx-auto px-4 flex items-center justify-between h-11 text-sm font-medium">
           <div className="flex items-center gap-5">
-            <div
-              className="relative"
-              onMouseEnter={() => setMegaMenuOpen(true)}
-              onMouseLeave={() => setMegaMenuOpen(false)}
-            >
-              <button
-                type="button"
-                className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#D71920] text-white font-semibold text-xs uppercase tracking-wider"
+            <MegaMenu />
+            {TOP_LEVEL_CATEGORIES.map((c, i) => (
+              <Link
+                key={c.slug}
+                href={`/category/${c.slug}`}
+                className={`hover:text-[#D71920] transition whitespace-nowrap ${i >= 6 ? 'hidden 2xl:inline' : i >= 4 ? 'hidden xl:inline' : ''}`}
               >
-                All Categories <ChevronDown className="w-3.5 h-3.5" />
-              </button>
-              {megaMenuOpen && (
-                <div className="absolute left-0 top-full w-[720px] bg-white border border-gray-200 rounded-b-2xl shadow-2xl p-5 grid grid-cols-3 gap-x-4 gap-y-3 z-50">
-                  {CATEGORIES.filter((c) => !c.parent).map((cat) => (
-                    <div key={cat.slug} className="p-2.5 rounded-xl hover:bg-[#F4F5F7] transition">
-                      <Link href={`/category/${cat.slug}`} className="flex items-center justify-between gap-2">
-                        <span className="font-semibold text-[#101114] text-sm">{cat.name}</span>
-                        {cat.count > 0 && <span className="text-[10px] font-bold text-[#D71920]">{cat.count}</span>}
-                      </Link>
-                      {CATEGORIES.filter((sub) => sub.parent === cat.slug).map((sub) => (
-                        <div key={sub.slug}>
-                          <Link href={`/category/${sub.slug}`} className="mt-1 block text-xs text-gray-500 hover:text-[#D71920]">
-                            {sub.name}
-                          </Link>
-                          {CATEGORIES.filter((g) => g.parent === sub.slug).map((g) => (
-                            <Link key={g.slug} href={`/category/${g.slug}`} className="mt-0.5 ml-3 block text-[11px] text-gray-400 hover:text-[#D71920]">
-                              — {g.name}
-                            </Link>
-                          ))}
-                        </div>
-                      ))}
-                    </div>
-                  ))}
-                </div>
-              )}
-            </div>
-            {CATEGORIES.filter((c) => !c.parent).map((c) => (
-              <Link key={c.slug} href={`/category/${c.slug}`} className="hover:text-[#D71920] transition whitespace-nowrap">
-                {c.name}
+                {c.navLabel}
               </Link>
             ))}
             <Link href="/special-offers" className="text-[#D71920] font-bold">Special Offers</Link>
@@ -217,8 +201,9 @@ export function Header() {
         </div>
       </nav>
 
-      {mobileMenuOpen && (
-        <div className="fixed inset-0 z-50 bg-black/60 lg:hidden">
+      {mobileMenuOpen && portalReady &&
+        createPortal(
+        <div className="fixed inset-0 z-[80] bg-black/60 lg:hidden" onClick={(e) => e.target === e.currentTarget && setMobileMenuOpen(false)}>
           <div className="w-80 max-w-full h-full bg-white p-5 overflow-y-auto flex flex-col justify-between">
             <div>
               <div className="flex items-center justify-between pb-4 border-b border-gray-200">
@@ -237,16 +222,8 @@ export function Header() {
                 <Link href="/shop" onClick={() => setMobileMenuOpen(false)} className="block py-2 px-3 rounded-lg hover:bg-gray-100">
                   Shop All Products
                 </Link>
-                {CATEGORIES.map((c) => (
-                  <Link
-                    key={c.slug}
-                    href={`/category/${c.slug}`}
-                    onClick={() => setMobileMenuOpen(false)}
-                    className="block py-1.5 px-3 rounded-lg text-gray-700 hover:bg-gray-100"
-                  >
-                    {c.name}
-                  </Link>
-                ))}
+                <p className="pt-3 pb-1 px-3 text-[10px] font-bold uppercase tracking-widest text-gray-400">Categories</p>
+                <MobileCategoryNav onNavigate={() => setMobileMenuOpen(false)} />
                 <Link href="/services" onClick={() => setMobileMenuOpen(false)} className="block py-2 px-3 rounded-lg hover:bg-gray-100">
                   Services
                 </Link>
@@ -263,8 +240,9 @@ export function Header() {
               <p className="mt-1 font-semibold text-[#101114]">{BUSINESS_INFO.telephone}</p>
             </div>
           </div>
-        </div>
-      )}
+        </div>,
+          document.body
+        )}
       <ChristmasLights />
     </header>
   );

@@ -10,7 +10,7 @@ import { QuickViewModal } from '@/components/QuickViewModal';
 import { CustomPCBuilder } from '@/components/CustomPCBuilder';
 import { ChristmasScene3D } from '@/components/christmas/ChristmasScene3D';
 import { PromoVideoHero } from '@/components/PromoVideoHero';
-import { BRANDS, CATEGORIES, PRODUCTS, SERVICES, Product } from '@/data/catalog';
+import { BRANDS, TOP_LEVEL_CATEGORIES, PRODUCTS, SERVICES, Product } from '@/data/catalog';
 
 const PROMO_BANNERS = [
   { title: 'Brand New Laptops', tag: 'ASUS • Dell • HP', sub: 'From Rs. 189,000', href: '/category/brand-new-laptops', img: '/images/promo-office-pcs.webp', dark: false },
@@ -55,7 +55,7 @@ export default function HomePage() {
           </Link>
         </div>
         <div data-fx="stagger3d" className="flex gap-4 overflow-x-auto no-scrollbar pb-2 pt-2">
-          {CATEGORIES.map((cat) => (
+          {TOP_LEVEL_CATEGORIES.map((cat) => (
             <Link
               key={cat.slug}
               href={`/category/${cat.slug}`}

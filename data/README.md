@@ -6,7 +6,7 @@ WooCommerce Store API and WP REST API. Regenerate with `python3 scripts/build_da
 | File | Contents |
 |---|---|
 | products.json / products.csv | 10 published products: prices (regular + sale), specs, warranty, images, source URL, data issues |
-| categories.json | 11 categories from the live menu (5 have products) with old → new paths |
+| categories.json | 44 categories: 11 from the live menu + 33 added at client request (merged, no duplicates); aliases + cross-listings |
 | brands.json | ASUS, CANON, DELL, EPSON, GAMDIAS, HP |
 | company.json | Contact details, hours, payment methods, 3% online fee, with the source of each value |
 | pages.json | Pages + 4 blog posts (metadata only) |
