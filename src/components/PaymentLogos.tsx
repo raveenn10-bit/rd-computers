@@ -34,7 +34,7 @@ export const PAYMENT_BADGES = [
   { id: 'mastercard', src: '/images/payments/badge-mastercard.webp', alt: 'Mastercard', w: 197 },
   { id: 'amex', src: '/images/payments/badge-american-express.webp', alt: 'American Express', w: 245 },
   { id: 'bank', src: '/images/payments/badge-bank-transfer.webp', alt: 'Bank Transfer', w: 358 },
-  { id: 'koko', src: '/images/payments/badge-koko.webp', alt: 'KOKO – Buy now, pay later', w: 272 },
+  { id: 'koko', src: '/images/payments/badge-koko-v2.webp', alt: 'KOKO – Buy now, pay later', w: 272 },
 ] as const;
 
 /**
