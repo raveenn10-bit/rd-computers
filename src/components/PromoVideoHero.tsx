@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from 'react';
 import { Volume2, VolumeX, Pause, Play, ChevronDown } from 'lucide-react';
+import { FairyLights } from '@/components/christmas/Decor';
 
 const SOURCES = {
   desktop: { src: '/videos/rd-promo-desktop.mp4', poster: '/videos/rd-promo-desktop-poster.webp' },
@@ -83,6 +84,7 @@ export function PromoVideoHero() {
       aria-label="RD Computers brand video"
       className="relative w-full overflow-hidden bg-[#06070a] aspect-[9/16] max-h-[82svh] md:aspect-video md:max-h-[calc(100svh-150px)]"
     >
+      <FairyLights count={32} />
       {/* Poster shown instantly (also the no-JS fallback) */}
       <picture>
         <source media="(max-width: 767px)" srcSet={SOURCES.mobile.poster} />

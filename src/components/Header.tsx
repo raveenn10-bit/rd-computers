@@ -12,7 +12,6 @@ import { MainNav, MobileMainNav } from '@/components/nav/MainNav';
 import { MobileCategoryNav } from '@/components/nav/MobileCategoryNav';
 import { CategoryIcon } from '@/components/CategoryIcon';
 import { useStore } from '@/store/useStore';
-import { ChristmasLights } from '@/components/christmas/ChristmasLights';
 import { SocialIcon } from '@/components/BrandLogo';
 
 export function Header() {
@@ -180,7 +179,7 @@ export function Header() {
 
       <nav aria-label="Categories" className="lg:hidden border-t border-gray-200/80 bg-white">
         <div className="flex gap-2 overflow-x-auto no-scrollbar snap-x snap-mandatory scroll-px-4 px-4 py-2">
-          <Link href="/shop?tab=offers" className="snap-start shrink-0 inline-flex items-center gap-1.5 h-8 px-3 rounded-full bg-[#D71920] text-white text-xs font-semibold">
+          <Link data-sparkle href="/shop?tab=offers" className="snap-start shrink-0 inline-flex items-center gap-1.5 h-8 px-3 rounded-full bg-[#D71920] text-white text-xs font-semibold">
             Special Offers
           </Link>
           {TOP_LEVEL_CATEGORIES.map((c) => (
@@ -206,6 +205,7 @@ export function Header() {
             </Suspense>
           </div>
           <Link
+            data-sparkle
             href="/shop?tab=offers"
             className="inline-flex items-center gap-1.5 h-8 px-3.5 rounded-full bg-[#D71920] text-white text-xs font-bold uppercase tracking-wider hover:bg-[#B01218] transition"
           >
@@ -245,7 +245,6 @@ export function Header() {
         </div>,
           document.body
         )}
-      <ChristmasLights />
     </header>
   );
 }

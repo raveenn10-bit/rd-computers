@@ -8,7 +8,8 @@ import { HeroSlider } from '@/components/HeroSlider';
 import { ProductCard } from '@/components/ProductCard';
 import { QuickViewModal } from '@/components/QuickViewModal';
 import { CustomPCBuilder } from '@/components/CustomPCBuilder';
-import { ChristmasScene3D } from '@/components/christmas/ChristmasScene3D';
+import { ChristmasSale } from '@/components/christmas/ChristmasSale';
+import { Bokeh, FairyLights, GiftStack } from '@/components/christmas/Decor';
 import { PromoVideoHero } from '@/components/PromoVideoHero';
 import { BRANDS, TOP_LEVEL_CATEGORIES, PRODUCTS, SERVICES, Product } from '@/data/catalog';
 import { BrandLogo } from '@/components/BrandLogo';
@@ -82,17 +83,18 @@ export default function HomePage() {
         </div>
       </section>
 
-      <ChristmasScene3D />
+      <ChristmasSale />
 
-      <section className="xmas-offers relative overflow-hidden py-14">
-        <div className="candy-stripe absolute top-0 inset-x-0 h-2" aria-hidden />
+      <section className="xmas-offers relative overflow-hidden pt-16 pb-28 sm:pb-36">
+        <Bokeh tone="light" />
+        <FairyLights count={30} />
         <div className="max-w-7xl mx-auto px-4 relative">
         <div className="flex flex-wrap items-end justify-between gap-4 mb-6">
           <div>
             <span className="text-[11px] font-bold uppercase tracking-widest text-[#D71920]">02 / Seasonal Deals</span>
             <h2 className="font-heading font-bold text-2xl sm:text-3xl text-[#101114] tracking-tight">🎁 Christmas Special Offers</h2>
           </div>
-          <Link href="/shop?tab=offers" className="text-sm font-semibold text-[#D71920] flex items-center gap-1 hover:underline">
+          <Link data-sparkle href="/shop?tab=offers" className="text-sm font-semibold text-[#D71920] flex items-center gap-1 hover:underline">
             All Special Offers <ArrowRight className="w-4 h-4" />
           </Link>
         </div>
@@ -102,6 +104,8 @@ export default function HomePage() {
           ))}
         </div>
         </div>
+        <GiftStack side="left" />
+        <GiftStack side="right" />
       </section>
 
       {/* Promotional Banners Bento Grid */}

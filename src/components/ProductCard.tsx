@@ -3,7 +3,7 @@
 import Image from 'next/image';
 import Link from 'next/link';
 import { Heart, Eye, ShoppingCart, ArrowLeftRight } from 'lucide-react';
-import { Product, formatLkr, buildWhatsAppOrderUrl, priceLabel } from '@/data/catalog';
+import { Product, formatLkr, buildWhatsAppOrderUrl, priceLabel, isOnSale } from '@/data/catalog';
 import { useStore } from '@/store/useStore';
 import { StockBadge } from '@/components/StockBadge';
 import { SocialIcon } from '@/components/BrandLogo';
@@ -23,8 +23,33 @@ export function ProductCard({ product, onQuickView }: ProductCardProps) {
     `Hello RD Computers, I would like to enquire about:\n• ${product.name}\n• ${product.priceLkr === null ? 'Please send the price' : `Listed Price: ${formatLkr(product.priceLkr)}`}\nPlease confirm availability.`
   );
 
+  const festive = !!product.isChristmasOffer || isOnSale(product);
+  const tilt = (e: React.PointerEvent<HTMLDivElement>) => {
+    if (e.pointerType !== 'mouse') return;
+    const el = e.currentTarget;
+    const r = el.getBoundingClientRect();
+    const px = (e.clientX - r.left) / r.width;
+    const py = (e.clientY - r.top) / r.height;
+    el.style.setProperty('--ry', `${(px - 0.5) * 5}deg`);
+    el.style.setProperty('--rx', `${(0.5 - py) * 5}deg`);
+    el.style.setProperty('--mx', `${px * 100}%`);
+    el.style.setProperty('--my', `${py * 100}%`);
+  };
+  const untilt = (e: React.PointerEvent<HTMLDivElement>) => {
+    const el = e.currentTarget;
+    el.style.setProperty('--rx', '0deg');
+    el.style.setProperty('--ry', '0deg');
+  };
+
   return (
-    <div className="group bg-white border border-gray-200 rounded-xl overflow-hidden hover:border-[#D71920]/40 hover:-translate-y-1 hover:shadow-[0_18px_40px_-18px_rgba(16,17,20,0.35)] transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] flex flex-col">
+    <div className="h-full">
+    <div
+      className={`group relative h-full bg-white border border-gray-200 rounded-xl overflow-hidden hover:border-[#D71920]/40 hover:shadow-[0_18px_40px_-18px_rgba(16,17,20,0.35)] transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] flex flex-col ${
+        festive ? 'xmas-card' : 'hover:-translate-y-1'
+      }`}
+      onPointerMove={festive ? tilt : undefined}
+      onPointerLeave={festive ? untilt : undefined}
+    >
       <div className="relative aspect-square bg-white p-4 overflow-hidden border-b border-gray-100">
         <Link href={`/product/${product.slug}`} className="block w-full h-full relative">
           <Image
@@ -43,7 +68,7 @@ export function ProductCard({ product, onQuickView }: ProductCardProps) {
             </span>
           )}
           {product.isChristmasOffer && (
-            <span className="px-2 py-0.5 rounded bg-[#FFB800] text-[#101114] text-[10px] font-bold">
+            <span className="xmas-badge px-2 py-0.5 rounded bg-gradient-to-r from-[#F5C542] via-[#FFE08A] to-[#E8A317] text-[#101114] text-[10px] font-bold shadow-sm">
               XMAS OFFER
             </span>
           )}
@@ -140,6 +165,7 @@ export function ProductCard({ product, onQuickView }: ProductCardProps) {
               <button
                 type="button"
                 onClick={() => addToCart(product, 1)}
+                data-sparkle={festive ? '' : undefined}
                 className="col-span-4 py-2 px-2.5 rounded-lg bg-[#101114] hover:bg-[#D71920] text-white text-xs font-semibold flex items-center justify-center gap-1.5 transition"
               >
                 <ShoppingCart className="w-3.5 h-3.5" /> {product.stockStatus === 'Pre-Order' ? 'Pre-Order' : 'Add to Cart'}
@@ -157,6 +183,7 @@ export function ProductCard({ product, onQuickView }: ProductCardProps) {
           </div>
         </div>
       </div>
+    </div>
     </div>
   );
 }

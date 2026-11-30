@@ -11,6 +11,8 @@ import { ScrollFX } from '@/components/ScrollFX';
 import { SmoothScroll } from '@/components/motion/SmoothScroll';
 import { ScrollProgress } from '@/components/motion/ScrollProgress';
 import { SnowFall } from '@/components/christmas/SnowFall';
+import { GoldSparkles } from '@/components/christmas/GoldSparkles';
+import { Suspense } from 'react';
 
 const spaceGrotesk = Space_Grotesk({
   subsets: ['latin'],
@@ -78,7 +80,10 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <Footer />
         <MobileBottomNav />
         <WhatsAppFloat />
-        <SnowFall />
+        <Suspense>
+          <SnowFall />
+        </Suspense>
+        <GoldSparkles />
         <ScrollFX />
         <SmoothScroll />
         <ScrollProgress />

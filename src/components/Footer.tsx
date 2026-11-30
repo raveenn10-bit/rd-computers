@@ -7,6 +7,7 @@ import { MapPin, Phone, Mail, Send, Clock } from 'lucide-react';
 import { BUSINESS_INFO, TOP_LEVEL_CATEGORIES } from '@/data/catalog';
 import { PaymentLogos } from '@/components/PaymentLogos';
 import { SocialIcon } from '@/components/BrandLogo';
+import { Bokeh, SnowDrift } from '@/components/christmas/Decor';
 
 export function Footer() {
   const [email, setEmail] = useState('');
@@ -20,8 +21,10 @@ export function Footer() {
   };
 
   return (
-    <footer className="bg-[#101114] text-gray-300 pt-14 pb-8 border-t border-gray-800">
-      <div className="max-w-7xl mx-auto px-4 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10">
+    <footer className="relative overflow-hidden bg-[#101114] text-gray-300 pt-20 sm:pt-24 pb-8">
+      <SnowDrift />
+      <Bokeh tone="dark" className="opacity-60" />
+      <div className="relative z-10 max-w-7xl mx-auto px-4 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10">
         <div>
           <div className="mb-5">
             <Image
@@ -117,12 +120,12 @@ export function Footer() {
         </div>
       </div>
 
-      <div className="max-w-7xl mx-auto px-4 mt-10 flex flex-col sm:flex-row sm:items-center gap-3 text-xs">
+      <div className="relative z-10 max-w-7xl mx-auto px-4 mt-10 flex flex-col sm:flex-row sm:items-center gap-3 text-xs">
         <span className="text-gray-400 font-semibold uppercase tracking-wider text-[11px] shrink-0">We accept</span>
         <PaymentLogos />
       </div>
 
-      <div className="max-w-7xl mx-auto px-4 mt-6 pt-6 border-t border-gray-800 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-gray-400">
+      <div className="relative z-10 max-w-7xl mx-auto px-4 mt-6 pt-6 border-t border-gray-800 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-gray-400">
         <p>© 2026 RD Computers. All rights reserved.</p>
         <p>
           Designed & Developed by <span className="text-white font-semibold">{BUSINESS_INFO.developer}</span>.
