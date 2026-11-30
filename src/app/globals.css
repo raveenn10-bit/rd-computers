@@ -322,3 +322,20 @@ html.lenis, html.lenis body { height: auto; }
   .fairy-bulb, .fairy:hover .fairy-bulb, .bokeh-orb, .gift-bob, .xmas-card:hover .xmas-badge::after { animation: none !important; }
   .xmas-card { transform: none !important; }
 }
+
+/* Our Brands — monochrome logo wall, horizontal auto-scroll on all screens */
+.brand-marquee-inner { animation: brandScroll 45s linear infinite; }
+.brand-marquee:hover .brand-marquee-inner, .brand-marquee:focus-within .brand-marquee-inner { animation-play-state: paused; }
+@keyframes brandScroll { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+@media (max-width: 639px) { .brand-marquee-inner { animation-duration: 32s; } }
+.brand-chip { width: calc(var(--w) * .7); }
+.brand-img { width: 100% !important; height: calc(var(--h) * .7) !important; }
+@media (min-width: 640px) { .brand-chip { width: var(--w); } .brand-img { height: var(--h) !important; } }
+.brand-mono { opacity: .55; transition: opacity .35s ease; }
+.brand-color { opacity: 0; transition: opacity .35s ease; }
+.brand-chip:hover .brand-mono { opacity: 0; }
+.brand-chip:hover .brand-color { opacity: 1; }
+@media (prefers-reduced-motion: reduce) {
+  .brand-marquee { overflow-x: auto; }
+  .brand-marquee-inner { animation: none; }
+}
