@@ -81,7 +81,7 @@ export default function CheckoutPage() {
                   onChange={() => setPaymentMethod(m.id)}
                   className="sr-only"
                 />
-                <span className="flex items-center justify-between gap-2">
+                <span className="flex flex-wrap items-center justify-between gap-x-2 gap-y-1.5">
                   <span className="font-semibold text-sm text-[#101114]">{m.label}</span>
                   <PaymentMethodLogo id={m.id} />
                 </span>

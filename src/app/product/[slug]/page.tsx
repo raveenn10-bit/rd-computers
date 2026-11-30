@@ -5,6 +5,7 @@ import { notFound } from 'next/navigation';
 import { PRODUCTS, BUSINESS_INFO, formatLkr, buildWhatsAppOrderUrl, priceLabel, STOCK_META } from '@/data/catalog';
 import { StockBadge } from '@/components/StockBadge';
 import { ProductDetailActions } from '@/components/ProductDetailActions';
+import { PaymentBadgesInline } from '@/components/PaymentLogos';
 
 export function generateStaticParams() {
   return PRODUCTS.map((p) => ({ slug: p.slug }));
@@ -98,6 +99,8 @@ export default async function ProductDetailPage({ params }: { params: Promise<{ 
           <div className="mt-6">
             <ProductDetailActions product={product} waUrl={waUrl} />
           </div>
+
+          <PaymentBadgesInline className="mt-4" />
 
           <div className="mt-8 border border-gray-200 rounded-xl overflow-hidden">
             <div className="bg-[#F4F5F7] px-4 py-2.5 font-heading font-bold text-sm">Technical Specifications</div>

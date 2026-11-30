@@ -116,8 +116,8 @@ export function Footer() {
         </div>
       </div>
 
-      <div className="max-w-7xl mx-auto px-4 mt-10 flex flex-wrap items-center gap-2 text-xs">
-        <span className="text-gray-400 mr-1">We accept:</span>
+      <div className="max-w-7xl mx-auto px-4 mt-10 flex flex-col sm:flex-row sm:items-center gap-3 text-xs">
+        <span className="text-gray-400 font-semibold uppercase tracking-wider text-[11px] shrink-0">We accept</span>
         <PaymentLogos />
       </div>
 
