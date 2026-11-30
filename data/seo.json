@@ -399,8 +399,8 @@
     },
     {
       "slug": "network-cable-cat6-5m",
-      "title": "Cat6 Network Cable 6.5m – RD Computers",
-      "description": "Cat6 Network Cable 6.5m"
+      "title": "Cat6 Network Cable 5m – RD Computers",
+      "description": "Cat6 Network Cable 5m"
     },
     {
       "slug": "network-cable-cat6-10m",
@@ -446,6 +446,11 @@
       "slug": "canon-lbp6030-laser-printer",
       "title": "Canon LBP6030 Laser Printer – RD Computers",
       "description": "Mono laser print; 18 ppm print speed; Compact design; 01 Year Warranty"
+    },
+    {
+      "slug": "microlab-m280bt-subwoofer",
+      "title": "Microlab M280BT Subwoofer – RD Computers",
+      "description": "2.1 Bluetooth Subwoofer System; Bluetooth; 46W RMS; USB / AUX; 06 Month Warranty"
     }
   ],
   "liveSiteFindings": [

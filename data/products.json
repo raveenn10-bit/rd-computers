@@ -2331,7 +2331,12 @@
     "sku": null,
     "name": "Microlab M890BT Subwoofer",
     "fullName": "Microlab M890BT Subwoofer",
-    "keySpecs": [],
+    "keySpecs": [
+      "2.1 3-Way",
+      "Bluetooth 5.3",
+      "40W RMS",
+      "USB / SD / FM"
+    ],
     "brand": "MICROLAB",
     "categories": [
       "speakers",
@@ -2339,18 +2344,24 @@
     ],
     "primaryCategory": "speakers",
     "tags": [],
-    "regularPriceLkr": null,
-    "salePriceLkr": null,
+    "regularPriceLkr": 19900,
+    "salePriceLkr": 19900,
     "discountPercent": 0,
     "currency": "LKR",
     "inStock": null,
     "stockQuantity": null,
     "condition": null,
-    "warranty": null,
+    "warranty": "06 Month Company Warranty",
     "shortDescription": [],
-    "specs": {},
+    "specs": {
+      "Type": "2.1 3-Way Bluetooth Subwoofer",
+      "Bluetooth": "5.3",
+      "Output": "40W RMS",
+      "Inputs": "USB / SD / FM"
+    },
     "images": [
-      "/images/products/accessories-components/54-microlab-m890bt-subwoofer.webp"
+      "/images/products/accessories-components/54-microlab-m890bt-subwoofer.webp",
+      "/images/products/promos/microlab-m890bt-christmas.webp"
     ],
     "sourceUrl": null,
     "newPath": "/product/microlab-m890bt-subwoofer",
@@ -3259,10 +3270,12 @@
     ],
     "brand": "",
     "categories": [
+      "network-cables",
+      "network-accessories",
       "cables-adapters",
       "accessories-cables"
     ],
-    "primaryCategory": "cables-adapters",
+    "primaryCategory": "network-cables",
     "tags": [],
     "regularPriceLkr": 350,
     "salePriceLkr": 350,
@@ -3301,10 +3314,12 @@
     ],
     "brand": "",
     "categories": [
+      "network-cables",
+      "network-accessories",
       "cables-adapters",
       "accessories-cables"
     ],
-    "primaryCategory": "cables-adapters",
+    "primaryCategory": "network-cables",
     "tags": [],
     "regularPriceLkr": 550,
     "salePriceLkr": 550,
@@ -3334,19 +3349,21 @@
     "clientListNo": null,
     "slug": "network-cable-cat6-5m",
     "sku": null,
-    "name": "Cat6 Network Cable 6.5m",
-    "fullName": "Cat6 Network Cable 6.5m",
+    "name": "Cat6 Network Cable 5m",
+    "fullName": "Cat6 Network Cable 5m",
     "keySpecs": [
-      "6.5m",
+      "5m",
       "Cat6",
       "RJ45"
     ],
     "brand": "",
     "categories": [
+      "network-cables",
+      "network-accessories",
       "cables-adapters",
       "accessories-cables"
     ],
-    "primaryCategory": "cables-adapters",
+    "primaryCategory": "network-cables",
     "tags": [],
     "regularPriceLkr": 750,
     "salePriceLkr": 750,
@@ -3359,7 +3376,7 @@
     "shortDescription": [],
     "specs": {
       "Type": "Cat6 Network Cable",
-      "Length": "6.5m"
+      "Length": "5m"
     },
     "images": [
       "/images/products/cables/network-cable-cat6-5m.webp"
@@ -3385,10 +3402,12 @@
     ],
     "brand": "",
     "categories": [
+      "network-cables",
+      "network-accessories",
       "cables-adapters",
       "accessories-cables"
     ],
-    "primaryCategory": "cables-adapters",
+    "primaryCategory": "network-cables",
     "tags": [],
     "regularPriceLkr": 1000,
     "salePriceLkr": 1000,
@@ -3427,10 +3446,12 @@
     ],
     "brand": "",
     "categories": [
+      "network-cables",
+      "network-accessories",
       "cables-adapters",
       "accessories-cables"
     ],
-    "primaryCategory": "cables-adapters",
+    "primaryCategory": "network-cables",
     "tags": [],
     "regularPriceLkr": 1250,
     "salePriceLkr": 1250,
@@ -3747,5 +3768,59 @@
     "sourceUrl": null,
     "newPath": "/product/canon-lbp6030-laser-printer",
     "dataIssues": []
+  },
+  {
+    "id": "rd-s01",
+    "wpId": null,
+    "clientListNo": null,
+    "slug": "microlab-m280bt-subwoofer",
+    "sku": null,
+    "name": "Microlab M280BT Subwoofer",
+    "fullName": "Microlab M280BT Subwoofer",
+    "keySpecs": [
+      "2.1",
+      "Bluetooth",
+      "46W RMS",
+      "USB / AUX"
+    ],
+    "brand": "MICROLAB",
+    "categories": [
+      "speakers",
+      "peripherals"
+    ],
+    "primaryCategory": "speakers",
+    "tags": [
+      "MICROLAB",
+      "SPEAKERS"
+    ],
+    "regularPriceLkr": 16000,
+    "salePriceLkr": 16000,
+    "discountPercent": 0,
+    "currency": "LKR",
+    "inStock": null,
+    "stockQuantity": null,
+    "condition": "Brand New",
+    "warranty": "06 Month Warranty",
+    "shortDescription": [
+      "2.1 Bluetooth Subwoofer System",
+      "Bluetooth",
+      "46W RMS",
+      "USB / AUX",
+      "06 Month Warranty"
+    ],
+    "specs": {
+      "Model": "Microlab M280BT",
+      "Type": "2.1 Bluetooth Subwoofer System",
+      "Output": "46W RMS",
+      "Inputs": "Bluetooth / USB / AUX"
+    },
+    "images": [
+      "/images/products/promos/microlab-m280bt-christmas.webp"
+    ],
+    "sourceUrl": null,
+    "newPath": "/product/microlab-m280bt-subwoofer",
+    "dataIssues": [
+      "Stock status not supplied"
+    ]
   }
 ]

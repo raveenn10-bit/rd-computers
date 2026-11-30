@@ -9,11 +9,11 @@
     "Rendered homepage and product page"
   ],
   "totals": {
-    "products": 89,
-    "categoriesWithProducts": 15,
-    "categoriesInMenu": 46,
+    "products": 90,
+    "categoriesWithProducts": 17,
+    "categoriesInMenu": 48,
     "brands": 17,
-    "uniqueImages": 109,
+    "uniqueImages": 111,
     "imagesDownloaded": 0,
     "pages": 3,
     "posts": 4,
@@ -373,6 +373,9 @@
       "Stock status not supplied"
     ],
     "rd-v04": [
+      "Stock status not supplied"
+    ],
+    "rd-s01": [
       "Stock status not supplied"
     ]
   }

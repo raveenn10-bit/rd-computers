@@ -214,6 +214,8 @@ const CATEGORY_META: Record<string, Meta> = {
   'mouse-mats': { image: IMG.periph, description: 'Mouse mats & desk pads', icon: 'RectangleHorizontal' },
   'usb-rgb-hubs': { image: IMG.periph, description: 'USB & RGB hubs', icon: 'Usb' },
   'cables-adapters': { image: IMG.periph, description: 'Cables & adapters', icon: 'Cable' },
+  'network-accessories': { image: '/images/products/cables/network-cable-cat6-10m.webp', description: 'Network cables & accessories', icon: 'Network', navLabel: 'Networking' },
+  'network-cables': { image: '/images/products/cables/network-cable-cat6-10m.webp', description: 'Cat6 network cables', icon: 'Cable' },
   'led-strips': { image: IMG.periph, description: 'LED strips', icon: 'Lightbulb' },
   'thermal-paste': { image: IMG.board, description: 'Thermal paste', icon: 'Droplet' },
   'cooling-fans': { image: IMG.board, description: 'Case & cooling fans', icon: 'Fan' },
@@ -277,7 +279,7 @@ export function getSubcategories(slug: string, { includeEmpty = false } = {}): C
 
 /** Top-level order for the nav bar, mega menu and footer. */
 export const TOP_LEVEL_ORDER = [
-  'laptops', 'desktops', 'computer-components', 'peripherals', 'accessories-cables', 'monitors-displays',
+  'laptops', 'desktops', 'computer-components', 'peripherals', 'accessories-cables', 'network-accessories', 'monitors-displays',
   'printers', 'ups', 'cctv', 'gaming-chairs', 'gaming-gear',
 ];
 

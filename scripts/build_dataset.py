@@ -131,6 +131,8 @@ CATEGORIES = [
   ('mouse-mats', 'Mouse Mats', 'accessories-cables', 'new'),
   ('usb-rgb-hubs', 'USB & RGB Hubs', 'accessories-cables', 'new'),
   ('cables-adapters', 'Cables & Adapters', 'accessories-cables', 'new'),
+  ('network-accessories', 'Network Accessories', None, 'new'),
+  ('network-cables', 'Network Cables', 'network-accessories', 'new'),
   ('led-strips', 'LED Strips', 'accessories-cables', 'new'),
   ('thermal-paste', 'Thermal Paste', 'accessories-cables', 'new'),
   ('cooling-fans', 'Cooling Fans', 'accessories-cables', 'new'),
@@ -230,7 +232,7 @@ CABLE_TYPES = [  # (slug prefix, display name, chips) — checked longest prefix
   ('dp-to-dp-cable', 'DisplayPort to DisplayPort Cable', ['DP to DP']),
 ]
 def _len_m(slug):
-    m = _re.search(r'(\d+(?:-5)?)m$', slug)
+    m = _re.search(r'(?<![a-z\d])(\d+(?:-5)?)m$', slug)
     return float(m.group(1).replace('-5', '.5'))
 CABLES = json.load(open(os.path.join(ROOT, 'data', 'cables-manifest.json')))
 CABLES.sort(key=lambda c: ([t[0] for t in CABLE_TYPES].index(next(t[0] for t in CABLE_TYPES if c['slug'].startswith(t[0]))), _len_m(c['slug'])))
@@ -239,7 +241,8 @@ for i, c in enumerate(CABLES, 1):
     length = f"{_len_m(c['slug']):g}m"
     PRODUCTS.append(dict(
         id=f'rd-c{i:02d}', slug=c['slug'], name=f'{label} {length}', regular=c['price'], sale=c['price'],
-        cats=['cables-adapters', 'accessories-cables'], brand='', tags=[], images=[c['image']], short=[],
+        cats=(['network-cables', 'network-accessories'] if prefix == 'network-cable-cat6' else []) + ['cables-adapters', 'accessories-cables'],
+        brand='', tags=[], images=[c['image']], short=[],
         specs={'Type': label, 'Length': length}, warranty=None, condition=None,
         issues=['Stock status not supplied'], _chips=[length] + chips, _stockUnknown=True,
     ))
@@ -268,6 +271,22 @@ PRODUCTS.append(dict(
     specs={'Model': 'Canon LBP6030', 'Type': 'Mono Laser Printer', 'Print Speed': '18 ppm'},
     warranty='01 Year Warranty', condition='Brand New', issues=[],
     _chips=['Mono Laser', '18 ppm', 'Compact'], _stockUnknown=True,
+))
+
+# ── Microlab subwoofers (client promo posters, WhatsApp 2026-11-30) ──
+for p in PRODUCTS:
+    if p['slug'] == 'microlab-m890bt-subwoofer':
+        p.update(regular=19900, sale=19900, warranty='06 Month Company Warranty', _stockUnknown=True,
+                 _chips=['2.1 3-Way', 'Bluetooth 5.3', '40W RMS', 'USB / SD / FM'])
+        p['images'] = p['images'][:1] + [PROMO + 'microlab-m890bt-christmas.webp'] + p['images'][1:]
+        p['specs'] = {**p.get('specs', {}), 'Type': '2.1 3-Way Bluetooth Subwoofer', 'Bluetooth': '5.3', 'Output': '40W RMS', 'Inputs': 'USB / SD / FM'}
+PRODUCTS.append(dict(
+    id='rd-s01', slug='microlab-m280bt-subwoofer', name='Microlab M280BT Subwoofer', regular=16000, sale=16000,
+    cats=['speakers', 'peripherals'], brand='MICROLAB', tags=['MICROLAB', 'SPEAKERS'], images=[PROMO + 'microlab-m280bt-christmas.webp'],
+    short=['2.1 Bluetooth Subwoofer System', 'Bluetooth', '46W RMS', 'USB / AUX', '06 Month Warranty'],
+    specs={'Model': 'Microlab M280BT', 'Type': '2.1 Bluetooth Subwoofer System', 'Output': '46W RMS', 'Inputs': 'Bluetooth / USB / AUX'},
+    warranty='06 Month Warranty', condition='Brand New', issues=['Stock status not supplied'],
+    _chips=['2.1', 'Bluetooth', '46W RMS', 'USB / AUX'], _stockUnknown=True,
 ))
 
 assert len({p['slug'] for p in PRODUCTS}) == len(PRODUCTS), 'duplicate product slug'

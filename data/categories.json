@@ -349,6 +349,30 @@
     "note": "New category requested by client (not on live site)"
   },
   {
+    "slug": "network-accessories",
+    "name": "Network Accessories",
+    "parent": null,
+    "aliases": [],
+    "alsoIn": [],
+    "wpId": null,
+    "productCount": 5,
+    "sourceUrl": null,
+    "newPath": "/category/network-accessories",
+    "note": "New category requested by client (not on live site)"
+  },
+  {
+    "slug": "network-cables",
+    "name": "Network Cables",
+    "parent": "network-accessories",
+    "aliases": [],
+    "alsoIn": [],
+    "wpId": null,
+    "productCount": 5,
+    "sourceUrl": null,
+    "newPath": "/category/network-cables",
+    "note": "New category requested by client (not on live site)"
+  },
+  {
     "slug": "led-strips",
     "name": "LED Strips",
     "parent": "accessories-cables",
@@ -427,7 +451,7 @@
     "aliases": [],
     "alsoIn": [],
     "wpId": null,
-    "productCount": 5,
+    "productCount": 6,
     "sourceUrl": null,
     "newPath": "/category/peripherals",
     "note": "New category requested by client (not on live site)"
@@ -475,7 +499,7 @@
     "aliases": [],
     "alsoIn": [],
     "wpId": null,
-    "productCount": 1,
+    "productCount": 2,
     "sourceUrl": null,
     "newPath": "/category/speakers",
     "note": "New category requested by client (not on live site)"
