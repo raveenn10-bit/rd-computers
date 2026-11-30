@@ -1,9 +1,10 @@
 'use client';
 
 import { useState } from 'react';
-import { MessageCircle, ShieldAlert } from 'lucide-react';
+import { MessageCircle, Info } from 'lucide-react';
 import { useStore } from '@/store/useStore';
-import { formatLkr, buildWhatsAppOrderUrl } from '@/data/catalog';
+import { PaymentMethodLogo } from '@/components/PaymentLogos';
+import { formatLkr, buildWhatsAppOrderUrl, calcOrderTotals, PAYMENT_METHODS } from '@/data/catalog';
 
 export default function CheckoutPage() {
   const { cart } = useStore();
@@ -11,20 +12,23 @@ export default function CheckoutPage() {
   const [phone, setPhone] = useState('');
   const [address, setAddress] = useState('');
   const [deliveryMethod, setDeliveryMethod] = useState('pickup');
+  const [paymentMethod, setPaymentMethod] = useState<string>('cash');
 
   const subtotal = cart.reduce((s, i) => s + i.product.priceLkr * i.quantity, 0);
+  const { onlineFee, total } = calcOrderTotals(subtotal);
+  const paymentLabel = PAYMENT_METHODS.find((m) => m.id === paymentMethod)?.label ?? 'Cash';
   const waUrl = buildWhatsAppOrderUrl(
     `Hello RD Computers, Order Request (Checkout UI):\n` +
-      `Customer: ${name || 'Customer'}\nPhone: ${phone || 'N/A'}\nMethod: ${deliveryMethod}\nAddress: ${address || 'Minuwangoda Pickup'}\n\nItems:\n` +
+      `Customer: ${name || 'Customer'}\nPhone: ${phone || 'N/A'}\nMethod: ${deliveryMethod}\nPayment: ${paymentLabel}\nAddress: ${address || 'Minuwangoda Pickup'}\n\nItems:\n` +
       cart.map((c) => `• ${c.product.name} x${c.quantity} (${formatLkr(c.product.priceLkr * c.quantity)})`).join('\n') +
-      `\n\nEstimated Total: ${formatLkr(subtotal)}`
+      `\n\nSubtotal: ${formatLkr(subtotal)}\nOnline Order Fee (3%): ${formatLkr(onlineFee)}\nEstimated Total: ${formatLkr(total)}`
   );
 
   return (
     <div className="max-w-5xl mx-auto px-4 py-10">
-      <h1 className="font-heading font-bold text-3xl text-[#101114] mb-2">Checkout Demonstration</h1>
+      <h1 className="font-heading font-bold text-3xl text-[#101114] mb-2">Checkout</h1>
       <p className="text-sm text-gray-600 mb-6">
-        Phase 01 Frontend Preview — No online payment is processed here. Submit your order summary directly via WhatsApp to confirm stock and payment.
+        Choose your delivery and payment method, then send your order via WhatsApp. Our team will confirm stock and payment details.
       </p>
 
       <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
@@ -59,6 +63,32 @@ export default function CheckoutPage() {
             onChange={(e) => setAddress(e.target.value)}
             className="w-full p-3 rounded-lg bg-[#F4F5F7] border border-gray-200 text-sm"
           />
+
+          <h2 className="font-heading font-bold text-lg pt-2">Payment Method</h2>
+          <div className="grid grid-cols-2 gap-3" role="radiogroup" aria-label="Payment method">
+            {PAYMENT_METHODS.map((m) => (
+              <label
+                key={m.id}
+                className={`cursor-pointer rounded-xl border p-3 transition ${
+                  paymentMethod === m.id ? 'border-[#D71920] bg-red-50 ring-1 ring-[#D71920]' : 'border-gray-200 bg-[#F4F5F7] hover:border-gray-300'
+                }`}
+              >
+                <input
+                  type="radio"
+                  name="payment"
+                  value={m.id}
+                  checked={paymentMethod === m.id}
+                  onChange={() => setPaymentMethod(m.id)}
+                  className="sr-only"
+                />
+                <span className="flex items-center justify-between gap-2">
+                  <span className="font-semibold text-sm text-[#101114]">{m.label}</span>
+                  <PaymentMethodLogo id={m.id} />
+                </span>
+                <span className="block text-[11px] text-gray-500 mt-0.5 leading-snug">{m.note}</span>
+              </label>
+            ))}
+          </div>
         </div>
 
         <div className="bg-[#101114] text-white rounded-2xl p-6 space-y-4 h-fit">
@@ -71,13 +101,18 @@ export default function CheckoutPage() {
               </div>
             ))}
           </div>
-          <div className="flex justify-between items-baseline">
-            <span className="text-sm text-gray-400">Estimated Total</span>
-            <span className="font-heading font-bold text-2xl text-[#FFB800]">{formatLkr(subtotal)}</span>
+          <div className="space-y-1.5 text-sm">
+            <div className="flex justify-between"><span className="text-gray-400">Subtotal</span><span>{formatLkr(subtotal)}</span></div>
+            <div className="flex justify-between"><span className="text-gray-400">Online Order Fee (3%)</span><span>{formatLkr(onlineFee)}</span></div>
+            <div className="flex justify-between"><span className="text-gray-400">Payment</span><span>{paymentLabel}</span></div>
           </div>
-          <div className="p-3 rounded-lg bg-amber-500/15 border border-amber-500/30 text-amber-200 text-xs flex gap-2">
-            <ShieldAlert className="w-4 h-4 shrink-0 mt-0.5 text-[#FFB800]" />
-            <span>Demo UI only — no card or payment gateway transaction is executed in Phase 01.</span>
+          <div className="flex justify-between items-baseline border-t border-gray-800 pt-3">
+            <span className="text-sm text-gray-400">Estimated Total</span>
+            <span className="font-heading font-bold text-2xl text-[#FFB800]">{formatLkr(total)}</span>
+          </div>
+          <div className="p-3 rounded-lg bg-white/5 border border-white/10 text-gray-300 text-xs flex gap-2">
+            <Info className="w-4 h-4 shrink-0 mt-0.5 text-[#FFB800]" />
+            <span>A 3% online order fee applies to all orders placed through the website. Final price is confirmed by our team on WhatsApp.</span>
           </div>
           <a
             href={waUrl}

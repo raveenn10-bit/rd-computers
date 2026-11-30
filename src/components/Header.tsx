@@ -5,7 +5,7 @@ import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { useEffect, useState } from 'react';
 import {
-  Search, Heart, ShoppingCart, User, Phone, Menu, X, ChevronDown, Cpu, MessageCircle,
+  Search, Heart, ShoppingCart, User, Phone, Clock, Menu, X, ChevronDown, Cpu, MessageCircle,
 } from 'lucide-react';
 import { ANNOUNCEMENTS, BUSINESS_INFO, CATEGORIES, PRODUCTS } from '@/data/catalog';
 import { useStore } from '@/store/useStore';
@@ -51,6 +51,7 @@ export function Header() {
             <a href={`tel:${BUSINESS_INFO.telephone.replace(/\s/g, '')}`} className="flex items-center gap-1 hover:text-white">
               <Phone className="w-3.5 h-3.5 text-[#D71920]" /> {BUSINESS_INFO.telephone}
             </a>
+            <span className="flex items-center gap-1"><Clock className="w-3.5 h-3.5 text-[#D71920]" /> Open {BUSINESS_INFO.openingHours}</span>
             <Link href="/warranty" className="hover:text-white">Warranty</Link>
             <Link href="/contact" className="hover:text-white">Minuwangoda Store</Link>
           </div>
@@ -71,9 +72,9 @@ export function Header() {
             <Image
               src="/images/rd-logo.webp"
               alt="RD Computers Minuwangoda"
-              width={116}
-              height={58}
-              className="h-11 w-auto object-contain"
+              width={900}
+              height={111}
+              className="h-[18px] min-[400px]:h-5 sm:h-7 lg:h-8 w-auto object-contain"
               priority
             />
           </Link>
@@ -132,7 +133,7 @@ export function Header() {
           <Link href="/account" className="p-2 rounded-xl hover:bg-[#F4F5F7] text-[#101114]" aria-label="Account">
             <User className="w-5 h-5" />
           </Link>
-          <Link href="/wishlist" className="relative p-2 rounded-xl hover:bg-[#F4F5F7] text-[#101114]" aria-label="Wishlist">
+          <Link href="/wishlist" className="relative hidden sm:block p-2 rounded-xl hover:bg-[#F4F5F7] text-[#101114]" aria-label="Wishlist">
             <Heart className="w-5 h-5" />
             {wishlist.length > 0 && (
               <span className="absolute -top-0.5 -right-0.5 min-w-[18px] h-[18px] rounded-full bg-[#D71920] text-white text-[10px] font-bold flex items-center justify-center px-1">
@@ -207,7 +208,7 @@ export function Header() {
           <div className="w-80 max-w-full h-full bg-white p-5 overflow-y-auto flex flex-col justify-between">
             <div>
               <div className="flex items-center justify-between pb-4 border-b border-gray-200">
-                <Image src="/images/rd-logo.webp" alt="RD Computers" width={100} height={50} className="h-9 w-auto object-contain" />
+                <Image src="/images/rd-logo.webp" alt="RD Computers" width={900} height={111} className="h-6 w-auto object-contain" />
                 <button type="button" onClick={() => setMobileMenuOpen(false)} aria-label="Close menu">
                   <X className="w-6 h-6" />
                 </button>

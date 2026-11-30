@@ -3,8 +3,9 @@
 import Image from 'next/image';
 import Link from 'next/link';
 import { useState } from 'react';
-import { MapPin, Phone, Mail, Instagram, MessageCircle, Send } from 'lucide-react';
+import { MapPin, Phone, Mail, Instagram, MessageCircle, Send, Clock } from 'lucide-react';
 import { BUSINESS_INFO, CATEGORIES } from '@/data/catalog';
+import { PaymentLogos } from '@/components/PaymentLogos';
 
 export function Footer() {
   const [email, setEmail] = useState('');
@@ -21,13 +22,13 @@ export function Footer() {
     <footer className="bg-[#101114] text-gray-300 pt-14 pb-8 border-t border-gray-800">
       <div className="max-w-7xl mx-auto px-4 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10">
         <div>
-          <div className="inline-block bg-white rounded-xl px-3.5 py-2 mb-4 shadow-sm">
+          <div className="mb-5">
             <Image
-              src="/images/rd-logo.webp"
+              src="/images/rd-logo-light.webp"
               alt="RD Computers"
-              width={116}
-              height={58}
-              className="h-10 w-auto object-contain"
+              width={900}
+              height={111}
+              className="h-8 w-auto object-contain"
             />
           </div>
           <p className="text-sm text-gray-400 leading-relaxed mb-4">
@@ -44,6 +45,9 @@ export function Footer() {
             <a href={`mailto:${BUSINESS_INFO.email}`} className="flex items-center gap-2 hover:text-white">
               <Mail className="w-4 h-4 text-[#D71920]" /> {BUSINESS_INFO.email}
             </a>
+            <p className="flex items-center gap-2">
+              <Clock className="w-4 h-4 text-[#D71920]" /> Open daily {BUSINESS_INFO.openingHours}
+            </p>
           </div>
         </div>
 
@@ -111,7 +115,12 @@ export function Footer() {
         </div>
       </div>
 
-      <div className="max-w-7xl mx-auto px-4 mt-10 pt-6 border-t border-gray-800 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-gray-400">
+      <div className="max-w-7xl mx-auto px-4 mt-10 flex flex-wrap items-center gap-2 text-xs">
+        <span className="text-gray-400 mr-1">We accept:</span>
+        <PaymentLogos />
+      </div>
+
+      <div className="max-w-7xl mx-auto px-4 mt-6 pt-6 border-t border-gray-800 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-gray-400">
         <p>© 2026 RD Computers. All rights reserved.</p>
         <p>
           Designed & Developed by <span className="text-white font-semibold">{BUSINESS_INFO.developer}</span>.

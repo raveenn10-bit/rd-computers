@@ -66,9 +66,25 @@ export const BUSINESS_INFO = {
   instagram: 'https://instagram.com/rd_computer1',
   instagramHandle: '@rd_computer1',
   mapsUrl: 'https://maps.google.com/?q=21/A+Siriwardhana+Road+Minuwangoda+Sri+Lanka',
+  openingHours: '9.30 AM – 6.30 PM',
   developer: 'Harsh Apex Digital Solutions',
   currency: 'LKR',
 };
+
+/** Extra charge added to orders placed through the website (3%). */
+export const ONLINE_ORDER_FEE_RATE = 0.03;
+
+export const PAYMENT_METHODS = [
+  { id: 'cash', label: 'Cash', note: 'Pay in-store or cash on delivery' },
+  { id: 'card', label: 'Card', note: 'Visa / Mastercard / Amex' },
+  { id: 'bank', label: 'Bank Transfer', note: 'Bank details shared on order confirmation' },
+  { id: 'koko', label: 'KOKO', note: 'Buy now, pay in 3 interest-free instalments' },
+] as const;
+
+export function calcOrderTotals(subtotal: number) {
+  const onlineFee = Math.round(subtotal * ONLINE_ORDER_FEE_RATE);
+  return { subtotal, onlineFee, total: subtotal + onlineFee };
+}
 
 export const ANNOUNCEMENTS = [
   '🎄 Christmas Mega Offers — Laptops from Rs. 183,000 + Free Backpack & Genuine Windows 11',

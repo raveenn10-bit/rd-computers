@@ -1,7 +1,7 @@
 'use client';
 
 import { useState } from 'react';
-import { MapPin, Phone, Mail, MessageCircle, Send } from 'lucide-react';
+import { MapPin, Phone, Mail, MessageCircle, Send, Clock, CreditCard } from 'lucide-react';
 import { BUSINESS_INFO, buildWhatsAppOrderUrl } from '@/data/catalog';
 
 export default function ContactPage() {
@@ -27,7 +27,14 @@ export default function ContactPage() {
             <Phone className="w-5 h-5 text-[#D71920]" /> {BUSINESS_INFO.telephone}
           </p>
           <p className="text-sm text-gray-300 flex items-center gap-2.5">
-            <Mail className="w-5 h-5 text-[#D71920]" /> {BUSINESS_INFO.email}
+            <Mail className="w-5 h-5 text-[#D71920]" />
+            <a href={`mailto:${BUSINESS_INFO.email}`} className="hover:text-white">{BUSINESS_INFO.email}</a>
+          </p>
+          <p className="text-sm text-gray-300 flex items-center gap-2.5">
+            <Clock className="w-5 h-5 text-[#D71920]" /> Opening Hours: {BUSINESS_INFO.openingHours}
+          </p>
+          <p className="text-sm text-gray-300 flex items-start gap-2.5">
+            <CreditCard className="w-5 h-5 text-[#D71920] shrink-0" /> Payment: Cash / Card / Bank Transfer / KOKO
           </p>
           <div className="pt-3 flex flex-wrap gap-3">
             <a

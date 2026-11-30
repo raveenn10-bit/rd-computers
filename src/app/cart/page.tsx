@@ -4,16 +4,17 @@ import Image from 'next/image';
 import Link from 'next/link';
 import { Trash2, MessageCircle, ArrowRight } from 'lucide-react';
 import { useStore } from '@/store/useStore';
-import { formatLkr, buildWhatsAppOrderUrl } from '@/data/catalog';
+import { formatLkr, buildWhatsAppOrderUrl, calcOrderTotals } from '@/data/catalog';
 
 export default function CartPage() {
   const { cart, updateQty, removeFromCart, clearCart } = useStore();
   const subtotal = cart.reduce((sum, item) => sum + item.product.priceLkr * item.quantity, 0);
+  const { onlineFee, total } = calcOrderTotals(subtotal);
 
   const waOrderUrl = buildWhatsAppOrderUrl(
     `Hello RD Computers Minuwangoda, I would like to place an order:\n\n` +
       cart.map((c) => `• ${c.product.name} x${c.quantity} — ${formatLkr(c.product.priceLkr * c.quantity)}`).join('\n') +
-      `\n\nEstimated Total: ${formatLkr(subtotal)}\nPlease confirm stock and payment/delivery options.`
+      `\n\nSubtotal: ${formatLkr(subtotal)}\nOnline Order Fee (3%): ${formatLkr(onlineFee)}\nEstimated Total: ${formatLkr(total)}\nPlease confirm stock and payment/delivery options.`
   );
 
   return (
@@ -67,9 +68,13 @@ export default function CartPage() {
               <span className="text-gray-400">Subtotal</span>
               <span className="font-bold">{formatLkr(subtotal)}</span>
             </div>
+            <div className="flex justify-between text-sm py-2 border-b border-gray-800">
+              <span className="text-gray-400">Online Order Fee (3%)</span>
+              <span className="font-bold">{formatLkr(onlineFee)}</span>
+            </div>
             <div className="flex justify-between text-base py-4">
               <span className="font-semibold">Estimated Total</span>
-              <span className="font-heading font-bold text-xl text-[#FFB800]">{formatLkr(subtotal)}</span>
+              <span className="font-heading font-bold text-xl text-[#FFB800]">{formatLkr(total)}</span>
             </div>
             <div className="space-y-2.5">
               <a
