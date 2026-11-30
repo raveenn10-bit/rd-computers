@@ -13,7 +13,17 @@ export function ProductDetailActions({ product, waUrl }: { product: Product; waU
 
   return (
     <div className="space-y-3">
-      <div className="flex items-center gap-3">
+      {product.priceLkr === null && (
+        <a
+          href={waUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="w-full h-12 rounded-lg bg-[#D71920] hover:bg-[#B01218] text-white font-semibold text-sm flex items-center justify-center gap-2 transition"
+        >
+          <MessageCircle className="w-4 h-4" /> Call / WhatsApp for Price
+        </a>
+      )}
+      <div className={`items-center gap-3 ${product.priceLkr === null ? 'hidden' : 'flex'}`}>
         <div className="flex items-center border border-gray-300 rounded-lg h-11">
           <button type="button" onClick={() => setQty(Math.max(1, qty - 1))} className="px-3 text-lg">-</button>
           <span className="px-3 font-semibold text-sm">{qty}</span>
@@ -41,7 +51,7 @@ export function ProductDetailActions({ product, waUrl }: { product: Product; waU
         href={waUrl}
         target="_blank"
         rel="noopener noreferrer"
-        className="w-full h-11 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white font-semibold text-sm flex items-center justify-center gap-2 transition"
+        className={`${product.priceLkr === null ? 'hidden' : 'flex'} w-full h-11 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white font-semibold text-sm items-center justify-center gap-2 transition`}
       >
         <MessageCircle className="w-4 h-4" /> Order / Enquire via WhatsApp
       </a>

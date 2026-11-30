@@ -1,0 +1,394 @@
+[
+  {
+    "id": 1,
+    "category": "new-laptops",
+    "slug": "01-asus-expertbook-b1503cva",
+    "name": "ASUS ExpertBook B1503CVA",
+    "image": "/images/products/new-laptops/01-asus-expertbook-b1503cva.webp"
+  },
+  {
+    "id": 2,
+    "category": "new-laptops",
+    "slug": "02-asus-vivobook-x1504v-core-7-150u",
+    "name": "ASUS Vivobook X1504V Core 7 150U",
+    "image": "/images/products/new-laptops/02-asus-vivobook-x1504v-core-7-150u.webp"
+  },
+  {
+    "id": 3,
+    "category": "new-laptops",
+    "slug": "03-asus-vivobook-x1504v-core-5",
+    "name": "ASUS Vivobook X1504V Core 5",
+    "image": "/images/products/new-laptops/03-asus-vivobook-x1504v-core-5.webp"
+  },
+  {
+    "id": 4,
+    "category": "new-laptops",
+    "slug": "04-asus-vivobook-x1504v-core-i7-1355u",
+    "name": "ASUS Vivobook X1504V Core i7-1355U 13th Gen",
+    "image": "/images/products/new-laptops/04-asus-vivobook-x1504v-core-i7-1355u.webp"
+  },
+  {
+    "id": 5,
+    "category": "new-laptops",
+    "slug": "05-asus-vivobook-x1504va-core-i5-14th-gen",
+    "name": "ASUS Vivobook X1504VA Core i5 14th Gen",
+    "image": "/images/products/new-laptops/05-asus-vivobook-x1504va-core-i5-14th-gen.webp"
+  },
+  {
+    "id": 6,
+    "category": "new-laptops",
+    "slug": "06-asus-vivobook-x1404va-core-5-120u",
+    "name": "ASUS Vivobook X1404VA Core 5 120U",
+    "image": "/images/products/new-laptops/06-asus-vivobook-x1404va-core-5-120u.webp"
+  },
+  {
+    "id": 7,
+    "category": "new-laptops",
+    "slug": "07-asus-vivobook-x1404va-core-i3-13th-gen",
+    "name": "ASUS Vivobook X1404VA Core i3 13th Gen",
+    "image": "/images/products/new-laptops/07-asus-vivobook-x1404va-core-i3-13th-gen.webp"
+  },
+  {
+    "id": 8,
+    "category": "new-laptops",
+    "slug": "08-asus-vivobook-f1504va",
+    "name": "ASUS Vivobook F1504VA",
+    "image": "/images/products/new-laptops/08-asus-vivobook-f1504va.webp"
+  },
+  {
+    "id": 9,
+    "category": "new-laptops",
+    "slug": "09-asus-vivobook-f1605v-core-i7-1355u",
+    "name": "ASUS Vivobook F1605V Core i7-1355U",
+    "image": "/images/products/new-laptops/09-asus-vivobook-f1605v-core-i7-1355u.webp"
+  },
+  {
+    "id": 10,
+    "category": "new-laptops",
+    "slug": "10-asus-vivobook-go-15-e1504fa",
+    "name": "ASUS Vivobook Go 15 E1504FA",
+    "image": "/images/products/new-laptops/10-asus-vivobook-go-15-e1504fa.webp"
+  },
+  {
+    "id": 11,
+    "category": "new-laptops",
+    "slug": "11-hp-250r-g10-core-5",
+    "name": "HP 250R G10 Core 5",
+    "image": "/images/products/new-laptops/11-hp-250r-g10-core-5.webp"
+  },
+  {
+    "id": 12,
+    "category": "new-laptops",
+    "slug": "12-hp-notebook-250-g10",
+    "name": "HP Notebook 250 G10",
+    "image": "/images/products/new-laptops/12-hp-notebook-250-g10.webp"
+  },
+  {
+    "id": 13,
+    "category": "new-laptops",
+    "slug": "13-hp-omnibook-3",
+    "name": "HP OmniBook 3",
+    "image": "/images/products/new-laptops/13-hp-omnibook-3.webp"
+  },
+  {
+    "id": 14,
+    "category": "new-laptops",
+    "slug": "14-hp-15-fc0196n",
+    "name": "HP 15-fc0196n",
+    "image": "/images/products/new-laptops/14-hp-15-fc0196n.webp"
+  },
+  {
+    "id": 15,
+    "category": "new-laptops",
+    "slug": "15-hp-15-fc0534au-ryzen-3-7320u",
+    "name": "HP 15-fc0534AU Ryzen 3-7320U",
+    "image": "/images/products/new-laptops/15-hp-15-fc0534au-ryzen-3-7320u.webp"
+  },
+  {
+    "id": 16,
+    "category": "new-laptops",
+    "slug": "16-hp-15-fd0689tu-core-5-120u",
+    "name": "HP 15-fd0689TU Core 5 120U",
+    "image": "/images/products/new-laptops/16-hp-15-fd0689tu-core-5-120u.webp"
+  },
+  {
+    "id": 17,
+    "category": "new-laptops",
+    "slug": "17-dell-15-dc15250-core-i5",
+    "name": "DELL 15 DC15250 Core i5",
+    "image": "/images/products/new-laptops/17-dell-15-dc15250-core-i5.webp"
+  },
+  {
+    "id": 18,
+    "category": "new-laptops",
+    "slug": "18-dell-16-dc16251-touchscreen",
+    "name": "Dell 16 DC16251-5506SLV-PUS Touchscreen",
+    "image": "/images/products/new-laptops/18-dell-16-dc16251-touchscreen.webp"
+  },
+  {
+    "id": 19,
+    "category": "new-laptops",
+    "slug": "19-lenovo-v15-g5irl",
+    "name": "Lenovo V15 G5IRL (H Processor)",
+    "image": "/images/products/new-laptops/19-lenovo-v15-g5irl.webp"
+  },
+  {
+    "id": 20,
+    "category": "new-laptops",
+    "slug": "20-lenovo-v15-g4-core-i3-1315u",
+    "name": "Lenovo V15 G4 Core i3-1315U",
+    "image": "/images/products/new-laptops/20-lenovo-v15-g4-core-i3-1315u.webp"
+  },
+  {
+    "id": 21,
+    "category": "new-laptops",
+    "slug": "21-lenovo-v15-g4-core-i5-13420h",
+    "name": "Lenovo V15 G4 Core i5-13420H",
+    "image": "/images/products/new-laptops/21-lenovo-v15-g4-core-i5-13420h.webp"
+  },
+  {
+    "id": 22,
+    "category": "new-laptops",
+    "slug": "22-msi-modern-15-f13mg-core-i5-1334u",
+    "name": "MSI Modern 15 F13MG Core i5-1334U",
+    "image": "/images/products/new-laptops/22-msi-modern-15-f13mg-core-i5-1334u.webp"
+  },
+  {
+    "id": 23,
+    "category": "new-laptops",
+    "slug": "23-acer-aspire-a15-51p-core-3",
+    "name": "Acer Aspire A15-51P Core 3",
+    "image": "/images/products/new-laptops/23-acer-aspire-a15-51p-core-3.webp"
+  },
+  {
+    "id": 24,
+    "category": "used-laptops",
+    "slug": "24-dell-latitude-3410-i5-10th",
+    "name": "Dell Latitude 3410 Core i5 10th Gen",
+    "image": "/images/products/used-laptops/24-dell-latitude-3410-i5-10th.webp"
+  },
+  {
+    "id": 25,
+    "category": "used-laptops",
+    "slug": "25-dell-latitude-5400-i5-8th",
+    "name": "Dell Latitude 5400 Core i5 8th Gen",
+    "image": "/images/products/used-laptops/25-dell-latitude-5400-i5-8th.webp"
+  },
+  {
+    "id": 26,
+    "category": "used-laptops",
+    "slug": "26-dell-latitude-5410-i5-10th",
+    "name": "Dell Latitude 5410 Core i5 10th Gen",
+    "image": "/images/products/used-laptops/26-dell-latitude-5410-i5-10th.webp"
+  },
+  {
+    "id": 27,
+    "category": "used-laptops",
+    "slug": "27-dell-latitude-5420-i5-11th",
+    "name": "Dell Latitude 5420 Core i5 11th Gen",
+    "image": "/images/products/used-laptops/27-dell-latitude-5420-i5-11th.webp"
+  },
+  {
+    "id": 28,
+    "category": "used-laptops",
+    "slug": "28-dell-latitude-5420-i7-11th",
+    "name": "Dell Latitude 5420 Core i7 11th Gen",
+    "image": "/images/products/used-laptops/28-dell-latitude-5420-i7-11th.webp"
+  },
+  {
+    "id": 29,
+    "category": "used-laptops",
+    "slug": "29-dell-latitude-5430-i5-12th",
+    "name": "Dell Latitude 5430 Core i5 12th Gen",
+    "image": "/images/products/used-laptops/29-dell-latitude-5430-i5-12th.webp"
+  },
+  {
+    "id": 30,
+    "category": "used-laptops",
+    "slug": "30-dell-latitude-5480-i5-6th",
+    "name": "Dell Latitude 5480 Core i5 6th Gen",
+    "image": "/images/products/used-laptops/30-dell-latitude-5480-i5-6th.webp"
+  },
+  {
+    "id": 31,
+    "category": "used-laptops",
+    "slug": "31-dell-latitude-5480-i5-7th",
+    "name": "Dell Latitude 5480 Core i5 7th Gen",
+    "image": "/images/products/used-laptops/31-dell-latitude-5480-i5-7th.webp"
+  },
+  {
+    "id": 32,
+    "category": "used-laptops",
+    "slug": "32-dell-latitude-5490-i5-8th",
+    "name": "Dell Latitude 5490 Core i5 8th Gen",
+    "image": "/images/products/used-laptops/32-dell-latitude-5490-i5-8th.webp"
+  },
+  {
+    "id": 33,
+    "category": "used-laptops",
+    "slug": "33-dell-latitude-5580-i5-6th",
+    "name": "Dell Latitude 5580 Core i5 6th Gen",
+    "image": "/images/products/used-laptops/33-dell-latitude-5580-i5-6th.webp"
+  },
+  {
+    "id": 34,
+    "category": "used-laptops",
+    "slug": "34-dell-latitude-7470-i5-6th",
+    "name": "Dell Latitude 7470 Core i5 6th Gen",
+    "image": "/images/products/used-laptops/34-dell-latitude-7470-i5-6th.webp"
+  },
+  {
+    "id": 35,
+    "category": "used-laptops",
+    "slug": "35-dell-latitude-7480-i5-6th",
+    "name": "Dell Latitude 7480 Core i5 6th Gen",
+    "image": "/images/products/used-laptops/35-dell-latitude-7480-i5-6th.webp"
+  },
+  {
+    "id": 36,
+    "category": "used-laptops",
+    "slug": "36-dell-latitude-7480-i7-6th",
+    "name": "Dell Latitude 7480 Core i7 6th Gen",
+    "image": "/images/products/used-laptops/36-dell-latitude-7480-i7-6th.webp"
+  },
+  {
+    "id": 37,
+    "category": "used-laptops",
+    "slug": "37-dell-latitude-7490-i5-8th",
+    "name": "Dell Latitude 7490 Core i5 8th Gen",
+    "image": "/images/products/used-laptops/37-dell-latitude-7490-i5-8th.webp"
+  },
+  {
+    "id": 38,
+    "category": "used-laptops",
+    "slug": "38-hp-elitebook-840-g5-i5-8th",
+    "name": "HP Elitebook 840 G5 Core i5 8th Gen",
+    "image": "/images/products/used-laptops/38-hp-elitebook-840-g5-i5-8th.webp"
+  },
+  {
+    "id": 39,
+    "category": "used-laptops",
+    "slug": "39-hp-elitebook-840-g7-i5-10th",
+    "name": "HP Elitebook 840 G7 Core i5 10th Gen",
+    "image": "/images/products/used-laptops/39-hp-elitebook-840-g7-i5-10th.webp"
+  },
+  {
+    "id": 40,
+    "category": "used-laptops",
+    "slug": "40-hp-elitebook-840-g8-i5-11th",
+    "name": "HP Elitebook 840 G8 Core i5 11th Gen",
+    "image": "/images/products/used-laptops/40-hp-elitebook-840-g8-i5-11th.webp"
+  },
+  {
+    "id": 41,
+    "category": "used-laptops",
+    "slug": "41-lenovo-thinkpad-t14-i7-10th",
+    "name": "Lenovo Thinkpad T14 Core i7 10th Gen",
+    "image": "/images/products/used-laptops/41-lenovo-thinkpad-t14-i7-10th.webp"
+  },
+  {
+    "id": 42,
+    "category": "used-laptops",
+    "slug": "42-lenovo-thinkpad-l13-i5-11th",
+    "name": "Lenovo Thinkpad L13 Core i5 11th Gen",
+    "image": "/images/products/used-laptops/42-lenovo-thinkpad-l13-i5-11th.webp"
+  },
+  {
+    "id": 43,
+    "category": "printers",
+    "slug": "43-canon-pixma-g2010",
+    "name": "Canon PIXMA G2010",
+    "image": "/images/products/printers/43-canon-pixma-g2010.webp"
+  },
+  {
+    "id": 44,
+    "category": "printers",
+    "slug": "44-canon-pixma-g3010",
+    "name": "Canon PIXMA G3010",
+    "image": "/images/products/printers/44-canon-pixma-g3010.webp"
+  },
+  {
+    "id": 45,
+    "category": "printers",
+    "slug": "45-hp-smart-tank-520",
+    "name": "HP Smart Tank 520",
+    "image": "/images/products/printers/45-hp-smart-tank-520.webp"
+  },
+  {
+    "id": 46,
+    "category": "printers",
+    "slug": "46-epson-ecotank-l3210",
+    "name": "Epson EcoTank L3210",
+    "image": "/images/products/printers/46-epson-ecotank-l3210.webp"
+  },
+  {
+    "id": 47,
+    "category": "ups",
+    "slug": "47-dcp-650va-ups",
+    "name": "DCP 650VA UPS",
+    "image": "/images/products/ups/47-dcp-650va-ups.webp"
+  },
+  {
+    "id": 48,
+    "category": "ups",
+    "slug": "48-dcp-1200va-ups",
+    "name": "DCP 1200VA UPS",
+    "image": "/images/products/ups/48-dcp-1200va-ups.webp"
+  },
+  {
+    "id": 49,
+    "category": "ups",
+    "slug": "49-kstar-ups",
+    "name": "KSTAR UPS",
+    "image": "/images/products/ups/49-kstar-ups.webp"
+  },
+  {
+    "id": 50,
+    "category": "accessories-components",
+    "slug": "50-logitech-m90-wired-mouse",
+    "name": "Logitech M90 Wired Mouse",
+    "image": "/images/products/accessories-components/50-logitech-m90-wired-mouse.webp"
+  },
+  {
+    "id": 51,
+    "category": "accessories-components",
+    "slug": "51-t-wolf-v1-rgb-gaming-mouse",
+    "name": "T Wolf V1 RGB Basic Gaming Mouse",
+    "image": "/images/products/accessories-components/51-t-wolf-v1-rgb-gaming-mouse.webp"
+  },
+  {
+    "id": 52,
+    "category": "accessories-components",
+    "slug": "52-t-volf-t60-mechanical-keyboard",
+    "name": "T-VOLF T60 Mechanical Keyboard",
+    "image": "/images/products/accessories-components/52-t-volf-t60-mechanical-keyboard.webp"
+  },
+  {
+    "id": 53,
+    "category": "accessories-components",
+    "slug": "53-turbogear-tc809-keyboard-mouse-combo",
+    "name": "Turbogear TC809 Wired Keyboard & Mouse Combo",
+    "image": "/images/products/accessories-components/53-turbogear-tc809-keyboard-mouse-combo.webp"
+  },
+  {
+    "id": 54,
+    "category": "accessories-components",
+    "slug": "54-microlab-m890bt-subwoofer",
+    "name": "Microlab M890BT Subwoofer",
+    "image": "/images/products/accessories-components/54-microlab-m890bt-subwoofer.webp"
+  },
+  {
+    "id": 55,
+    "category": "accessories-components",
+    "slug": "55-msi-gtx-1660-super-6gb",
+    "name": "MSI GTX 1660 Super 6GB Graphics Card",
+    "image": "/images/products/accessories-components/55-msi-gtx-1660-super-6gb.webp"
+  },
+  {
+    "id": 56,
+    "category": "cctv",
+    "slug": "56-ezviz-h8c-pro-4g",
+    "name": "EZVIZ H8c Pro 4G",
+    "image": "/images/products/cctv/56-ezviz-h8c-pro-4g.webp"
+  }
+]

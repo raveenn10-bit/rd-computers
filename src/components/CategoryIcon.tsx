@@ -1,11 +1,11 @@
 import {
-  Armchair, Backpack, Cable, Cast, CircuitBoard, Computer, Cpu, Disc3, Droplet, Droplets, Fan, Gamepad2, HardDrive,
+  Armchair, BatteryCharging, Backpack, Cctv, Cable, Cast, CircuitBoard, Computer, Cpu, Disc3, Droplet, Droplets, Fan, Gamepad2, HardDrive,
   HardDriveDownload, Headphones, Headset, Joystick, Keyboard, Laptop, LayoutGrid, Lightbulb, MemoryStick, Mic, Microchip,
   Monitor, Mouse, Package, PcCase, PlugZap, Printer, RectangleHorizontal, Speaker, Usb, Webcam, Wind, type LucideIcon,
 } from 'lucide-react';
 
 const ICONS: Record<string, LucideIcon> = {
-  Armchair, Backpack, Cable, Cast, CircuitBoard, Computer, Cpu, Disc3, Droplet, Droplets, Fan, Gamepad2, HardDrive,
+  Armchair, BatteryCharging, Backpack, Cctv, Cable, Cast, CircuitBoard, Computer, Cpu, Disc3, Droplet, Droplets, Fan, Gamepad2, HardDrive,
   HardDriveDownload, Headphones, Headset, Joystick, Keyboard, Laptop, LayoutGrid, Lightbulb, MemoryStick, Mic, Microchip,
   Monitor, Mouse, Package, PcCase, PlugZap, Printer, RectangleHorizontal, Speaker, Usb, Webcam, Wind,
 };

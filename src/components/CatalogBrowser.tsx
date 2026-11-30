@@ -57,6 +57,7 @@ export function CatalogBrowser({
   const [selectedCategory, setSelectedCategory] = useState(initialCategory);
   const [selectedBrands, setSelectedBrands] = useState<string[]>([]);
   const [inStockOnly, setInStockOnly] = useState(false);
+  const [condition, setCondition] = useState<'all' | 'Brand New' | 'Used'>('all');
   const [sortBy, setSortBy] = useState<SortKey>('featured');
   const [searchText, setSearchText] = useState(initialQuery);
   const [quickView, setQuickView] = useState<Product | null>(null);
@@ -78,7 +79,7 @@ export function CatalogBrowser({
   }, [onlyOnSale, selectedCategory, searchText]);
 
   const priceCeiling = useMemo(() => {
-    const max = Math.max(0, ...PRODUCTS.map((p) => p.priceLkr));
+    const max = Math.max(0, ...PRODUCTS.map((p) => p.priceLkr ?? 0));
     return Math.ceil(max / 5000) * 5000 || 5000;
   }, []);
   const [maxPrice, setMaxPrice] = useState(priceCeiling);
@@ -90,15 +91,18 @@ export function CatalogBrowser({
   }, [scoped]);
 
   const filtered = useMemo(() => {
-    let list = scoped.filter((p) => p.priceLkr <= maxPrice);
+    let list = scoped.filter((p) => (p.priceLkr === null ? maxPrice >= priceCeiling : p.priceLkr <= maxPrice));
     if (selectedBrands.length) list = list.filter((p) => selectedBrands.includes(p.brand));
     if (inStockOnly) list = list.filter((p) => p.stockStatus === 'In Stock');
-    if (sortBy === 'price-asc') list.sort((a, b) => a.priceLkr - b.priceLkr);
-    else if (sortBy === 'price-desc') list.sort((a, b) => b.priceLkr - a.priceLkr);
+    if (condition !== 'all') list = list.filter((p) => p.condition === condition);
+    const priced = (p: Product, empty: number) => p.priceLkr ?? empty;
+    if (sortBy === 'price-asc') list.sort((a, b) => priced(a, Infinity) - priced(b, Infinity));
+    else if (sortBy === 'price-desc') list.sort((a, b) => priced(b, -1) - priced(a, -1));
+    else if (sortBy === 'featured') list.sort((a, b) => Number(b.priceLkr !== null) - Number(a.priceLkr !== null));
     else if (sortBy === 'discount') list.sort((a, b) => (b.discountPercent ?? 0) - (a.discountPercent ?? 0));
     else if (sortBy === 'name') list.sort((a, b) => a.name.localeCompare(b.name));
     return list;
-  }, [scoped, maxPrice, selectedBrands, inStockOnly, sortBy]);
+  }, [scoped, maxPrice, selectedBrands, inStockOnly, condition, sortBy, priceCeiling]);
 
   const currentCat = selectedCategory !== 'all' ? CATEGORIES.find((c) => c.slug === selectedCategory) : undefined;
   const subcategories = currentCat ? getSubcategories(currentCat.slug) : [];
@@ -113,11 +117,12 @@ export function CatalogBrowser({
     return CATEGORIES.filter((c) => [c.name, ...c.aliases].some((n) => n.toLowerCase().includes(q))).slice(0, 8);
   }, [searchText, currentCat]);
 
-  const activeFilterCount = selectedBrands.length + (inStockOnly ? 1 : 0) + (maxPrice < priceCeiling ? 1 : 0);
+  const activeFilterCount = selectedBrands.length + (inStockOnly ? 1 : 0) + (maxPrice < priceCeiling ? 1 : 0) + (condition !== 'all' ? 1 : 0);
   const resetFilters = () => {
     setSelectedBrands([]);
     setInStockOnly(false);
     setMaxPrice(priceCeiling);
+    setCondition('all');
   };
 
   return (
@@ -285,8 +290,24 @@ export function CatalogBrowser({
 
           <label className="flex items-center gap-2 text-xs font-semibold text-gray-600 cursor-pointer">
             <input type="checkbox" checked={inStockOnly} onChange={(e) => setInStockOnly(e.target.checked)} className="w-3.5 h-3.5 accent-[#D71920]" />
-            In stock only
+            In stock only (price listed)
           </label>
+          <fieldset>
+            <legend className="block text-xs font-semibold text-gray-600 mb-1.5">Condition</legend>
+            <div className="flex gap-2">
+              {(['all', 'Brand New', 'Used'] as const).map((c) => (
+                <button
+                  key={c}
+                  type="button"
+                  onClick={() => setCondition(c)}
+                  aria-pressed={condition === c}
+                  className={`px-3 py-1.5 rounded-full text-[11px] font-semibold border transition ${condition === c ? 'bg-[#101114] text-white border-[#101114]' : 'bg-white border-gray-200 text-gray-600 hover:border-gray-400'}`}
+                >
+                  {c === 'all' ? 'All' : c}
+                </button>
+              ))}
+            </div>
+          </fieldset>
         </aside>
 
         <div className="lg:col-span-3 min-w-0">

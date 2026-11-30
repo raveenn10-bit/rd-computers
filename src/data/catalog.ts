@@ -11,12 +11,13 @@ export interface Product {
   categorySlug: string;
   /** All WooCommerce categories the product belongs to (child + parent). */
   categorySlugs: string[];
-  priceLkr: number;
+  /** null = price not published — shown as "Call / WhatsApp for Price". */
+  priceLkr: number | null;
   originalPriceLkr?: number;
   discountPercent?: number;
-  stockStatus: 'In Stock' | 'Limited Stock' | 'Pre-Order';
+  stockStatus: 'In Stock' | 'Ask for Availability';
   isChristmasOffer?: boolean;
-  condition?: 'Brand New' | 'Used / Certified';
+  condition?: 'Brand New' | 'Used';
   /** Null when the live site does not state a warranty. */
   warranty: string | null;
   shortSpecs: string;
@@ -25,7 +26,7 @@ export interface Product {
   image: string;
   gallery: string[];
   sections: ('christmas' | 'featured' | 'latest' | 'bestseller' | 'gaming' | 'budget' | 'components' | 'recommended')[];
-  sourceUrl: string;
+  sourceUrl: string | null;
 }
 
 export interface Category {
@@ -205,6 +206,8 @@ const CATEGORY_META: Record<string, Meta> = {
   'external-hard-drives': { image: IMG.periph, description: 'External hard drives', icon: 'HardDrive' },
   webcams: { image: IMG.periph, description: 'Webcams', icon: 'Webcam' },
   microphones: { image: IMG.periph, description: 'Microphones', icon: 'Mic' },
+  ups: { image: '/images/products/ups/48-dcp-1200va-ups.webp', description: 'UPS power backup for PCs & offices', icon: 'BatteryCharging' },
+  cctv: { image: '/images/products/cctv/56-ezviz-h8c-pro-4g.webp', description: 'CCTV & security cameras', icon: 'Cctv' },
 };
 
 /** Children of a category, including cross-listed ones (alsoIn). */
@@ -247,7 +250,7 @@ export function getSubcategories(slug: string): Category[] {
 /** Top-level order for the nav bar, mega menu and footer. */
 export const TOP_LEVEL_ORDER = [
   'laptops', 'desktops', 'computer-components', 'peripherals', 'accessories-cables', 'monitors-displays',
-  'printers', 'gaming-chairs', 'gaming-gear',
+  'printers', 'ups', 'cctv', 'gaming-chairs', 'gaming-gear',
 ];
 
 export const BRANDS: string[] = brandsData.map((b) => b.name);
@@ -275,10 +278,10 @@ export const PRODUCTS: Product[] = productsData.map((p) => {
     categorySlug: p.primaryCategory,
     categorySlugs: p.categories,
     priceLkr: p.salePriceLkr,
-    originalPriceLkr: p.regularPriceLkr > p.salePriceLkr ? p.regularPriceLkr : undefined,
+    originalPriceLkr: p.regularPriceLkr && p.salePriceLkr && p.regularPriceLkr > p.salePriceLkr ? p.regularPriceLkr : undefined,
     discountPercent: p.discountPercent > 0 ? p.discountPercent : undefined,
-    stockStatus: 'In Stock',
-    isChristmasOffer: p.categories.includes('laptops') && p.regularPriceLkr > p.salePriceLkr,
+    stockStatus: p.inStock ? 'In Stock' : 'Ask for Availability',
+    isChristmasOffer: p.categories.includes('laptops') && !!p.regularPriceLkr && !!p.salePriceLkr && p.regularPriceLkr > p.salePriceLkr,
     condition: (p.condition ?? undefined) as Product['condition'],
     warranty: p.warranty,
     shortSpecs: p.shortDescription.slice(0, 4).join(' • '),
@@ -315,7 +318,14 @@ export const TOP_LEVEL_CATEGORIES: Category[] = [
 ];
 
 /** Products currently on sale (regular price above selling price). */
-export const isOnSale = (p: Product) => !!p.originalPriceLkr && p.originalPriceLkr > p.priceLkr;
+export const isOnSale = (p: Product) => p.priceLkr !== null && !!p.originalPriceLkr && p.originalPriceLkr > p.priceLkr;
+
+/** Price label used everywhere a price is shown. */
+export const priceLabel = (p: Pick<Product, 'priceLkr'>) => (p.priceLkr === null ? 'Call / WhatsApp for Price' : formatLkr(p.priceLkr));
+
+export function priceEnquiryUrl(p: Pick<Product, 'name'>) {
+  return buildWhatsAppOrderUrl(`Hello RD Computers, what is the price and availability of:\n• ${p.name}`);
+}
 
 export const SERVICES: ServiceItem[] = [
   {

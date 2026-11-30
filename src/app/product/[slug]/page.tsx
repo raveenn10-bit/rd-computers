@@ -2,7 +2,7 @@ import Image from 'next/image';
 import Link from 'next/link';
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
-import { PRODUCTS, BUSINESS_INFO, formatLkr, buildWhatsAppOrderUrl } from '@/data/catalog';
+import { PRODUCTS, BUSINESS_INFO, formatLkr, buildWhatsAppOrderUrl, priceLabel } from '@/data/catalog';
 import { ProductDetailActions } from '@/components/ProductDetailActions';
 
 export function generateStaticParams() {
@@ -35,17 +35,20 @@ export default async function ProductDetailPage({ params }: { params: Promise<{ 
     description: product.highlights.join('. '),
     image: product.gallery,
     url: `https://${BUSINESS_INFO.domain}/product/${product.slug}`,
-    offers: {
-      '@type': 'Offer',
-      priceCurrency: 'LKR',
-      price: product.priceLkr,
-      availability: 'https://schema.org/InStock',
-      seller: { '@type': 'Organization', name: BUSINESS_INFO.brand },
-    },
+    ...(product.priceLkr !== null && {
+      offers: {
+        '@type': 'Offer',
+        priceCurrency: 'LKR',
+        price: product.priceLkr,
+        availability: 'https://schema.org/InStock',
+        itemCondition: product.condition === 'Used' ? 'https://schema.org/UsedCondition' : 'https://schema.org/NewCondition',
+        seller: { '@type': 'Organization', name: BUSINESS_INFO.brand },
+      },
+    }),
   };
 
   const waUrl = buildWhatsAppOrderUrl(
-    `Hello RD Computers, I want to order:\n• ${product.name}\n• Price: ${formatLkr(product.priceLkr)}`
+    `Hello RD Computers, I want to order:\n• ${product.name}\n• ${product.priceLkr === null ? 'Please send the price and availability' : `Price: ${formatLkr(product.priceLkr)}`}`
   );
 
   return (
@@ -83,7 +86,7 @@ export default async function ProductDetailPage({ params }: { params: Promise<{ 
           <p className="text-sm text-gray-600 mt-2">{product.shortSpecs}</p>
 
           <div className="mt-5 flex items-baseline gap-3">
-            <span className="font-heading font-bold text-3xl text-[#D71920]">{formatLkr(product.priceLkr)}</span>
+            <span className={`font-heading font-bold text-[#D71920] ${product.priceLkr === null ? 'text-2xl' : 'text-3xl'}`}>{priceLabel(product)}</span>
             {product.originalPriceLkr && (
               <span className="text-base text-gray-400 line-through">{formatLkr(product.originalPriceLkr)}</span>
             )}

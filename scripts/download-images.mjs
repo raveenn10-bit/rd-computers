@@ -24,6 +24,10 @@ let failed = 0;
 for (const product of products) {
   const local = [];
   for (const url of product.images) {
+    if (!/^https?:/.test(url)) {
+      local.push(url); // already a local file (e.g. client studio images)
+      continue;
+    }
     const base = decodeURIComponent(new URL(url).pathname.split('/').pop())
       .normalize('NFKD').replace(/[^\w.-]+/g, '-').toLowerCase();
     const file = `${product.id}-${base}`;

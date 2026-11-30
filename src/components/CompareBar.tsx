@@ -2,7 +2,7 @@
 
 import { useState } from 'react';
 import { X, ArrowLeftRight } from 'lucide-react';
-import { PRODUCTS, formatLkr } from '@/data/catalog';
+import { PRODUCTS, formatLkr, priceLabel } from '@/data/catalog';
 import { useStore } from '@/store/useStore';
 
 export function CompareBar() {
@@ -59,7 +59,7 @@ export function CompareBar() {
                   <tr>
                     <td className="py-2.5 pr-4 font-medium text-gray-500">Price</td>
                     {items.map((item) => (
-                      <td key={item.id} className="py-2.5 px-3 font-bold text-[#D71920]">{formatLkr(item.priceLkr)}</td>
+                      <td key={item.id} className="py-2.5 px-3 font-bold text-[#D71920]">{priceLabel(item)}</td>
                     ))}
                   </tr>
                   <tr>

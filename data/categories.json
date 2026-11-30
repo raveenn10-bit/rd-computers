@@ -6,7 +6,7 @@
     "aliases": [],
     "alsoIn": [],
     "wpId": 23,
-    "productCount": 5,
+    "productCount": 42,
     "sourceUrl": "https://rdcomputers.lk/product-category/laptops/",
     "newPath": "/category/laptops",
     "note": null
@@ -18,7 +18,7 @@
     "aliases": [],
     "alsoIn": [],
     "wpId": 32,
-    "productCount": 5,
+    "productCount": 23,
     "sourceUrl": "https://rdcomputers.lk/product-category/laptops/brand-new-laptops/",
     "newPath": "/category/brand-new-laptops",
     "note": null
@@ -42,7 +42,7 @@
     "aliases": [],
     "alsoIn": [],
     "wpId": null,
-    "productCount": 0,
+    "productCount": 19,
     "sourceUrl": "https://rdcomputers.lk/product-category/laptops/used-laptops/",
     "newPath": "/category/used-laptops",
     "note": "Shown in live site menu but has no published products"
@@ -85,7 +85,7 @@
     ],
     "alsoIn": [],
     "wpId": 25,
-    "productCount": 1,
+    "productCount": 2,
     "sourceUrl": "https://rdcomputers.lk/product-category/computer-components/",
     "newPath": "/category/computer-components",
     "note": null
@@ -295,7 +295,7 @@
     "aliases": [],
     "alsoIn": [],
     "wpId": null,
-    "productCount": 0,
+    "productCount": 1,
     "sourceUrl": null,
     "newPath": "/category/graphics-cards",
     "note": "New category requested by client (not on live site)"
@@ -427,7 +427,7 @@
     "aliases": [],
     "alsoIn": [],
     "wpId": null,
-    "productCount": 0,
+    "productCount": 5,
     "sourceUrl": null,
     "newPath": "/category/peripherals",
     "note": "New category requested by client (not on live site)"
@@ -439,7 +439,7 @@
     "aliases": [],
     "alsoIn": [],
     "wpId": null,
-    "productCount": 0,
+    "productCount": 2,
     "sourceUrl": null,
     "newPath": "/category/keyboards",
     "note": "New category requested by client (not on live site)"
@@ -451,7 +451,7 @@
     "aliases": [],
     "alsoIn": [],
     "wpId": null,
-    "productCount": 0,
+    "productCount": 3,
     "sourceUrl": null,
     "newPath": "/category/mice",
     "note": "New category requested by client (not on live site)"
@@ -475,7 +475,7 @@
     "aliases": [],
     "alsoIn": [],
     "wpId": null,
-    "productCount": 0,
+    "productCount": 1,
     "sourceUrl": null,
     "newPath": "/category/speakers",
     "note": "New category requested by client (not on live site)"
@@ -538,6 +538,30 @@
     "productCount": 0,
     "sourceUrl": null,
     "newPath": "/category/microphones",
+    "note": "New category requested by client (not on live site)"
+  },
+  {
+    "slug": "ups",
+    "name": "UPS",
+    "parent": null,
+    "aliases": [],
+    "alsoIn": [],
+    "wpId": null,
+    "productCount": 3,
+    "sourceUrl": null,
+    "newPath": "/category/ups",
+    "note": "New category requested by client (not on live site)"
+  },
+  {
+    "slug": "cctv",
+    "name": "CCTV",
+    "parent": null,
+    "aliases": [],
+    "alsoIn": [],
+    "wpId": null,
+    "productCount": 1,
+    "sourceUrl": null,
+    "newPath": "/category/cctv",
     "note": "New category requested by client (not on live site)"
   }
 ]

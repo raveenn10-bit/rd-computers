@@ -8,12 +8,12 @@ import { formatLkr, buildWhatsAppOrderUrl, calcOrderTotals } from '@/data/catalo
 
 export default function CartPage() {
   const { cart, updateQty, removeFromCart, clearCart } = useStore();
-  const subtotal = cart.reduce((sum, item) => sum + item.product.priceLkr * item.quantity, 0);
+  const subtotal = cart.reduce((sum, item) => sum + (item.product.priceLkr ?? 0) * item.quantity, 0);
   const { onlineFee, total } = calcOrderTotals(subtotal);
 
   const waOrderUrl = buildWhatsAppOrderUrl(
     `Hello RD Computers Minuwangoda, I would like to place an order:\n\n` +
-      cart.map((c) => `• ${c.product.name} x${c.quantity} — ${formatLkr(c.product.priceLkr * c.quantity)}`).join('\n') +
+      cart.map((c) => `• ${c.product.name} x${c.quantity} — ${formatLkr((c.product.priceLkr ?? 0) * c.quantity)}`).join('\n') +
       `\n\nSubtotal: ${formatLkr(subtotal)}\nOnline Order Fee (3%): ${formatLkr(onlineFee)}\nEstimated Total: ${formatLkr(total)}\nPlease confirm stock and payment/delivery options.`
   );
 
@@ -40,7 +40,7 @@ export default function CartPage() {
                   <Link href={`/product/${product.slug}`} className="font-heading font-bold text-sm text-[#101114] hover:text-[#D71920]">
                     {product.name}
                   </Link>
-                  <p className="text-xs text-gray-500 mt-0.5">{formatLkr(product.priceLkr)} each</p>
+                  <p className="text-xs text-gray-500 mt-0.5">{formatLkr((product.priceLkr ?? 0))} each</p>
                   <div className="mt-2 flex items-center gap-3">
                     <div className="flex items-center border border-gray-300 rounded-md h-8 text-xs">
                       <button type="button" onClick={() => updateQty(product.id, quantity - 1)} className="px-2.5">-</button>
@@ -53,7 +53,7 @@ export default function CartPage() {
                   </div>
                 </div>
                 <div className="font-heading font-bold text-sm text-[#D71920]">
-                  {formatLkr(product.priceLkr * quantity)}
+                  {formatLkr((product.priceLkr ?? 0) * quantity)}
                 </div>
               </div>
             ))}

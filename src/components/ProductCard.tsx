@@ -3,7 +3,7 @@
 import Image from 'next/image';
 import Link from 'next/link';
 import { Heart, Eye, ShoppingCart, MessageCircle, ArrowLeftRight } from 'lucide-react';
-import { Product, formatLkr, buildWhatsAppOrderUrl } from '@/data/catalog';
+import { Product, formatLkr, buildWhatsAppOrderUrl, priceLabel } from '@/data/catalog';
 import { useStore } from '@/store/useStore';
 
 interface ProductCardProps {
@@ -17,7 +17,7 @@ export function ProductCard({ product, onQuickView }: ProductCardProps) {
   const isCompared = compareIds.includes(product.id);
 
   const waUrl = buildWhatsAppOrderUrl(
-    `Hello RD Computers, I would like to enquire about:\n• ${product.name}\n• Listed Price: ${formatLkr(product.priceLkr)}\nPlease confirm availability.`
+    `Hello RD Computers, I would like to enquire about:\n• ${product.name}\n• ${product.priceLkr === null ? 'Please send the price' : `Listed Price: ${formatLkr(product.priceLkr)}`}\nPlease confirm availability.`
   );
 
   return (
@@ -83,7 +83,10 @@ export function ProductCard({ product, onQuickView }: ProductCardProps) {
       <div className="p-3.5 flex-1 flex flex-col justify-between">
         <div>
           <div className="flex items-center justify-between text-[11px] text-gray-500 mb-1">
-            <span className="font-semibold uppercase tracking-wider">{product.brand}</span>
+            <span className="font-semibold uppercase tracking-wider">
+              {product.brand}
+              {product.condition === 'Used' && <span className="ml-1.5 px-1.5 py-px rounded bg-amber-100 text-amber-700 normal-case tracking-normal">Used</span>}
+            </span>
             <span className={product.stockStatus === 'In Stock' ? 'text-emerald-600 font-semibold' : 'text-amber-600 font-semibold'}>
               {product.stockStatus}
             </span>
@@ -96,8 +99,8 @@ export function ProductCard({ product, onQuickView }: ProductCardProps) {
 
         <div className="mt-3 pt-3 border-t border-gray-100">
           <div className="flex items-baseline gap-2 mb-2.5">
-            <span className="font-heading font-bold text-base text-[#D71920]">
-              {formatLkr(product.priceLkr)}
+            <span className={`font-heading font-bold text-[#D71920] ${product.priceLkr === null ? 'text-sm' : 'text-base'}`}>
+              {priceLabel(product)}
             </span>
             {product.originalPriceLkr && (
               <span className="text-xs text-gray-400 line-through">
@@ -106,13 +109,24 @@ export function ProductCard({ product, onQuickView }: ProductCardProps) {
             )}
           </div>
           <div className="grid grid-cols-5 gap-1.5">
-            <button
-              type="button"
-              onClick={() => addToCart(product, 1)}
-              className="col-span-4 py-2 px-2.5 rounded-lg bg-[#101114] hover:bg-[#D71920] text-white text-xs font-semibold flex items-center justify-center gap-1.5 transition"
-            >
-              <ShoppingCart className="w-3.5 h-3.5" /> Add to Cart
-            </button>
+            {product.priceLkr === null ? (
+              <a
+                href={waUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="col-span-4 py-2 px-2.5 rounded-lg bg-[#101114] hover:bg-[#D71920] text-white text-xs font-semibold flex items-center justify-center gap-1.5 transition"
+              >
+                <MessageCircle className="w-3.5 h-3.5" /> Get Price
+              </a>
+            ) : (
+              <button
+                type="button"
+                onClick={() => addToCart(product, 1)}
+                className="col-span-4 py-2 px-2.5 rounded-lg bg-[#101114] hover:bg-[#D71920] text-white text-xs font-semibold flex items-center justify-center gap-1.5 transition"
+              >
+                <ShoppingCart className="w-3.5 h-3.5" /> Add to Cart
+              </button>
+            )}
             <a
               href={waUrl}
               target="_blank"

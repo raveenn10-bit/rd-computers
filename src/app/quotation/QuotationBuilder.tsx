@@ -5,7 +5,7 @@ import Link from 'next/link';
 import { useEffect, useMemo, useState } from 'react';
 import { useSearchParams } from 'next/navigation';
 import { Download, FileText, Loader2, MessageCircle, Minus, Plus, Printer, Trash2 } from 'lucide-react';
-import { BUSINESS_INFO, PAYMENT_METHODS, PRODUCTS, buildWhatsAppOrderUrl, formatLkr } from '@/data/catalog';
+import { BUSINESS_INFO, PAYMENT_METHODS, PRODUCTS, buildWhatsAppOrderUrl, formatLkr, priceLabel } from '@/data/catalog';
 import { useStore } from '@/store/useStore';
 import {
   type Quote,
@@ -129,7 +129,7 @@ export function QuotationBuilder() {
             <select className={`${field} min-w-0`} value={addSlug} onChange={(e) => setAddSlug(e.target.value)} aria-label="Add a product">
               <option value="">+ Add a product…</option>
               {PRODUCTS.map((p) => (
-                <option key={p.slug} value={p.slug}>{p.name} — {formatLkr(p.priceLkr)}</option>
+                <option key={p.slug} value={p.slug}>{p.name} — {priceLabel(p)}</option>
               ))}
             </select>
             <button type="button" onClick={addProduct} disabled={!addSlug} className="px-4 rounded-lg bg-[#101114] text-white text-sm font-semibold disabled:opacity-40">Add</button>

@@ -14,13 +14,13 @@ export default function CheckoutPage() {
   const [deliveryMethod, setDeliveryMethod] = useState('pickup');
   const [paymentMethod, setPaymentMethod] = useState<string>('cash');
 
-  const subtotal = cart.reduce((s, i) => s + i.product.priceLkr * i.quantity, 0);
+  const subtotal = cart.reduce((s, i) => s + (i.product.priceLkr ?? 0) * i.quantity, 0);
   const { onlineFee, total } = calcOrderTotals(subtotal);
   const paymentLabel = PAYMENT_METHODS.find((m) => m.id === paymentMethod)?.label ?? 'Cash';
   const waUrl = buildWhatsAppOrderUrl(
     `Hello RD Computers, Order Request (Checkout UI):\n` +
       `Customer: ${name || 'Customer'}\nPhone: ${phone || 'N/A'}\nMethod: ${deliveryMethod}\nPayment: ${paymentLabel}\nAddress: ${address || 'Minuwangoda Pickup'}\n\nItems:\n` +
-      cart.map((c) => `• ${c.product.name} x${c.quantity} (${formatLkr(c.product.priceLkr * c.quantity)})`).join('\n') +
+      cart.map((c) => `• ${c.product.name} x${c.quantity} (${formatLkr((c.product.priceLkr ?? 0) * c.quantity)})`).join('\n') +
       `\n\nSubtotal: ${formatLkr(subtotal)}\nOnline Order Fee (3%): ${formatLkr(onlineFee)}\nEstimated Total: ${formatLkr(total)}`
   );
 
@@ -97,7 +97,7 @@ export default function CheckoutPage() {
             {cart.map((c) => (
               <div key={c.product.id} className="flex justify-between gap-2">
                 <span className="text-gray-300">{c.product.name} × {c.quantity}</span>
-                <span className="font-semibold">{formatLkr(c.product.priceLkr * c.quantity)}</span>
+                <span className="font-semibold">{formatLkr((c.product.priceLkr ?? 0) * c.quantity)}</span>
               </div>
             ))}
           </div>

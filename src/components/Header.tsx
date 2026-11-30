@@ -8,7 +8,7 @@ import { createPortal } from 'react-dom';
 import {
   Search, Heart, ShoppingCart, User, Phone, Clock, Menu, X, ChevronDown, Cpu, MessageCircle,
 } from 'lucide-react';
-import { ANNOUNCEMENTS, BUSINESS_INFO, PRODUCTS, TOP_LEVEL_CATEGORIES } from '@/data/catalog';
+import { ANNOUNCEMENTS, BUSINESS_INFO, PRODUCTS, TOP_LEVEL_CATEGORIES, priceLabel } from '@/data/catalog';
 import { MegaMenu } from '@/components/nav/MegaMenu';
 import { MobileCategoryNav } from '@/components/nav/MobileCategoryNav';
 import { useStore } from '@/store/useStore';
@@ -136,7 +136,7 @@ export function Header() {
                     <p className="text-xs text-gray-500">{item.category} • {item.brand}</p>
                   </div>
                   <span className="font-heading font-bold text-[#D71920]">
-                    Rs. {item.priceLkr.toLocaleString('en-LK')}
+                    {priceLabel(item)}
                   </span>
                 </Link>
               ))}

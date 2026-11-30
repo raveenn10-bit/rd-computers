@@ -1,8 +1,14 @@
 [
   {
+    "name": "ACER",
+    "slug": "acer",
+    "productCount": 1,
+    "logo": null
+  },
+  {
     "name": "ASUS",
     "slug": "asus",
-    "productCount": 3,
+    "productCount": 10,
     "logo": null
   },
   {
@@ -12,14 +18,26 @@
     "logo": null
   },
   {
+    "name": "DCP",
+    "slug": "dcp",
+    "productCount": 2,
+    "logo": null
+  },
+  {
     "name": "DELL",
     "slug": "dell",
-    "productCount": 1,
+    "productCount": 16,
     "logo": null
   },
   {
     "name": "EPSON",
     "slug": "epson",
+    "productCount": 1,
+    "logo": null
+  },
+  {
+    "name": "EZVIZ",
+    "slug": "ezviz",
     "productCount": 1,
     "logo": null
   },
@@ -32,7 +50,55 @@
   {
     "name": "HP",
     "slug": "hp",
+    "productCount": 10,
+    "logo": null
+  },
+  {
+    "name": "KSTAR",
+    "slug": "kstar",
+    "productCount": 1,
+    "logo": null
+  },
+  {
+    "name": "LENOVO",
+    "slug": "lenovo",
+    "productCount": 5,
+    "logo": null
+  },
+  {
+    "name": "LOGITECH",
+    "slug": "logitech",
+    "productCount": 1,
+    "logo": null
+  },
+  {
+    "name": "MICROLAB",
+    "slug": "microlab",
+    "productCount": 1,
+    "logo": null
+  },
+  {
+    "name": "MSI",
+    "slug": "msi",
     "productCount": 2,
+    "logo": null
+  },
+  {
+    "name": "T-VOLF",
+    "slug": "t-volf",
+    "productCount": 1,
+    "logo": null
+  },
+  {
+    "name": "T-WOLF",
+    "slug": "t-wolf",
+    "productCount": 1,
+    "logo": null
+  },
+  {
+    "name": "TURBOGEAR",
+    "slug": "turbogear",
+    "productCount": 1,
     "logo": null
   }
 ]

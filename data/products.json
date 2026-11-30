@@ -2,6 +2,7 @@
   {
     "id": "963",
     "wpId": 963,
+    "clientListNo": null,
     "slug": "gamdias-aura-gc5-elite-with-digital-display-argb-mid-tower-case-white",
     "sku": null,
     "name": "Gamdias Aura GC5 Elite With Digital Display ARGB Mid-Tower Case White",
@@ -58,6 +59,7 @@
   {
     "id": "959",
     "wpId": 959,
+    "clientListNo": 17,
     "slug": "dell-15-dc15250-i5-1355u-ddr5-8gb-512gb-nvme-ssd-15-6-fhd-display-windows-11",
     "sku": null,
     "name": "DELL 15 DC15250 i5-1355U | DDR5 8GB | 512GB NVME SSD | 15.6” FHD DISPLAY | WINDOWS 11",
@@ -103,6 +105,7 @@
       "Warranty": "3 years manufacturer"
     },
     "images": [
+      "/images/products/new-laptops/17-dell-15-dc15250-core-i5.webp",
       "https://rdcomputers.lk/wp-content/uploads/2026/11/19659231.jpeg"
     ],
     "sourceUrl": "https://rdcomputers.lk/product/dell-15-dc15250-i5-1355u-ddr5-8gb-512gb-nvme-ssd-15-6-fhd-display-windows-11/",
@@ -114,6 +117,7 @@
   {
     "id": "956",
     "wpId": 956,
+    "clientListNo": 10,
     "slug": "asus-vivobook-go-15-e1504fa-amd-ryzen-3-30-ddr5-8gb-ram-256gb-nvme-ssd-15-6-fhd-display-windows-11",
     "sku": null,
     "name": "ASUS VIVOBOOK GO 15 E1504FA AMD RYZEN 3 30 | DDR5 8GB RAM | 256GB NVME SSD | 15.6” FHD DISPLAY | WINDOWS 11",
@@ -151,6 +155,7 @@
       "OS": "Windows 11"
     },
     "images": [
+      "/images/products/new-laptops/10-asus-vivobook-go-15-e1504fa.webp",
       "https://rdcomputers.lk/wp-content/uploads/2026/11/X1504ZA-NJ192W-Main.jpg"
     ],
     "sourceUrl": "https://rdcomputers.lk/product/asus-vivobook-go-15-e1504fa-amd-ryzen-3-30-ddr5-8gb-ram-256gb-nvme-ssd-15-6-fhd-display-windows-11/",
@@ -163,6 +168,7 @@
   {
     "id": "678",
     "wpId": 678,
+    "clientListNo": 12,
     "slug": "hp-15-fd0689tucore-5-120u-14th-genddr4-8gb-ram512gb-nvme-ssd15-6-fhd-displaywindows-11-home03-years-company-warranty",
     "sku": null,
     "name": "HP NOTEBOOK 250 G10 | Core 5 120U 14th Gen | DDR5 16GB Ram | 512GB NVME SSD | 15.6” FHD Display | Windows 11 | 01 Year Warranty",
@@ -210,6 +216,7 @@
       "Warranty": "03 years (1 year hardware + 2 years service)"
     },
     "images": [
+      "/images/products/new-laptops/12-hp-notebook-250-g10.webp",
       "https://rdcomputers.lk/wp-content/uploads/2025/12/Untitled-design-35-400x400-1.jpg",
       "https://rdcomputers.lk/wp-content/uploads/2025/12/17usa4-1200x1200-1.webp"
     ],
@@ -224,6 +231,7 @@
   {
     "id": "677",
     "wpId": 677,
+    "clientListNo": 3,
     "slug": "asus-vivobook-x1504vcore-5-120u-14thddr4-8gb-ram512gb-nvme15-6-fhd-displaybacklight-keyboardwindows-11-home02-years-company-warranty",
     "sku": null,
     "name": "Asus Vivobook X1504V | Core 5 120U 14th | DDR5 8GB Ram | 512GB Nvme | 15.6” FHD Display | DOS",
@@ -268,6 +276,7 @@
       "Bundle": "ASUS Backpack"
     },
     "images": [
+      "/images/products/new-laptops/03-asus-vivobook-x1504v-core-5.webp",
       "https://rdcomputers.lk/wp-content/uploads/2025/12/1739448370_pdt_1.jpg",
       "https://rdcomputers.lk/wp-content/uploads/2025/12/Untitled-design-50.jpg",
       "https://rdcomputers.lk/wp-content/uploads/2025/12/Untitled-design-46.jpg",
@@ -286,6 +295,7 @@
   {
     "id": "651",
     "wpId": 651,
+    "clientListNo": 2,
     "slug": "asus-vivobook-x1504vcore-i7-1355u-13thddr4-16gb-ram512gb-nvme15-6-fhd-display-shared-intel-iris-xe-graphics-windows-11-home01-year-warranty",
     "sku": null,
     "name": "Asus Vivobook X1504V | Core 7 150U | DDR4 8GB Ram | 512GB Nvme | 15.6” FHD Display | Shared Intel Iris Xe Graphics | 01 Year Warranty",
@@ -334,6 +344,7 @@
       "Warranty": "1 Year Hardware + 2 Year Service"
     },
     "images": [
+      "/images/products/new-laptops/02-asus-vivobook-x1504v-core-7-150u.webp",
       "https://rdcomputers.lk/wp-content/uploads/2025/12/1739448370_pdt_1.jpg",
       "https://rdcomputers.lk/wp-content/uploads/2025/12/Untitled-design-50.jpg",
       "https://rdcomputers.lk/wp-content/uploads/2025/12/Untitled-design-46.jpg",
@@ -353,6 +364,7 @@
   {
     "id": "584",
     "wpId": 584,
+    "clientListNo": 45,
     "slug": "hp-smart-tank-520-photo-copy-scan-print-out-3in1-printer",
     "sku": null,
     "name": "HP SMART TANK 520 (PHOTO COPY / SCAN / PRINT OUT) 3IN1 PRINTER",
@@ -402,6 +414,7 @@
       "In the box": "Printer, 3 x GT53XL black ink, GT52 cyan/magenta/yellow ink, black and tri-color printheads, power cord"
     },
     "images": [
+      "/images/products/printers/45-hp-smart-tank-520.webp",
       "https://rdcomputers.lk/wp-content/uploads/2025/12/HP-Smart-Tank-7305-Features-Med.jpg"
     ],
     "sourceUrl": "https://rdcomputers.lk/product/hp-smart-tank-520-photo-copy-scan-print-out-3in1-printer/",
@@ -414,6 +427,7 @@
   {
     "id": "582",
     "wpId": 582,
+    "clientListNo": 46,
     "slug": "epson-eco-tank-l3210-3in1-printer",
     "sku": null,
     "name": "EPSON ECO TANK L3210 3IN1 PRINTER (PHOTO COPY / PRINTOUT / SCAN)",
@@ -457,6 +471,7 @@
       "Black ink bottle yield": "4,500 pages"
     },
     "images": [
+      "/images/products/printers/46-epson-ecotank-l3210.webp",
       "https://rdcomputers.lk/wp-content/uploads/2025/12/L3210-2.jpg"
     ],
     "sourceUrl": "https://rdcomputers.lk/product/epson-eco-tank-l3210-3in1-printer/",
@@ -468,6 +483,7 @@
   {
     "id": "581",
     "wpId": 581,
+    "clientListNo": 44,
     "slug": "canon-pixma-g3010-wifi-photo-copy-scan-print-all-in-one-printer",
     "sku": null,
     "name": "CANON PIXMA G3010 (WIFI / PHOTO COPY / SCAN / PRINT) ALL IN ONE PRINTER",
@@ -505,6 +521,7 @@
       "Paper sizes": "A4, Letter, Legal, 4x6\", 5x7\", 8x10\", square 5x5\""
     },
     "images": [
+      "/images/products/printers/44-canon-pixma-g3010.webp",
       "https://rdcomputers.lk/wp-content/uploads/2025/12/61q-jy26AqL._SL1500_-1-1.jpg",
       "https://rdcomputers.lk/wp-content/uploads/2025/12/a581b6d596694511920c67b0f7be87f2_G2X10_SIS_LCD_en.jpg"
     ],
@@ -518,6 +535,7 @@
   {
     "id": "578",
     "wpId": 578,
+    "clientListNo": 43,
     "slug": "canon-pixma-g2010-print-copy-scan-refillable-ink-tank-printer",
     "sku": null,
     "name": "CANON PIXMA G2010 (Print | Copy | Scan) – Refillable Ink Tank PRINTER",
@@ -559,6 +577,7 @@
       "Paper input": "A4/Letter 50 sheets, Legal 10 sheets"
     },
     "images": [
+      "/images/products/printers/43-canon-pixma-g2010.webp",
       "https://rdcomputers.lk/wp-content/uploads/2025/12/61q-jy26AqL._SL1500_-1-1.jpg",
       "https://rdcomputers.lk/wp-content/uploads/2025/12/a581b6d596694511920c67b0f7be87f2_G2X10_SIS_LCD_en.jpg"
     ],
@@ -566,6 +585,1601 @@
     "newPath": "/product/canon-pixma-g2010-print-copy-scan-refillable-ink-tank-printer",
     "dataIssues": [
       "Same images as Canon G3010 listing"
+    ]
+  },
+  {
+    "id": "rd-01",
+    "wpId": null,
+    "clientListNo": 1,
+    "slug": "asus-expertbook-b1503cva",
+    "sku": null,
+    "name": "ASUS ExpertBook B1503CVA",
+    "brand": "ASUS",
+    "categories": [
+      "brand-new-laptops",
+      "laptops"
+    ],
+    "primaryCategory": "brand-new-laptops",
+    "tags": [],
+    "regularPriceLkr": null,
+    "salePriceLkr": null,
+    "discountPercent": 0,
+    "currency": "LKR",
+    "inStock": null,
+    "stockQuantity": null,
+    "condition": "Brand New",
+    "warranty": null,
+    "shortDescription": [],
+    "specs": {},
+    "images": [
+      "/images/products/new-laptops/01-asus-expertbook-b1503cva.webp"
+    ],
+    "sourceUrl": null,
+    "newPath": "/product/asus-expertbook-b1503cva",
+    "dataIssues": [
+      "Price not supplied — shown as Call / WhatsApp for Price",
+      "Specs and warranty not supplied"
+    ]
+  },
+  {
+    "id": "rd-04",
+    "wpId": null,
+    "clientListNo": 4,
+    "slug": "asus-vivobook-x1504v-core-i7-1355u",
+    "sku": null,
+    "name": "ASUS Vivobook X1504V Core i7-1355U 13th Gen",
+    "brand": "ASUS",
+    "categories": [
+      "brand-new-laptops",
+      "laptops"
+    ],
+    "primaryCategory": "brand-new-laptops",
+    "tags": [],
+    "regularPriceLkr": null,
+    "salePriceLkr": null,
+    "discountPercent": 0,
+    "currency": "LKR",
+    "inStock": null,
+    "stockQuantity": null,
+    "condition": "Brand New",
+    "warranty": null,
+    "shortDescription": [],
+    "specs": {},
+    "images": [
+      "/images/products/new-laptops/04-asus-vivobook-x1504v-core-i7-1355u.webp"
+    ],
+    "sourceUrl": null,
+    "newPath": "/product/asus-vivobook-x1504v-core-i7-1355u",
+    "dataIssues": [
+      "Price not supplied — shown as Call / WhatsApp for Price",
+      "Specs and warranty not supplied"
+    ]
+  },
+  {
+    "id": "rd-05",
+    "wpId": null,
+    "clientListNo": 5,
+    "slug": "asus-vivobook-x1504va-core-i5-14th-gen",
+    "sku": null,
+    "name": "ASUS Vivobook X1504VA Core i5 14th Gen",
+    "brand": "ASUS",
+    "categories": [
+      "brand-new-laptops",
+      "laptops"
+    ],
+    "primaryCategory": "brand-new-laptops",
+    "tags": [],
+    "regularPriceLkr": null,
+    "salePriceLkr": null,
+    "discountPercent": 0,
+    "currency": "LKR",
+    "inStock": null,
+    "stockQuantity": null,
+    "condition": "Brand New",
+    "warranty": null,
+    "shortDescription": [],
+    "specs": {},
+    "images": [
+      "/images/products/new-laptops/05-asus-vivobook-x1504va-core-i5-14th-gen.webp"
+    ],
+    "sourceUrl": null,
+    "newPath": "/product/asus-vivobook-x1504va-core-i5-14th-gen",
+    "dataIssues": [
+      "Price not supplied — shown as Call / WhatsApp for Price",
+      "Specs and warranty not supplied"
+    ]
+  },
+  {
+    "id": "rd-06",
+    "wpId": null,
+    "clientListNo": 6,
+    "slug": "asus-vivobook-x1404va-core-5-120u",
+    "sku": null,
+    "name": "ASUS Vivobook X1404VA Core 5 120U",
+    "brand": "ASUS",
+    "categories": [
+      "brand-new-laptops",
+      "laptops"
+    ],
+    "primaryCategory": "brand-new-laptops",
+    "tags": [],
+    "regularPriceLkr": null,
+    "salePriceLkr": null,
+    "discountPercent": 0,
+    "currency": "LKR",
+    "inStock": null,
+    "stockQuantity": null,
+    "condition": "Brand New",
+    "warranty": null,
+    "shortDescription": [],
+    "specs": {},
+    "images": [
+      "/images/products/new-laptops/06-asus-vivobook-x1404va-core-5-120u.webp"
+    ],
+    "sourceUrl": null,
+    "newPath": "/product/asus-vivobook-x1404va-core-5-120u",
+    "dataIssues": [
+      "Price not supplied — shown as Call / WhatsApp for Price",
+      "Specs and warranty not supplied"
+    ]
+  },
+  {
+    "id": "rd-07",
+    "wpId": null,
+    "clientListNo": 7,
+    "slug": "asus-vivobook-x1404va-core-i3-13th-gen",
+    "sku": null,
+    "name": "ASUS Vivobook X1404VA Core i3 13th Gen",
+    "brand": "ASUS",
+    "categories": [
+      "brand-new-laptops",
+      "laptops"
+    ],
+    "primaryCategory": "brand-new-laptops",
+    "tags": [],
+    "regularPriceLkr": null,
+    "salePriceLkr": null,
+    "discountPercent": 0,
+    "currency": "LKR",
+    "inStock": null,
+    "stockQuantity": null,
+    "condition": "Brand New",
+    "warranty": null,
+    "shortDescription": [],
+    "specs": {},
+    "images": [
+      "/images/products/new-laptops/07-asus-vivobook-x1404va-core-i3-13th-gen.webp"
+    ],
+    "sourceUrl": null,
+    "newPath": "/product/asus-vivobook-x1404va-core-i3-13th-gen",
+    "dataIssues": [
+      "Price not supplied — shown as Call / WhatsApp for Price",
+      "Specs and warranty not supplied"
+    ]
+  },
+  {
+    "id": "rd-08",
+    "wpId": null,
+    "clientListNo": 8,
+    "slug": "asus-vivobook-f1504va",
+    "sku": null,
+    "name": "ASUS Vivobook F1504VA",
+    "brand": "ASUS",
+    "categories": [
+      "brand-new-laptops",
+      "laptops"
+    ],
+    "primaryCategory": "brand-new-laptops",
+    "tags": [],
+    "regularPriceLkr": null,
+    "salePriceLkr": null,
+    "discountPercent": 0,
+    "currency": "LKR",
+    "inStock": null,
+    "stockQuantity": null,
+    "condition": "Brand New",
+    "warranty": null,
+    "shortDescription": [],
+    "specs": {},
+    "images": [
+      "/images/products/new-laptops/08-asus-vivobook-f1504va.webp"
+    ],
+    "sourceUrl": null,
+    "newPath": "/product/asus-vivobook-f1504va",
+    "dataIssues": [
+      "Price not supplied — shown as Call / WhatsApp for Price",
+      "Specs and warranty not supplied"
+    ]
+  },
+  {
+    "id": "rd-09",
+    "wpId": null,
+    "clientListNo": 9,
+    "slug": "asus-vivobook-f1605v-core-i7-1355u",
+    "sku": null,
+    "name": "ASUS Vivobook F1605V Core i7-1355U",
+    "brand": "ASUS",
+    "categories": [
+      "brand-new-laptops",
+      "laptops"
+    ],
+    "primaryCategory": "brand-new-laptops",
+    "tags": [],
+    "regularPriceLkr": null,
+    "salePriceLkr": null,
+    "discountPercent": 0,
+    "currency": "LKR",
+    "inStock": null,
+    "stockQuantity": null,
+    "condition": "Brand New",
+    "warranty": null,
+    "shortDescription": [],
+    "specs": {},
+    "images": [
+      "/images/products/new-laptops/09-asus-vivobook-f1605v-core-i7-1355u.webp"
+    ],
+    "sourceUrl": null,
+    "newPath": "/product/asus-vivobook-f1605v-core-i7-1355u",
+    "dataIssues": [
+      "Price not supplied — shown as Call / WhatsApp for Price",
+      "Specs and warranty not supplied"
+    ]
+  },
+  {
+    "id": "rd-11",
+    "wpId": null,
+    "clientListNo": 11,
+    "slug": "hp-250r-g10-core-5",
+    "sku": null,
+    "name": "HP 250R G10 Core 5",
+    "brand": "HP",
+    "categories": [
+      "brand-new-laptops",
+      "laptops"
+    ],
+    "primaryCategory": "brand-new-laptops",
+    "tags": [],
+    "regularPriceLkr": null,
+    "salePriceLkr": null,
+    "discountPercent": 0,
+    "currency": "LKR",
+    "inStock": null,
+    "stockQuantity": null,
+    "condition": "Brand New",
+    "warranty": null,
+    "shortDescription": [],
+    "specs": {},
+    "images": [
+      "/images/products/new-laptops/11-hp-250r-g10-core-5.webp"
+    ],
+    "sourceUrl": null,
+    "newPath": "/product/hp-250r-g10-core-5",
+    "dataIssues": [
+      "Price not supplied — shown as Call / WhatsApp for Price",
+      "Specs and warranty not supplied"
+    ]
+  },
+  {
+    "id": "rd-13",
+    "wpId": null,
+    "clientListNo": 13,
+    "slug": "hp-omnibook-3",
+    "sku": null,
+    "name": "HP OmniBook 3",
+    "brand": "HP",
+    "categories": [
+      "brand-new-laptops",
+      "laptops"
+    ],
+    "primaryCategory": "brand-new-laptops",
+    "tags": [],
+    "regularPriceLkr": null,
+    "salePriceLkr": null,
+    "discountPercent": 0,
+    "currency": "LKR",
+    "inStock": null,
+    "stockQuantity": null,
+    "condition": "Brand New",
+    "warranty": null,
+    "shortDescription": [],
+    "specs": {},
+    "images": [
+      "/images/products/new-laptops/13-hp-omnibook-3.webp"
+    ],
+    "sourceUrl": null,
+    "newPath": "/product/hp-omnibook-3",
+    "dataIssues": [
+      "Price not supplied — shown as Call / WhatsApp for Price",
+      "Specs and warranty not supplied"
+    ]
+  },
+  {
+    "id": "rd-14",
+    "wpId": null,
+    "clientListNo": 14,
+    "slug": "hp-15-fc0196n",
+    "sku": null,
+    "name": "HP 15-fc0196n",
+    "brand": "HP",
+    "categories": [
+      "brand-new-laptops",
+      "laptops"
+    ],
+    "primaryCategory": "brand-new-laptops",
+    "tags": [],
+    "regularPriceLkr": null,
+    "salePriceLkr": null,
+    "discountPercent": 0,
+    "currency": "LKR",
+    "inStock": null,
+    "stockQuantity": null,
+    "condition": "Brand New",
+    "warranty": null,
+    "shortDescription": [],
+    "specs": {},
+    "images": [
+      "/images/products/new-laptops/14-hp-15-fc0196n.webp"
+    ],
+    "sourceUrl": null,
+    "newPath": "/product/hp-15-fc0196n",
+    "dataIssues": [
+      "Price not supplied — shown as Call / WhatsApp for Price",
+      "Specs and warranty not supplied"
+    ]
+  },
+  {
+    "id": "rd-15",
+    "wpId": null,
+    "clientListNo": 15,
+    "slug": "hp-15-fc0534au-ryzen-3-7320u",
+    "sku": null,
+    "name": "HP 15-fc0534AU Ryzen 3-7320U",
+    "brand": "HP",
+    "categories": [
+      "brand-new-laptops",
+      "laptops"
+    ],
+    "primaryCategory": "brand-new-laptops",
+    "tags": [],
+    "regularPriceLkr": null,
+    "salePriceLkr": null,
+    "discountPercent": 0,
+    "currency": "LKR",
+    "inStock": null,
+    "stockQuantity": null,
+    "condition": "Brand New",
+    "warranty": null,
+    "shortDescription": [],
+    "specs": {},
+    "images": [
+      "/images/products/new-laptops/15-hp-15-fc0534au-ryzen-3-7320u.webp"
+    ],
+    "sourceUrl": null,
+    "newPath": "/product/hp-15-fc0534au-ryzen-3-7320u",
+    "dataIssues": [
+      "Price not supplied — shown as Call / WhatsApp for Price",
+      "Specs and warranty not supplied"
+    ]
+  },
+  {
+    "id": "rd-16",
+    "wpId": null,
+    "clientListNo": 16,
+    "slug": "hp-15-fd0689tu-core-5-120u",
+    "sku": null,
+    "name": "HP 15-fd0689TU Core 5 120U",
+    "brand": "HP",
+    "categories": [
+      "brand-new-laptops",
+      "laptops"
+    ],
+    "primaryCategory": "brand-new-laptops",
+    "tags": [],
+    "regularPriceLkr": null,
+    "salePriceLkr": null,
+    "discountPercent": 0,
+    "currency": "LKR",
+    "inStock": null,
+    "stockQuantity": null,
+    "condition": "Brand New",
+    "warranty": null,
+    "shortDescription": [],
+    "specs": {},
+    "images": [
+      "/images/products/new-laptops/16-hp-15-fd0689tu-core-5-120u.webp"
+    ],
+    "sourceUrl": null,
+    "newPath": "/product/hp-15-fd0689tu-core-5-120u",
+    "dataIssues": [
+      "Price not supplied — shown as Call / WhatsApp for Price",
+      "Specs and warranty not supplied"
+    ]
+  },
+  {
+    "id": "rd-18",
+    "wpId": null,
+    "clientListNo": 18,
+    "slug": "dell-16-dc16251-touchscreen",
+    "sku": null,
+    "name": "Dell 16 DC16251-5506SLV-PUS Touchscreen",
+    "brand": "DELL",
+    "categories": [
+      "brand-new-laptops",
+      "laptops"
+    ],
+    "primaryCategory": "brand-new-laptops",
+    "tags": [],
+    "regularPriceLkr": null,
+    "salePriceLkr": null,
+    "discountPercent": 0,
+    "currency": "LKR",
+    "inStock": null,
+    "stockQuantity": null,
+    "condition": "Brand New",
+    "warranty": null,
+    "shortDescription": [],
+    "specs": {},
+    "images": [
+      "/images/products/new-laptops/18-dell-16-dc16251-touchscreen.webp"
+    ],
+    "sourceUrl": null,
+    "newPath": "/product/dell-16-dc16251-touchscreen",
+    "dataIssues": [
+      "Price not supplied — shown as Call / WhatsApp for Price",
+      "Specs and warranty not supplied"
+    ]
+  },
+  {
+    "id": "rd-19",
+    "wpId": null,
+    "clientListNo": 19,
+    "slug": "lenovo-v15-g5irl",
+    "sku": null,
+    "name": "Lenovo V15 G5IRL (H Processor)",
+    "brand": "LENOVO",
+    "categories": [
+      "brand-new-laptops",
+      "laptops"
+    ],
+    "primaryCategory": "brand-new-laptops",
+    "tags": [],
+    "regularPriceLkr": null,
+    "salePriceLkr": null,
+    "discountPercent": 0,
+    "currency": "LKR",
+    "inStock": null,
+    "stockQuantity": null,
+    "condition": "Brand New",
+    "warranty": null,
+    "shortDescription": [],
+    "specs": {},
+    "images": [
+      "/images/products/new-laptops/19-lenovo-v15-g5irl.webp"
+    ],
+    "sourceUrl": null,
+    "newPath": "/product/lenovo-v15-g5irl",
+    "dataIssues": [
+      "Price not supplied — shown as Call / WhatsApp for Price",
+      "Specs and warranty not supplied"
+    ]
+  },
+  {
+    "id": "rd-20",
+    "wpId": null,
+    "clientListNo": 20,
+    "slug": "lenovo-v15-g4-core-i3-1315u",
+    "sku": null,
+    "name": "Lenovo V15 G4 Core i3-1315U",
+    "brand": "LENOVO",
+    "categories": [
+      "brand-new-laptops",
+      "laptops"
+    ],
+    "primaryCategory": "brand-new-laptops",
+    "tags": [],
+    "regularPriceLkr": null,
+    "salePriceLkr": null,
+    "discountPercent": 0,
+    "currency": "LKR",
+    "inStock": null,
+    "stockQuantity": null,
+    "condition": "Brand New",
+    "warranty": null,
+    "shortDescription": [],
+    "specs": {},
+    "images": [
+      "/images/products/new-laptops/20-lenovo-v15-g4-core-i3-1315u.webp"
+    ],
+    "sourceUrl": null,
+    "newPath": "/product/lenovo-v15-g4-core-i3-1315u",
+    "dataIssues": [
+      "Price not supplied — shown as Call / WhatsApp for Price",
+      "Specs and warranty not supplied"
+    ]
+  },
+  {
+    "id": "rd-21",
+    "wpId": null,
+    "clientListNo": 21,
+    "slug": "lenovo-v15-g4-core-i5-13420h",
+    "sku": null,
+    "name": "Lenovo V15 G4 Core i5-13420H",
+    "brand": "LENOVO",
+    "categories": [
+      "brand-new-laptops",
+      "laptops"
+    ],
+    "primaryCategory": "brand-new-laptops",
+    "tags": [],
+    "regularPriceLkr": null,
+    "salePriceLkr": null,
+    "discountPercent": 0,
+    "currency": "LKR",
+    "inStock": null,
+    "stockQuantity": null,
+    "condition": "Brand New",
+    "warranty": null,
+    "shortDescription": [],
+    "specs": {},
+    "images": [
+      "/images/products/new-laptops/21-lenovo-v15-g4-core-i5-13420h.webp"
+    ],
+    "sourceUrl": null,
+    "newPath": "/product/lenovo-v15-g4-core-i5-13420h",
+    "dataIssues": [
+      "Price not supplied — shown as Call / WhatsApp for Price",
+      "Specs and warranty not supplied"
+    ]
+  },
+  {
+    "id": "rd-22",
+    "wpId": null,
+    "clientListNo": 22,
+    "slug": "msi-modern-15-f13mg-core-i5-1334u",
+    "sku": null,
+    "name": "MSI Modern 15 F13MG Core i5-1334U",
+    "brand": "MSI",
+    "categories": [
+      "brand-new-laptops",
+      "laptops"
+    ],
+    "primaryCategory": "brand-new-laptops",
+    "tags": [],
+    "regularPriceLkr": null,
+    "salePriceLkr": null,
+    "discountPercent": 0,
+    "currency": "LKR",
+    "inStock": null,
+    "stockQuantity": null,
+    "condition": "Brand New",
+    "warranty": null,
+    "shortDescription": [],
+    "specs": {},
+    "images": [
+      "/images/products/new-laptops/22-msi-modern-15-f13mg-core-i5-1334u.webp"
+    ],
+    "sourceUrl": null,
+    "newPath": "/product/msi-modern-15-f13mg-core-i5-1334u",
+    "dataIssues": [
+      "Price not supplied — shown as Call / WhatsApp for Price",
+      "Specs and warranty not supplied"
+    ]
+  },
+  {
+    "id": "rd-23",
+    "wpId": null,
+    "clientListNo": 23,
+    "slug": "acer-aspire-a15-51p-core-3",
+    "sku": null,
+    "name": "Acer Aspire A15-51P Core 3",
+    "brand": "ACER",
+    "categories": [
+      "brand-new-laptops",
+      "laptops"
+    ],
+    "primaryCategory": "brand-new-laptops",
+    "tags": [],
+    "regularPriceLkr": null,
+    "salePriceLkr": null,
+    "discountPercent": 0,
+    "currency": "LKR",
+    "inStock": null,
+    "stockQuantity": null,
+    "condition": "Brand New",
+    "warranty": null,
+    "shortDescription": [],
+    "specs": {},
+    "images": [
+      "/images/products/new-laptops/23-acer-aspire-a15-51p-core-3.webp"
+    ],
+    "sourceUrl": null,
+    "newPath": "/product/acer-aspire-a15-51p-core-3",
+    "dataIssues": [
+      "Price not supplied — shown as Call / WhatsApp for Price",
+      "Specs and warranty not supplied"
+    ]
+  },
+  {
+    "id": "rd-24",
+    "wpId": null,
+    "clientListNo": 24,
+    "slug": "dell-latitude-3410-i5-10th",
+    "sku": null,
+    "name": "Dell Latitude 3410 Core i5 10th Gen",
+    "brand": "DELL",
+    "categories": [
+      "used-laptops",
+      "laptops"
+    ],
+    "primaryCategory": "used-laptops",
+    "tags": [],
+    "regularPriceLkr": null,
+    "salePriceLkr": null,
+    "discountPercent": 0,
+    "currency": "LKR",
+    "inStock": null,
+    "stockQuantity": null,
+    "condition": "Used",
+    "warranty": null,
+    "shortDescription": [],
+    "specs": {},
+    "images": [
+      "/images/products/used-laptops/24-dell-latitude-3410-i5-10th.webp"
+    ],
+    "sourceUrl": null,
+    "newPath": "/product/dell-latitude-3410-i5-10th",
+    "dataIssues": [
+      "Price not supplied — shown as Call / WhatsApp for Price",
+      "Specs and warranty not supplied"
+    ]
+  },
+  {
+    "id": "rd-25",
+    "wpId": null,
+    "clientListNo": 25,
+    "slug": "dell-latitude-5400-i5-8th",
+    "sku": null,
+    "name": "Dell Latitude 5400 Core i5 8th Gen",
+    "brand": "DELL",
+    "categories": [
+      "used-laptops",
+      "laptops"
+    ],
+    "primaryCategory": "used-laptops",
+    "tags": [],
+    "regularPriceLkr": null,
+    "salePriceLkr": null,
+    "discountPercent": 0,
+    "currency": "LKR",
+    "inStock": null,
+    "stockQuantity": null,
+    "condition": "Used",
+    "warranty": null,
+    "shortDescription": [],
+    "specs": {},
+    "images": [
+      "/images/products/used-laptops/25-dell-latitude-5400-i5-8th.webp"
+    ],
+    "sourceUrl": null,
+    "newPath": "/product/dell-latitude-5400-i5-8th",
+    "dataIssues": [
+      "Price not supplied — shown as Call / WhatsApp for Price",
+      "Specs and warranty not supplied"
+    ]
+  },
+  {
+    "id": "rd-26",
+    "wpId": null,
+    "clientListNo": 26,
+    "slug": "dell-latitude-5410-i5-10th",
+    "sku": null,
+    "name": "Dell Latitude 5410 Core i5 10th Gen",
+    "brand": "DELL",
+    "categories": [
+      "used-laptops",
+      "laptops"
+    ],
+    "primaryCategory": "used-laptops",
+    "tags": [],
+    "regularPriceLkr": null,
+    "salePriceLkr": null,
+    "discountPercent": 0,
+    "currency": "LKR",
+    "inStock": null,
+    "stockQuantity": null,
+    "condition": "Used",
+    "warranty": null,
+    "shortDescription": [],
+    "specs": {},
+    "images": [
+      "/images/products/used-laptops/26-dell-latitude-5410-i5-10th.webp"
+    ],
+    "sourceUrl": null,
+    "newPath": "/product/dell-latitude-5410-i5-10th",
+    "dataIssues": [
+      "Price not supplied — shown as Call / WhatsApp for Price",
+      "Specs and warranty not supplied"
+    ]
+  },
+  {
+    "id": "rd-27",
+    "wpId": null,
+    "clientListNo": 27,
+    "slug": "dell-latitude-5420-i5-11th",
+    "sku": null,
+    "name": "Dell Latitude 5420 Core i5 11th Gen",
+    "brand": "DELL",
+    "categories": [
+      "used-laptops",
+      "laptops"
+    ],
+    "primaryCategory": "used-laptops",
+    "tags": [],
+    "regularPriceLkr": null,
+    "salePriceLkr": null,
+    "discountPercent": 0,
+    "currency": "LKR",
+    "inStock": null,
+    "stockQuantity": null,
+    "condition": "Used",
+    "warranty": null,
+    "shortDescription": [],
+    "specs": {},
+    "images": [
+      "/images/products/used-laptops/27-dell-latitude-5420-i5-11th.webp"
+    ],
+    "sourceUrl": null,
+    "newPath": "/product/dell-latitude-5420-i5-11th",
+    "dataIssues": [
+      "Price not supplied — shown as Call / WhatsApp for Price",
+      "Specs and warranty not supplied"
+    ]
+  },
+  {
+    "id": "rd-28",
+    "wpId": null,
+    "clientListNo": 28,
+    "slug": "dell-latitude-5420-i7-11th",
+    "sku": null,
+    "name": "Dell Latitude 5420 Core i7 11th Gen",
+    "brand": "DELL",
+    "categories": [
+      "used-laptops",
+      "laptops"
+    ],
+    "primaryCategory": "used-laptops",
+    "tags": [],
+    "regularPriceLkr": null,
+    "salePriceLkr": null,
+    "discountPercent": 0,
+    "currency": "LKR",
+    "inStock": null,
+    "stockQuantity": null,
+    "condition": "Used",
+    "warranty": null,
+    "shortDescription": [],
+    "specs": {},
+    "images": [
+      "/images/products/used-laptops/28-dell-latitude-5420-i7-11th.webp"
+    ],
+    "sourceUrl": null,
+    "newPath": "/product/dell-latitude-5420-i7-11th",
+    "dataIssues": [
+      "Price not supplied — shown as Call / WhatsApp for Price",
+      "Specs and warranty not supplied"
+    ]
+  },
+  {
+    "id": "rd-29",
+    "wpId": null,
+    "clientListNo": 29,
+    "slug": "dell-latitude-5430-i5-12th",
+    "sku": null,
+    "name": "Dell Latitude 5430 Core i5 12th Gen",
+    "brand": "DELL",
+    "categories": [
+      "used-laptops",
+      "laptops"
+    ],
+    "primaryCategory": "used-laptops",
+    "tags": [],
+    "regularPriceLkr": null,
+    "salePriceLkr": null,
+    "discountPercent": 0,
+    "currency": "LKR",
+    "inStock": null,
+    "stockQuantity": null,
+    "condition": "Used",
+    "warranty": null,
+    "shortDescription": [],
+    "specs": {},
+    "images": [
+      "/images/products/used-laptops/29-dell-latitude-5430-i5-12th.webp"
+    ],
+    "sourceUrl": null,
+    "newPath": "/product/dell-latitude-5430-i5-12th",
+    "dataIssues": [
+      "Price not supplied — shown as Call / WhatsApp for Price",
+      "Specs and warranty not supplied"
+    ]
+  },
+  {
+    "id": "rd-30",
+    "wpId": null,
+    "clientListNo": 30,
+    "slug": "dell-latitude-5480-i5-6th",
+    "sku": null,
+    "name": "Dell Latitude 5480 Core i5 6th Gen",
+    "brand": "DELL",
+    "categories": [
+      "used-laptops",
+      "laptops"
+    ],
+    "primaryCategory": "used-laptops",
+    "tags": [],
+    "regularPriceLkr": null,
+    "salePriceLkr": null,
+    "discountPercent": 0,
+    "currency": "LKR",
+    "inStock": null,
+    "stockQuantity": null,
+    "condition": "Used",
+    "warranty": null,
+    "shortDescription": [],
+    "specs": {},
+    "images": [
+      "/images/products/used-laptops/30-dell-latitude-5480-i5-6th.webp"
+    ],
+    "sourceUrl": null,
+    "newPath": "/product/dell-latitude-5480-i5-6th",
+    "dataIssues": [
+      "Price not supplied — shown as Call / WhatsApp for Price",
+      "Specs and warranty not supplied"
+    ]
+  },
+  {
+    "id": "rd-31",
+    "wpId": null,
+    "clientListNo": 31,
+    "slug": "dell-latitude-5480-i5-7th",
+    "sku": null,
+    "name": "Dell Latitude 5480 Core i5 7th Gen",
+    "brand": "DELL",
+    "categories": [
+      "used-laptops",
+      "laptops"
+    ],
+    "primaryCategory": "used-laptops",
+    "tags": [],
+    "regularPriceLkr": null,
+    "salePriceLkr": null,
+    "discountPercent": 0,
+    "currency": "LKR",
+    "inStock": null,
+    "stockQuantity": null,
+    "condition": "Used",
+    "warranty": null,
+    "shortDescription": [],
+    "specs": {},
+    "images": [
+      "/images/products/used-laptops/31-dell-latitude-5480-i5-7th.webp"
+    ],
+    "sourceUrl": null,
+    "newPath": "/product/dell-latitude-5480-i5-7th",
+    "dataIssues": [
+      "Price not supplied — shown as Call / WhatsApp for Price",
+      "Specs and warranty not supplied"
+    ]
+  },
+  {
+    "id": "rd-32",
+    "wpId": null,
+    "clientListNo": 32,
+    "slug": "dell-latitude-5490-i5-8th",
+    "sku": null,
+    "name": "Dell Latitude 5490 Core i5 8th Gen",
+    "brand": "DELL",
+    "categories": [
+      "used-laptops",
+      "laptops"
+    ],
+    "primaryCategory": "used-laptops",
+    "tags": [],
+    "regularPriceLkr": null,
+    "salePriceLkr": null,
+    "discountPercent": 0,
+    "currency": "LKR",
+    "inStock": null,
+    "stockQuantity": null,
+    "condition": "Used",
+    "warranty": null,
+    "shortDescription": [],
+    "specs": {},
+    "images": [
+      "/images/products/used-laptops/32-dell-latitude-5490-i5-8th.webp"
+    ],
+    "sourceUrl": null,
+    "newPath": "/product/dell-latitude-5490-i5-8th",
+    "dataIssues": [
+      "Price not supplied — shown as Call / WhatsApp for Price",
+      "Specs and warranty not supplied"
+    ]
+  },
+  {
+    "id": "rd-33",
+    "wpId": null,
+    "clientListNo": 33,
+    "slug": "dell-latitude-5580-i5-6th",
+    "sku": null,
+    "name": "Dell Latitude 5580 Core i5 6th Gen",
+    "brand": "DELL",
+    "categories": [
+      "used-laptops",
+      "laptops"
+    ],
+    "primaryCategory": "used-laptops",
+    "tags": [],
+    "regularPriceLkr": null,
+    "salePriceLkr": null,
+    "discountPercent": 0,
+    "currency": "LKR",
+    "inStock": null,
+    "stockQuantity": null,
+    "condition": "Used",
+    "warranty": null,
+    "shortDescription": [],
+    "specs": {},
+    "images": [
+      "/images/products/used-laptops/33-dell-latitude-5580-i5-6th.webp"
+    ],
+    "sourceUrl": null,
+    "newPath": "/product/dell-latitude-5580-i5-6th",
+    "dataIssues": [
+      "Price not supplied — shown as Call / WhatsApp for Price",
+      "Specs and warranty not supplied"
+    ]
+  },
+  {
+    "id": "rd-34",
+    "wpId": null,
+    "clientListNo": 34,
+    "slug": "dell-latitude-7470-i5-6th",
+    "sku": null,
+    "name": "Dell Latitude 7470 Core i5 6th Gen",
+    "brand": "DELL",
+    "categories": [
+      "used-laptops",
+      "laptops"
+    ],
+    "primaryCategory": "used-laptops",
+    "tags": [],
+    "regularPriceLkr": null,
+    "salePriceLkr": null,
+    "discountPercent": 0,
+    "currency": "LKR",
+    "inStock": null,
+    "stockQuantity": null,
+    "condition": "Used",
+    "warranty": null,
+    "shortDescription": [],
+    "specs": {},
+    "images": [
+      "/images/products/used-laptops/34-dell-latitude-7470-i5-6th.webp"
+    ],
+    "sourceUrl": null,
+    "newPath": "/product/dell-latitude-7470-i5-6th",
+    "dataIssues": [
+      "Price not supplied — shown as Call / WhatsApp for Price",
+      "Specs and warranty not supplied"
+    ]
+  },
+  {
+    "id": "rd-35",
+    "wpId": null,
+    "clientListNo": 35,
+    "slug": "dell-latitude-7480-i5-6th",
+    "sku": null,
+    "name": "Dell Latitude 7480 Core i5 6th Gen",
+    "brand": "DELL",
+    "categories": [
+      "used-laptops",
+      "laptops"
+    ],
+    "primaryCategory": "used-laptops",
+    "tags": [],
+    "regularPriceLkr": null,
+    "salePriceLkr": null,
+    "discountPercent": 0,
+    "currency": "LKR",
+    "inStock": null,
+    "stockQuantity": null,
+    "condition": "Used",
+    "warranty": null,
+    "shortDescription": [],
+    "specs": {},
+    "images": [
+      "/images/products/used-laptops/35-dell-latitude-7480-i5-6th.webp"
+    ],
+    "sourceUrl": null,
+    "newPath": "/product/dell-latitude-7480-i5-6th",
+    "dataIssues": [
+      "Price not supplied — shown as Call / WhatsApp for Price",
+      "Specs and warranty not supplied"
+    ]
+  },
+  {
+    "id": "rd-36",
+    "wpId": null,
+    "clientListNo": 36,
+    "slug": "dell-latitude-7480-i7-6th",
+    "sku": null,
+    "name": "Dell Latitude 7480 Core i7 6th Gen",
+    "brand": "DELL",
+    "categories": [
+      "used-laptops",
+      "laptops"
+    ],
+    "primaryCategory": "used-laptops",
+    "tags": [],
+    "regularPriceLkr": null,
+    "salePriceLkr": null,
+    "discountPercent": 0,
+    "currency": "LKR",
+    "inStock": null,
+    "stockQuantity": null,
+    "condition": "Used",
+    "warranty": null,
+    "shortDescription": [],
+    "specs": {},
+    "images": [
+      "/images/products/used-laptops/36-dell-latitude-7480-i7-6th.webp"
+    ],
+    "sourceUrl": null,
+    "newPath": "/product/dell-latitude-7480-i7-6th",
+    "dataIssues": [
+      "Price not supplied — shown as Call / WhatsApp for Price",
+      "Specs and warranty not supplied"
+    ]
+  },
+  {
+    "id": "rd-37",
+    "wpId": null,
+    "clientListNo": 37,
+    "slug": "dell-latitude-7490-i5-8th",
+    "sku": null,
+    "name": "Dell Latitude 7490 Core i5 8th Gen",
+    "brand": "DELL",
+    "categories": [
+      "used-laptops",
+      "laptops"
+    ],
+    "primaryCategory": "used-laptops",
+    "tags": [],
+    "regularPriceLkr": null,
+    "salePriceLkr": null,
+    "discountPercent": 0,
+    "currency": "LKR",
+    "inStock": null,
+    "stockQuantity": null,
+    "condition": "Used",
+    "warranty": null,
+    "shortDescription": [],
+    "specs": {},
+    "images": [
+      "/images/products/used-laptops/37-dell-latitude-7490-i5-8th.webp"
+    ],
+    "sourceUrl": null,
+    "newPath": "/product/dell-latitude-7490-i5-8th",
+    "dataIssues": [
+      "Price not supplied — shown as Call / WhatsApp for Price",
+      "Specs and warranty not supplied"
+    ]
+  },
+  {
+    "id": "rd-38",
+    "wpId": null,
+    "clientListNo": 38,
+    "slug": "hp-elitebook-840-g5-i5-8th",
+    "sku": null,
+    "name": "HP Elitebook 840 G5 Core i5 8th Gen",
+    "brand": "HP",
+    "categories": [
+      "used-laptops",
+      "laptops"
+    ],
+    "primaryCategory": "used-laptops",
+    "tags": [],
+    "regularPriceLkr": null,
+    "salePriceLkr": null,
+    "discountPercent": 0,
+    "currency": "LKR",
+    "inStock": null,
+    "stockQuantity": null,
+    "condition": "Used",
+    "warranty": null,
+    "shortDescription": [],
+    "specs": {},
+    "images": [
+      "/images/products/used-laptops/38-hp-elitebook-840-g5-i5-8th.webp"
+    ],
+    "sourceUrl": null,
+    "newPath": "/product/hp-elitebook-840-g5-i5-8th",
+    "dataIssues": [
+      "Price not supplied — shown as Call / WhatsApp for Price",
+      "Specs and warranty not supplied"
+    ]
+  },
+  {
+    "id": "rd-39",
+    "wpId": null,
+    "clientListNo": 39,
+    "slug": "hp-elitebook-840-g7-i5-10th",
+    "sku": null,
+    "name": "HP Elitebook 840 G7 Core i5 10th Gen",
+    "brand": "HP",
+    "categories": [
+      "used-laptops",
+      "laptops"
+    ],
+    "primaryCategory": "used-laptops",
+    "tags": [],
+    "regularPriceLkr": null,
+    "salePriceLkr": null,
+    "discountPercent": 0,
+    "currency": "LKR",
+    "inStock": null,
+    "stockQuantity": null,
+    "condition": "Used",
+    "warranty": null,
+    "shortDescription": [],
+    "specs": {},
+    "images": [
+      "/images/products/used-laptops/39-hp-elitebook-840-g7-i5-10th.webp"
+    ],
+    "sourceUrl": null,
+    "newPath": "/product/hp-elitebook-840-g7-i5-10th",
+    "dataIssues": [
+      "Price not supplied — shown as Call / WhatsApp for Price",
+      "Specs and warranty not supplied"
+    ]
+  },
+  {
+    "id": "rd-40",
+    "wpId": null,
+    "clientListNo": 40,
+    "slug": "hp-elitebook-840-g8-i5-11th",
+    "sku": null,
+    "name": "HP Elitebook 840 G8 Core i5 11th Gen",
+    "brand": "HP",
+    "categories": [
+      "used-laptops",
+      "laptops"
+    ],
+    "primaryCategory": "used-laptops",
+    "tags": [],
+    "regularPriceLkr": null,
+    "salePriceLkr": null,
+    "discountPercent": 0,
+    "currency": "LKR",
+    "inStock": null,
+    "stockQuantity": null,
+    "condition": "Used",
+    "warranty": null,
+    "shortDescription": [],
+    "specs": {},
+    "images": [
+      "/images/products/used-laptops/40-hp-elitebook-840-g8-i5-11th.webp"
+    ],
+    "sourceUrl": null,
+    "newPath": "/product/hp-elitebook-840-g8-i5-11th",
+    "dataIssues": [
+      "Price not supplied — shown as Call / WhatsApp for Price",
+      "Specs and warranty not supplied"
+    ]
+  },
+  {
+    "id": "rd-41",
+    "wpId": null,
+    "clientListNo": 41,
+    "slug": "lenovo-thinkpad-t14-i7-10th",
+    "sku": null,
+    "name": "Lenovo Thinkpad T14 Core i7 10th Gen",
+    "brand": "LENOVO",
+    "categories": [
+      "used-laptops",
+      "laptops"
+    ],
+    "primaryCategory": "used-laptops",
+    "tags": [],
+    "regularPriceLkr": null,
+    "salePriceLkr": null,
+    "discountPercent": 0,
+    "currency": "LKR",
+    "inStock": null,
+    "stockQuantity": null,
+    "condition": "Used",
+    "warranty": null,
+    "shortDescription": [],
+    "specs": {},
+    "images": [
+      "/images/products/used-laptops/41-lenovo-thinkpad-t14-i7-10th.webp"
+    ],
+    "sourceUrl": null,
+    "newPath": "/product/lenovo-thinkpad-t14-i7-10th",
+    "dataIssues": [
+      "Price not supplied — shown as Call / WhatsApp for Price",
+      "Specs and warranty not supplied"
+    ]
+  },
+  {
+    "id": "rd-42",
+    "wpId": null,
+    "clientListNo": 42,
+    "slug": "lenovo-thinkpad-l13-i5-11th",
+    "sku": null,
+    "name": "Lenovo Thinkpad L13 Core i5 11th Gen",
+    "brand": "LENOVO",
+    "categories": [
+      "used-laptops",
+      "laptops"
+    ],
+    "primaryCategory": "used-laptops",
+    "tags": [],
+    "regularPriceLkr": null,
+    "salePriceLkr": null,
+    "discountPercent": 0,
+    "currency": "LKR",
+    "inStock": null,
+    "stockQuantity": null,
+    "condition": "Used",
+    "warranty": null,
+    "shortDescription": [],
+    "specs": {},
+    "images": [
+      "/images/products/used-laptops/42-lenovo-thinkpad-l13-i5-11th.webp"
+    ],
+    "sourceUrl": null,
+    "newPath": "/product/lenovo-thinkpad-l13-i5-11th",
+    "dataIssues": [
+      "Price not supplied — shown as Call / WhatsApp for Price",
+      "Specs and warranty not supplied"
+    ]
+  },
+  {
+    "id": "rd-47",
+    "wpId": null,
+    "clientListNo": 47,
+    "slug": "dcp-650va-ups",
+    "sku": null,
+    "name": "DCP 650VA UPS",
+    "brand": "DCP",
+    "categories": [
+      "ups"
+    ],
+    "primaryCategory": "ups",
+    "tags": [],
+    "regularPriceLkr": null,
+    "salePriceLkr": null,
+    "discountPercent": 0,
+    "currency": "LKR",
+    "inStock": null,
+    "stockQuantity": null,
+    "condition": null,
+    "warranty": null,
+    "shortDescription": [],
+    "specs": {},
+    "images": [
+      "/images/products/ups/47-dcp-650va-ups.webp"
+    ],
+    "sourceUrl": null,
+    "newPath": "/product/dcp-650va-ups",
+    "dataIssues": [
+      "Price not supplied — shown as Call / WhatsApp for Price",
+      "Specs and warranty not supplied"
+    ]
+  },
+  {
+    "id": "rd-48",
+    "wpId": null,
+    "clientListNo": 48,
+    "slug": "dcp-1200va-ups",
+    "sku": null,
+    "name": "DCP 1200VA UPS",
+    "brand": "DCP",
+    "categories": [
+      "ups"
+    ],
+    "primaryCategory": "ups",
+    "tags": [],
+    "regularPriceLkr": null,
+    "salePriceLkr": null,
+    "discountPercent": 0,
+    "currency": "LKR",
+    "inStock": null,
+    "stockQuantity": null,
+    "condition": null,
+    "warranty": null,
+    "shortDescription": [],
+    "specs": {},
+    "images": [
+      "/images/products/ups/48-dcp-1200va-ups.webp"
+    ],
+    "sourceUrl": null,
+    "newPath": "/product/dcp-1200va-ups",
+    "dataIssues": [
+      "Price not supplied — shown as Call / WhatsApp for Price",
+      "Specs and warranty not supplied"
+    ]
+  },
+  {
+    "id": "rd-49",
+    "wpId": null,
+    "clientListNo": 49,
+    "slug": "kstar-ups",
+    "sku": null,
+    "name": "KSTAR UPS",
+    "brand": "KSTAR",
+    "categories": [
+      "ups"
+    ],
+    "primaryCategory": "ups",
+    "tags": [],
+    "regularPriceLkr": null,
+    "salePriceLkr": null,
+    "discountPercent": 0,
+    "currency": "LKR",
+    "inStock": null,
+    "stockQuantity": null,
+    "condition": null,
+    "warranty": null,
+    "shortDescription": [],
+    "specs": {},
+    "images": [
+      "/images/products/ups/49-kstar-ups.webp"
+    ],
+    "sourceUrl": null,
+    "newPath": "/product/kstar-ups",
+    "dataIssues": [
+      "Price not supplied — shown as Call / WhatsApp for Price",
+      "Specs and warranty not supplied"
+    ]
+  },
+  {
+    "id": "rd-50",
+    "wpId": null,
+    "clientListNo": 50,
+    "slug": "logitech-m90-wired-mouse",
+    "sku": null,
+    "name": "Logitech M90 Wired Mouse",
+    "brand": "LOGITECH",
+    "categories": [
+      "mice",
+      "peripherals"
+    ],
+    "primaryCategory": "mice",
+    "tags": [],
+    "regularPriceLkr": null,
+    "salePriceLkr": null,
+    "discountPercent": 0,
+    "currency": "LKR",
+    "inStock": null,
+    "stockQuantity": null,
+    "condition": null,
+    "warranty": null,
+    "shortDescription": [],
+    "specs": {},
+    "images": [
+      "/images/products/accessories-components/50-logitech-m90-wired-mouse.webp"
+    ],
+    "sourceUrl": null,
+    "newPath": "/product/logitech-m90-wired-mouse",
+    "dataIssues": [
+      "Price not supplied — shown as Call / WhatsApp for Price",
+      "Specs and warranty not supplied"
+    ]
+  },
+  {
+    "id": "rd-51",
+    "wpId": null,
+    "clientListNo": 51,
+    "slug": "t-wolf-v1-rgb-gaming-mouse",
+    "sku": null,
+    "name": "T Wolf V1 RGB Basic Gaming Mouse",
+    "brand": "T-WOLF",
+    "categories": [
+      "mice",
+      "peripherals"
+    ],
+    "primaryCategory": "mice",
+    "tags": [],
+    "regularPriceLkr": null,
+    "salePriceLkr": null,
+    "discountPercent": 0,
+    "currency": "LKR",
+    "inStock": null,
+    "stockQuantity": null,
+    "condition": null,
+    "warranty": null,
+    "shortDescription": [],
+    "specs": {},
+    "images": [
+      "/images/products/accessories-components/51-t-wolf-v1-rgb-gaming-mouse.webp"
+    ],
+    "sourceUrl": null,
+    "newPath": "/product/t-wolf-v1-rgb-gaming-mouse",
+    "dataIssues": [
+      "Price not supplied — shown as Call / WhatsApp for Price",
+      "Specs and warranty not supplied"
+    ]
+  },
+  {
+    "id": "rd-52",
+    "wpId": null,
+    "clientListNo": 52,
+    "slug": "t-volf-t60-mechanical-keyboard",
+    "sku": null,
+    "name": "T-VOLF T60 Mechanical Keyboard",
+    "brand": "T-VOLF",
+    "categories": [
+      "keyboards",
+      "peripherals"
+    ],
+    "primaryCategory": "keyboards",
+    "tags": [],
+    "regularPriceLkr": null,
+    "salePriceLkr": null,
+    "discountPercent": 0,
+    "currency": "LKR",
+    "inStock": null,
+    "stockQuantity": null,
+    "condition": null,
+    "warranty": null,
+    "shortDescription": [],
+    "specs": {},
+    "images": [
+      "/images/products/accessories-components/52-t-volf-t60-mechanical-keyboard.webp"
+    ],
+    "sourceUrl": null,
+    "newPath": "/product/t-volf-t60-mechanical-keyboard",
+    "dataIssues": [
+      "Price not supplied — shown as Call / WhatsApp for Price",
+      "Specs and warranty not supplied"
+    ]
+  },
+  {
+    "id": "rd-53",
+    "wpId": null,
+    "clientListNo": 53,
+    "slug": "turbogear-tc809-keyboard-mouse-combo",
+    "sku": null,
+    "name": "Turbogear TC809 Wired Keyboard & Mouse Combo",
+    "brand": "TURBOGEAR",
+    "categories": [
+      "keyboards",
+      "mice",
+      "peripherals"
+    ],
+    "primaryCategory": "keyboards",
+    "tags": [],
+    "regularPriceLkr": null,
+    "salePriceLkr": null,
+    "discountPercent": 0,
+    "currency": "LKR",
+    "inStock": null,
+    "stockQuantity": null,
+    "condition": null,
+    "warranty": null,
+    "shortDescription": [],
+    "specs": {},
+    "images": [
+      "/images/products/accessories-components/53-turbogear-tc809-keyboard-mouse-combo.webp"
+    ],
+    "sourceUrl": null,
+    "newPath": "/product/turbogear-tc809-keyboard-mouse-combo",
+    "dataIssues": [
+      "Price not supplied — shown as Call / WhatsApp for Price",
+      "Specs and warranty not supplied"
+    ]
+  },
+  {
+    "id": "rd-54",
+    "wpId": null,
+    "clientListNo": 54,
+    "slug": "microlab-m890bt-subwoofer",
+    "sku": null,
+    "name": "Microlab M890BT Subwoofer",
+    "brand": "MICROLAB",
+    "categories": [
+      "speakers",
+      "peripherals"
+    ],
+    "primaryCategory": "speakers",
+    "tags": [],
+    "regularPriceLkr": null,
+    "salePriceLkr": null,
+    "discountPercent": 0,
+    "currency": "LKR",
+    "inStock": null,
+    "stockQuantity": null,
+    "condition": null,
+    "warranty": null,
+    "shortDescription": [],
+    "specs": {},
+    "images": [
+      "/images/products/accessories-components/54-microlab-m890bt-subwoofer.webp"
+    ],
+    "sourceUrl": null,
+    "newPath": "/product/microlab-m890bt-subwoofer",
+    "dataIssues": [
+      "Price not supplied — shown as Call / WhatsApp for Price",
+      "Specs and warranty not supplied"
+    ]
+  },
+  {
+    "id": "rd-55",
+    "wpId": null,
+    "clientListNo": 55,
+    "slug": "msi-gtx-1660-super-6gb",
+    "sku": null,
+    "name": "MSI GTX 1660 Super 6GB Graphics Card",
+    "brand": "MSI",
+    "categories": [
+      "graphics-cards",
+      "computer-components"
+    ],
+    "primaryCategory": "graphics-cards",
+    "tags": [],
+    "regularPriceLkr": null,
+    "salePriceLkr": null,
+    "discountPercent": 0,
+    "currency": "LKR",
+    "inStock": null,
+    "stockQuantity": null,
+    "condition": null,
+    "warranty": null,
+    "shortDescription": [],
+    "specs": {},
+    "images": [
+      "/images/products/accessories-components/55-msi-gtx-1660-super-6gb.webp"
+    ],
+    "sourceUrl": null,
+    "newPath": "/product/msi-gtx-1660-super-6gb",
+    "dataIssues": [
+      "Price not supplied — shown as Call / WhatsApp for Price",
+      "Specs and warranty not supplied"
+    ]
+  },
+  {
+    "id": "rd-56",
+    "wpId": null,
+    "clientListNo": 56,
+    "slug": "ezviz-h8c-pro-4g",
+    "sku": null,
+    "name": "EZVIZ H8c Pro 4G",
+    "brand": "EZVIZ",
+    "categories": [
+      "cctv"
+    ],
+    "primaryCategory": "cctv",
+    "tags": [],
+    "regularPriceLkr": null,
+    "salePriceLkr": null,
+    "discountPercent": 0,
+    "currency": "LKR",
+    "inStock": null,
+    "stockQuantity": null,
+    "condition": null,
+    "warranty": null,
+    "shortDescription": [],
+    "specs": {},
+    "images": [
+      "/images/products/cctv/56-ezviz-h8c-pro-4g.webp"
+    ],
+    "sourceUrl": null,
+    "newPath": "/product/ezviz-h8c-pro-4g",
+    "dataIssues": [
+      "Price not supplied — shown as Call / WhatsApp for Price",
+      "Specs and warranty not supplied"
     ]
   }
 ]

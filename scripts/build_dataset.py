@@ -147,6 +147,9 @@ CATEGORIES = [
   ('external-hard-drives', 'External Hard Drives', 'peripherals', 'new'),
   ('webcams', 'Webcams', 'peripherals', 'new'),
   ('microphones', 'Microphones', 'peripherals', 'new'),
+  # Added with the client's 56-product list (2026-11-30)
+  ('ups', 'UPS', None, 'new'),
+  ('cctv', 'CCTV', None, 'new'),
 ]
 
 # Names from the brief that map onto existing records (searchable aliases) and cross-listings.
@@ -181,18 +184,56 @@ def wp_cat_path(slug):
         parent = next(c[2] for c in CATEGORIES if c[0] == parent)
     return '/product-category/' + '/'.join(chain) + '/'
 
+# ── Client product list (WhatsApp, 2026-11-30) with studio images (data/client-products-manifest.json) ──
+# Prices were not supplied: new items have no price ("Call / WhatsApp for Price"). Items already on the
+# live site are matched by WooCommerce id and keep their real prices; they only gain the studio image.
+CLIENT_MANIFEST = json.load(open(os.path.join(ROOT, 'data', 'client-products-manifest.json')))
+EXISTING_MATCH = {2: 651, 3: 677, 10: 956, 12: 678, 17: 959, 43: 578, 44: 581, 45: 584, 46: 582}
+CLIENT_CATS = {
+  'new-laptops': ['brand-new-laptops', 'laptops'], 'used-laptops': ['used-laptops', 'laptops'], 'printers': ['printers'],
+  'ups': ['ups'], 'cctv': ['cctv'],
+  50: ['mice', 'peripherals'], 51: ['mice', 'peripherals'], 52: ['keyboards', 'peripherals'],
+  53: ['keyboards', 'mice', 'peripherals'], 54: ['speakers', 'peripherals'], 55: ['graphics-cards', 'computer-components'],
+}
+CLIENT_BRAND = {50: 'LOGITECH', 51: 'T-WOLF', 52: 'T-VOLF', 53: 'TURBOGEAR', 54: 'MICROLAB', 55: 'MSI', 56: 'EZVIZ', 47: 'DCP', 48: 'DCP', 49: 'KSTAR'}
+def client_brand(item):
+    if item['id'] in CLIENT_BRAND: return CLIENT_BRAND[item['id']]
+    first = item['name'].split()[0].upper()
+    return {'LENOVO': 'LENOVO', 'DELL': 'DELL', 'HP': 'HP', 'ASUS': 'ASUS', 'MSI': 'MSI', 'ACER': 'ACER'}.get(first, first)
+
+for m in CLIENT_MANIFEST:
+    wp = EXISTING_MATCH.get(m['id'])
+    if wp:  # reuse existing record: studio image first, keep originals in the gallery
+        for p in PRODUCTS:
+            if p['id'] == wp:
+                p['images'] = [m['image']] + [i for i in p['images'] if i != m['image']]
+                p['clientListNo'] = m['id']
+        continue
+    cats = CLIENT_CATS.get(m['id']) or CLIENT_CATS[m['category']]
+    used = m['category'] == 'used-laptops'
+    new = m['category'] == 'new-laptops'
+    PRODUCTS.append(dict(
+        id=f"rd-{m['id']:02d}", slug=m['slug'].split('-', 1)[1], name=m['name'], regular=None, sale=None,
+        cats=cats, brand=client_brand(m), tags=[], images=[m['image']], short=[], specs={},
+        warranty=None, condition='Used' if used else ('Brand New' if new else None), clientListNo=m['id'],
+        issues=['Price not supplied — shown as Call / WhatsApp for Price', 'Specs and warranty not supplied'],
+    ))
+assert len({p['slug'] for p in PRODUCTS}) == len(PRODUCTS), 'duplicate product slug'
+assert len({p['name'].lower() for p in PRODUCTS}) == len(PRODUCTS), 'duplicate product name'
+
 products = []
 for p in PRODUCTS:
     primary = p['cats'][0]
     products.append({
-        'id': str(p['id']), 'wpId': p['id'], 'slug': p['slug'], 'sku': None, 'name': p['name'], 'brand': p['brand'],
+        'id': str(p['id']), 'wpId': p['id'] if isinstance(p['id'], int) else None, 'clientListNo': p.get('clientListNo'),
+        'slug': p['slug'], 'sku': None, 'name': p['name'], 'brand': p['brand'],
         'categories': p['cats'], 'primaryCategory': primary, 'tags': p['tags'],
         'regularPriceLkr': p['regular'], 'salePriceLkr': p['sale'],
-        'discountPercent': round((p['regular'] - p['sale']) / p['regular'] * 100),
-        'currency': 'LKR', 'inStock': True, 'stockQuantity': None, 'condition': p['condition'],
+        'discountPercent': round((p['regular'] - p['sale']) / p['regular'] * 100) if p['regular'] else 0,
+        'currency': 'LKR', 'inStock': True if p['regular'] else None, 'stockQuantity': None, 'condition': p['condition'],
         'warranty': p['warranty'], 'shortDescription': p['short'], 'specs': p['specs'],
         'images': list(dict.fromkeys(p['images'])),
-        'sourceUrl': f"{SRC}/product/{p['slug']}/", 'newPath': f"/product/{p['slug']}",
+        'sourceUrl': f"{SRC}/product/{p['slug']}/" if isinstance(p['id'], int) else None, 'newPath': f"/product/{p['slug']}",
         'dataIssues': p['issues'],
     })
 
@@ -251,7 +292,7 @@ pages_out = {'pages': pages, 'posts': posts,
              'note': 'Blog post bodies were not migrated verbatim; export them from WP Admin (Tools → Export) to migrate full text.'}
 
 promotions = {
-  'onSale': [{'productId': p['id'], 'regularPriceLkr': p['regularPriceLkr'], 'salePriceLkr': p['salePriceLkr'], 'discountPercent': p['discountPercent']} for p in products],
+  'onSale': [{'productId': p['id'], 'regularPriceLkr': p['regularPriceLkr'], 'salePriceLkr': p['salePriceLkr'], 'discountPercent': p['discountPercent']} for p in products if p['regularPriceLkr'] and p['discountPercent'] > 0],
   'bundles': [
     {'productId': '956', 'offer': 'Free ASUS backpack'},
     {'productId': '677', 'offer': 'ASUS Backpack (long description)'},
@@ -264,12 +305,14 @@ testimonials = {'items': [], 'note': 'No testimonials or product reviews on live
 
 seo = {
   'siteTitleSuffix': ' – RD Computers', 'metaGenerator': 'Elementor 4.4.2 (WordPress + WooCommerce)',
-  'products': [{'slug': p['slug'], 'title': p['name'] + ' – RD Computers', 'description': '; '.join(p['shortDescription'])[:160]} for p in products],
+  'products': [{'slug': p['slug'], 'title': p['name'] + ' – RD Computers', 'description': ('; '.join(p['shortDescription']) or p['name'])[:160]} for p in products],
   'liveSiteFindings': ['No canonical tags found on sampled product page', 'No Open Graph tags', 'No JSON-LD structured data', 'No Yoast/RankMath SEO plugin output detected', 'sitemap_index.xml not reachable'],
 }
 
 redirects = []
 for p in products:
+    if not p['sourceUrl']:
+        continue
     redirects.append({'from': f"/product/{p['slug']}/", 'to': p['newPath'], 'status': 301, 'note': 'Slug preserved'})
 for c in cat_rows:
     if c['sourceUrl'] is None:

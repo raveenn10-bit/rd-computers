@@ -3,7 +3,7 @@
 import Image from 'next/image';
 import Link from 'next/link';
 import { X, ShoppingCart, MessageCircle, ShieldCheck, Check } from 'lucide-react';
-import { Product, formatLkr, buildWhatsAppOrderUrl } from '@/data/catalog';
+import { Product, formatLkr, buildWhatsAppOrderUrl, priceLabel } from '@/data/catalog';
 import { useStore } from '@/store/useStore';
 
 interface QuickViewModalProps {
@@ -16,7 +16,7 @@ export function QuickViewModal({ product, onClose }: QuickViewModalProps) {
   if (!product) return null;
 
   const waUrl = buildWhatsAppOrderUrl(
-    `Hello RD Computers, I'm interested in ${product.name} (${formatLkr(product.priceLkr)}).`
+    `Hello RD Computers, I'm interested in ${product.name} (${priceLabel(product)}).`
   );
 
   return (
@@ -45,8 +45,8 @@ export function QuickViewModal({ product, onClose }: QuickViewModalProps) {
             </span>
             <h3 className="font-heading font-bold text-xl text-[#101114] mt-1">{product.name}</h3>
             <div className="flex items-baseline gap-2.5 mt-3">
-              <span className="font-heading font-bold text-2xl text-[#D71920]">
-                {formatLkr(product.priceLkr)}
+              <span className={`font-heading font-bold text-[#D71920] ${product.priceLkr === null ? 'text-lg' : 'text-2xl'}`}>
+                {priceLabel(product)}
               </span>
               {product.originalPriceLkr && (
                 <span className="text-sm text-gray-400 line-through">
@@ -74,6 +74,7 @@ export function QuickViewModal({ product, onClose }: QuickViewModalProps) {
             <div className="flex gap-2">
               <button
                 type="button"
+                disabled={product.priceLkr === null}
                 onClick={() => {
                   addToCart(product, 1);
                   onClose();
