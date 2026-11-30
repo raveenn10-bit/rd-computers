@@ -1,0 +1,63 @@
+/** Shapes of the admin-editable override files in data/admin/. Shared by the site and the /admin panel. */
+
+export type StockCode = 'in-stock' | 'pre-order' | 'out-of-stock' | 'ask';
+
+export interface ProductEdit {
+  name?: string;
+  /** Selling price (Rs.). null = "Call / WhatsApp for price". */
+  price?: number | null;
+  /** Old price shown crossed out. null/0 = no discount. */
+  oldPrice?: number | null;
+  stock?: StockCode;
+  hidden?: boolean;
+  warranty?: string | null;
+  keySpecs?: string[];
+  highlights?: string[];
+  images?: string[];
+  brand?: string;
+  category?: string;
+  christmasOffer?: boolean;
+}
+
+export interface AddedProduct extends ProductEdit {
+  slug: string;
+  name: string;
+  price: number | null;
+  category: string;
+  brand: string;
+  images: string[];
+  createdAt: string;
+}
+
+export interface ProductsFile {
+  _readme?: string;
+  edits: Record<string, ProductEdit>;
+  added: AddedProduct[];
+}
+
+export interface CategoriesFile {
+  _readme?: string;
+  hidden: string[];
+  renamed: Record<string, string>;
+}
+
+export interface SiteFile {
+  _readme?: string;
+  business: Partial<{
+    name: string; telephone: string; whatsappNumber: string; email: string; address: string; mapsUrl: string;
+    openingHours: string; facebook: string; instagram: string; instagramHandle: string; tiktok: string; tiktokHandle: string;
+  }>;
+  announcements: string[];
+  hero: Partial<{ tag: string; line1: string; line2: string; line3: string; text: string; primaryLabel: string; secondaryLabel: string }>;
+  christmasSale: Partial<{ kicker: string; title: string; body: string; countdownTo: string; point1Title: string; point1Body: string; point2Title: string; point2Body: string }>;
+  onlineFeePercent: number | null;
+  payments: Partial<Record<'cash' | 'card' | 'bank' | 'koko', boolean>>;
+  christmas: Partial<Record<'snow' | 'lights' | 'trees' | 'bells' | 'gifts' | 'bokeh', boolean>>;
+}
+
+export const ADMIN_FILES = {
+  site: 'data/admin/site.json',
+  products: 'data/admin/products.json',
+  categories: 'data/admin/categories.json',
+} as const;
+export type AdminFileKey = keyof typeof ADMIN_FILES;

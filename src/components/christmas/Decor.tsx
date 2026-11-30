@@ -1,3 +1,5 @@
+import { SITE } from '@/data/site';
+
 /**
  * Static, CSS-animated Christmas decor (server components — no JS cost).
  * Everything is aria-hidden + pointer-events:none and calms down under prefers-reduced-motion (see globals.css).
@@ -11,6 +13,7 @@
  * Place at the top edge of a section (it is NOT sticky).
  */
 export function FairyLights({ count = 28, className = '' }: { count?: number; className?: string }) {
+  if (!SITE.christmas.lights) return null;
   const sags = Math.ceil(count / 4);
   const seg = 100 / sags;
   let d = 'M0 2';
@@ -55,6 +58,7 @@ const BOKEH = [
 
 /** Soft warm-gold and crimson light orbs drifting slowly behind content (holiday-photo background). */
 export function Bokeh({ tone = 'dark', className = '' }: { tone?: 'dark' | 'light'; className?: string }) {
+  if (!SITE.christmas.bokeh) return null;
   return (
     <div className={`pointer-events-none absolute inset-0 overflow-hidden ${className}`} aria-hidden>
       {BOKEH.map((b, i) => (
@@ -109,6 +113,7 @@ const SETS: Record<'left' | 'right', GiftSpec[]> = {
 
 /** Two to three wrapped presents sitting at a section's bottom corner. */
 export function GiftStack({ side, className = '' }: { side: 'left' | 'right'; className?: string }) {
+  if (!SITE.christmas.gifts) return null;
   return (
     <div className={`pointer-events-none absolute bottom-0 z-0 ${side === 'left' ? 'left-1 sm:left-3' : 'right-1 sm:right-3'} ${className}`} aria-hidden>
       <svg viewBox="0 -14 160 114" className="w-[104px] sm:w-[150px] lg:w-[180px] h-auto drop-shadow-[0_10px_14px_rgba(0,0,0,0.28)] overflow-visible">
@@ -123,6 +128,7 @@ export function GiftStack({ side, className = '' }: { side: 'left' | 'right'; cl
 
 /** Soft snow piled along the top edge of a dark section (used on the footer). */
 export function SnowDrift({ className = '' }: { className?: string }) {
+  if (!SITE.christmas.snow) return null;
   return (
     <div className={`pointer-events-none absolute inset-x-0 -top-px h-10 sm:h-14 ${className}`} aria-hidden>
       <svg viewBox="0 0 1440 60" preserveAspectRatio="none" className="w-full h-full">
@@ -160,6 +166,7 @@ const TWINKLES = [
 
 /** A decorated pine tree with a glowing star, baubles and softly twinkling lights. */
 export function ChristmasTree({ className = '', snow = true }: { className?: string; snow?: boolean }) {
+  if (!SITE.christmas.trees) return null;
   return (
     <svg viewBox="0 0 100 180" className={`xmas-tree ${className}`} aria-hidden>
       <ellipse cx="50" cy="176" rx="34" ry="3.5" fill="rgba(0,0,0,.22)" />
@@ -214,6 +221,7 @@ function Bell({ x, flip }: { x: number; flip?: boolean }) {
  * A pair of golden bells tied with a red bow, gently swinging. Hang it from the top of a section.
  */
 export function Bells({ className = '', delay = 0 }: { className?: string; delay?: number }) {
+  if (!SITE.christmas.bells) return null;
   return (
     <div className={`pointer-events-none ${className}`} aria-hidden>
       <svg viewBox="-40 -48 80 80" className="xmas-bells w-full h-auto overflow-visible" style={{ animationDelay: `${delay}s` }}>

@@ -1,3 +1,4 @@
+import { SITE } from '@/data/site';
 import Image from 'next/image';
 
 const CARD_LOGOS = [
@@ -37,6 +38,12 @@ export const PAYMENT_BADGES = [
   { id: 'koko', src: '/images/payments/badge-koko-v2.webp', alt: 'KOKO – Buy now, pay later', w: 272 },
 ] as const;
 
+/** Badges for the payment methods switched on in the admin panel. */
+const ENABLED_BADGES = PAYMENT_BADGES.filter((b) => {
+  const method = b.id === 'visa' || b.id === 'mastercard' || b.id === 'amex' ? 'card' : b.id;
+  return SITE.payments[method as keyof typeof SITE.payments] !== false;
+});
+
 /**
  * Footer row of accepted payment methods (official badge artwork).
  * Mobile: even 3 × 2 grid so nothing is left orphaned on its own line. sm+: single row.
@@ -44,7 +51,7 @@ export const PAYMENT_BADGES = [
 export function PaymentLogos() {
   return (
     <ul className="grid grid-cols-3 gap-1.5 w-full sm:w-auto sm:flex sm:flex-wrap sm:items-center sm:gap-2" aria-label="Accepted payment methods">
-      {PAYMENT_BADGES.map((b) => (
+      {ENABLED_BADGES.map((b) => (
         <li key={b.id} className="flex items-center justify-center rounded-lg bg-white/[0.04] ring-1 ring-white/10 p-1 sm:p-0 sm:bg-transparent sm:ring-0">
           <Image src={b.src} alt={b.alt} title={b.alt} width={b.w} height={120}
             className="h-6 sm:h-7 w-auto max-w-full object-contain drop-shadow-sm transition-transform duration-200 hover:-translate-y-0.5" />
@@ -60,7 +67,7 @@ export function PaymentBadgesInline({ className = '' }: { className?: string }) 
     <div className={`rounded-xl border border-gray-200 bg-gray-50/70 p-3 ${className}`}>
       <p className="text-xs font-semibold text-gray-600 mb-2">Pay with</p>
       <ul className="grid grid-cols-3 gap-1.5 sm:flex sm:flex-wrap sm:items-center" aria-label="Accepted payment methods">
-        {PAYMENT_BADGES.map((b) => (
+        {ENABLED_BADGES.map((b) => (
           <li key={b.id} className="flex items-center justify-center rounded-md bg-white p-1 ring-1 ring-gray-200 sm:p-0 sm:ring-0 sm:bg-transparent">
             <Image src={b.src} alt={b.alt} title={b.alt} width={b.w} height={120} className="h-7 w-auto max-w-full object-contain" />
           </li>

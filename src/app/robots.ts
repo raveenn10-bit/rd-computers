@@ -5,7 +5,7 @@ export default function robots(): MetadataRoute.Robots {
     rules: {
       userAgent: '*',
       allow: '/',
-      disallow: ['/checkout', '/account'],
+      disallow: ['/checkout', '/account', '/admin', '/api/'],
     },
     sitemap: 'https://rdcomputers.lk/sitemap.xml',
   };

@@ -3,7 +3,8 @@
 import Link from 'next/link';
 import { useEffect, useRef, useState } from 'react';
 import { Volume2, VolumeX, Pause, Play, ArrowRight, FileText, Clock, Phone } from 'lucide-react';
-import { BUSINESS_INFO } from '@/data/catalog';
+import { BUSINESS_INFO, PAYMENT_METHODS } from '@/data/catalog';
+import { SITE } from '@/data/site';
 import { FairyLights } from '@/components/christmas/Decor';
 
 const SOURCES = {
@@ -128,30 +129,30 @@ export function PromoVideoHero() {
         <div className="w-full max-w-7xl mx-auto px-5 sm:px-8 pb-8 md:pb-10">
           <div className="max-w-xl">
             <p className="hero-rise inline-flex items-center gap-2 rounded-md bg-[#D71920] px-2.5 py-1 text-xs font-semibold text-white" style={{ animationDelay: '0.1s' }}>
-              Christmas offers are on
+              {SITE.hero.tag}
             </p>
             <h1 className="mt-4 font-heading font-bold text-white leading-[1.02] tracking-tight text-[2.1rem] sm:text-5xl lg:text-6xl">
-              <span className="hero-line"><span className="hero-rise" style={{ animationDelay: '0.2s' }}>Laptops, printers</span></span>
-              <span className="hero-line"><span className="hero-rise" style={{ animationDelay: '0.3s' }}>and PC parts in</span></span>
-              <span className="hero-line"><span className="hero-rise" style={{ animationDelay: '0.4s' }}>Minuwangoda.</span></span>
+              <span className="hero-line"><span className="hero-rise" style={{ animationDelay: '0.2s' }}>{SITE.hero.line1}</span></span>
+              <span className="hero-line"><span className="hero-rise" style={{ animationDelay: '0.3s' }}>{SITE.hero.line2}</span></span>
+              <span className="hero-line"><span className="hero-rise" style={{ animationDelay: '0.4s' }}>{SITE.hero.line3}</span></span>
             </h1>
             <p className="hero-rise mt-5 max-w-md hidden sm:block text-base text-white/80 leading-relaxed" style={{ animationDelay: '0.55s' }}>
-              Brand new ASUS, Dell and HP laptops from Rs. 189,000. Ink tank printers from Rs. 47,500. Repairs and upgrades done in our shop.
+              {SITE.hero.text}
             </p>
             <div className="hero-rise mt-5 sm:mt-7 flex gap-2.5 sm:gap-3" style={{ animationDelay: '0.65s' }}>
               <Link data-sparkle href="/shop?tab=offers"
                 className="group inline-flex items-center gap-2 h-11 sm:h-12 px-4 sm:px-5 rounded-lg bg-[#D71920] whitespace-nowrap text-[13px] sm:text-sm text-white font-semibold hover:bg-[#B01218] transition">
-                See the offers <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-0.5" />
+                {SITE.hero.primaryLabel} <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-0.5" />
               </Link>
               <Link href="/services?tab=quotation"
                 className="inline-flex items-center gap-2 h-11 sm:h-12 px-4 sm:px-5 rounded-lg whitespace-nowrap text-[13px] sm:text-sm bg-white text-[#101114] font-semibold hover:bg-gray-100 transition">
-                <FileText className="w-4 h-4" /> Get a quotation
+                <FileText className="w-4 h-4" /> {SITE.hero.secondaryLabel}
               </Link>
             </div>
             <ul className="hero-rise mt-7 hidden sm:flex flex-wrap items-center gap-x-5 gap-y-2 text-sm text-white/70" style={{ animationDelay: '0.75s' }}>
               <li className="flex items-center gap-1.5"><Clock className="w-4 h-4 text-white/60" /> Open daily {BUSINESS_INFO.openingHours}</li>
               <li className="flex items-center gap-1.5"><Phone className="w-4 h-4 text-white/60" /> {BUSINESS_INFO.telephone}</li>
-              <li>Cash · Card · Bank Transfer · KOKO</li>
+              <li>{PAYMENT_METHODS.map((m) => m.label).join(' · ')}</li>
             </ul>
           </div>
         </div>

@@ -1,0 +1,10 @@
+{
+  "_readme": "Edited from /admin. Empty values fall back to the built-in defaults.",
+  "business": {},
+  "announcements": [],
+  "hero": {},
+  "christmasSale": {},
+  "onlineFeePercent": null,
+  "payments": {},
+  "christmas": {}
+}

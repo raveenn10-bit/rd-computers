@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from 'react';
 import { Snowflake } from 'lucide-react';
+import { SITE } from '@/data/site';
 
 /** Snowfall on/off switch for the mobile menu (talks to <SnowFall> via window events). */
 export function SnowSwitch() {
@@ -12,7 +13,7 @@ export function SnowSwitch() {
     window.dispatchEvent(new Event('rd-snow-ask'));
     return () => window.removeEventListener('rd-snow-state', onState);
   }, []);
-  if (on === null) return null;
+  if (on === null || !SITE.christmas.snow) return null;
   return (
     <button
       type="button"

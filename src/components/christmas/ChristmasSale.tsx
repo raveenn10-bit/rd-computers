@@ -4,29 +4,19 @@ import Link from 'next/link';
 import { useEffect, useState } from 'react';
 import { Gift, Sparkles, Truck } from 'lucide-react';
 import { Bells, Bokeh, ChristmasTree, FairyLights, GiftStack } from '@/components/christmas/Decor';
+import { SITE } from '@/data/site';
 
+const S = SITE.christmasSale;
 const CAPTIONS = [
-  {
-    kicker: 'Season’s Greetings',
-    title: 'A Merry Tech Christmas',
-    body: 'This season’s laptop, gaming PC and component deals at RD Computers Minuwangoda.',
-  },
-  {
-    kicker: 'Free on selected ASUS laptops',
-    title: 'Free ASUS Backpack',
-    body: 'Selected ASUS Vivobook models include a free backpack. Check each product for its warranty and inclusions.',
-  },
-  {
-    kicker: 'Unwrap the savings',
-    title: 'Christmas Mega Sale 2026',
-    body: 'Brand new laptops from Rs. 189,000 and ink tank printers from Rs. 47,500 — while stocks last.',
-  },
+  { kicker: 'Season’s Greetings', title: S.point1Title, body: S.point1Body },
+  { kicker: 'Free on selected ASUS laptops', title: S.point2Title, body: S.point2Body },
+  { kicker: S.kicker, title: S.title, body: S.body },
 ];
 
 function useCountdown() {
   const [left, setLeft] = useState<{ d: number; h: number; m: number; s: number } | null>(null);
   useEffect(() => {
-    const target = new Date('2026-12-25T00:00:00+05:30').getTime();
+    const target = new Date(`${/^\d{4}-\d{2}-\d{2}$/.test(S.countdownTo) ? S.countdownTo : '2026-12-25'}T00:00:00+05:30`).getTime();
     const tick = () => {
       const diff = Math.max(0, target - Date.now());
       setLeft({

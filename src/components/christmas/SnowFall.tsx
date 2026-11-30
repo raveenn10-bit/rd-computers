@@ -3,6 +3,7 @@
 import { usePathname, useSearchParams } from 'next/navigation';
 import { useEffect, useRef, useState } from 'react';
 import { Snowflake } from 'lucide-react';
+import { SITE } from '@/data/site';
 
 /**
  * Depth-of-field snowfall on one lightweight <canvas>:
@@ -18,7 +19,7 @@ type Layer = 'bg' | 'mid' | 'fg';
 type Flake = { layer: Layer; x: number; y: number; r: number; vy: number; amp: number; freq: number; phase: number; o: number };
 
 const STORAGE_KEY = 'rd-snow';
-const QUIET_PATHS = ['/product/', '/cart', '/checkout', '/q/'];
+const QUIET_PATHS = ['/product/', '/cart', '/checkout', '/q/', '/admin'];
 
 function sprite(size: number, soft: boolean) {
   const c = document.createElement('canvas');
@@ -81,7 +82,7 @@ export function SnowFall() {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
-  const running = ready && enabled && !quiet && !reduced;
+  const running = SITE.christmas.snow && ready && enabled && !quiet && !reduced;
 
   useEffect(() => {
     if (!running) return;
@@ -167,7 +168,7 @@ export function SnowFall() {
   return (
     <>
       {running && <canvas ref={canvasRef} className="pointer-events-none fixed inset-0 z-[45]" aria-hidden />}
-      {ready && !quiet && !reduced && (
+      {SITE.christmas.snow && ready && !quiet && !reduced && (
         <button
           type="button"
           onClick={toggle}

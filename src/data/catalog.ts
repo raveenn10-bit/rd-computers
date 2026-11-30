@@ -2,6 +2,13 @@ import productsData from '../../data/products.json';
 import categoriesData from '../../data/categories.json';
 import brandsData from '../../data/brands.json';
 import stockData from '../../data/stock-status.json';
+import productsAdminFile from '../../data/admin/products.json';
+import categoriesAdminFile from '../../data/admin/categories.json';
+import type { CategoriesFile, ProductsFile, StockCode } from '@/data/admin-types';
+import { SITE } from '@/data/site';
+
+const ADMIN_PRODUCTS = productsAdminFile as unknown as ProductsFile;
+const ADMIN_CATEGORIES = categoriesAdminFile as unknown as CategoriesFile;
 
 export type StockStatus = 'In Stock' | 'Pre-Order' | 'Out of Stock' | 'Ask for Availability';
 
@@ -16,7 +23,11 @@ export const STOCK_META: Record<StockStatus, { label: string; note?: string; ton
 const STOCK_CODES: Record<string, StockStatus> = { 'in-stock': 'In Stock', 'pre-order': 'Pre-Order', 'out-of-stock': 'Out of Stock' };
 
 /** data/stock-status.json overrides; otherwise live-site items are in stock and the rest are "ask". */
+const ADMIN_STOCK: Record<StockCode, StockStatus> = { 'in-stock': 'In Stock', 'pre-order': 'Pre-Order', 'out-of-stock': 'Out of Stock', ask: 'Ask for Availability' };
+
 function resolveStock(slug: string, liveInStock: boolean | null): StockStatus {
+  const adminCode = ADMIN_PRODUCTS.edits[slug]?.stock;
+  if (adminCode && ADMIN_STOCK[adminCode]) return ADMIN_STOCK[adminCode];
   const code = (stockData.items as Record<string, string>)[slug];
   if (code && STOCK_CODES[code]) return STOCK_CODES[code];
   return liveInStock ? 'In Stock' : 'Ask for Availability';
@@ -93,7 +104,7 @@ export interface ServiceItem {
   features: string[];
 }
 
-export const BUSINESS_INFO = {
+const BUSINESS_DEFAULTS = {
   name: 'RD Computer Services Minuwangoda',
   brand: 'RD COMPUTERS',
   domain: 'rdcomputers.lk',
@@ -113,27 +124,42 @@ export const BUSINESS_INFO = {
   currency: 'LKR',
 };
 
-/** Extra charge added to orders placed through the website (3%). */
-export const ONLINE_ORDER_FEE_RATE = 0.03;
+/** Store details: built-in defaults overridden by anything set in the admin panel. */
+export const BUSINESS_INFO = (() => {
+  const b = { ...BUSINESS_DEFAULTS };
+  for (const [k, v] of Object.entries(SITE.business)) if (typeof v === 'string' && v.trim()) (b as Record<string, string>)[k] = v.trim();
+  const digits = b.whatsappNumber.replace(/\D/g, '');
+  if (digits.length >= 9) b.whatsapp = `https://wa.me/${digits.startsWith('0') ? `94${digits.slice(1)}` : digits}`;
+  return b;
+})();
 
-export const PAYMENT_METHODS = [
+/** Extra charge added to orders placed through the website (3%). */
+export const ONLINE_ORDER_FEE_RATE = SITE.onlineFeePercent / 100;
+
+const ALL_PAYMENT_METHODS = [
   { id: 'cash', label: 'Cash', note: 'Pay in-store or cash on delivery' },
   { id: 'card', label: 'Card', note: 'Visa / Mastercard / Amex' },
   { id: 'bank', label: 'Bank Transfer', note: 'Bank details shared on order confirmation' },
   { id: 'koko', label: 'KOKO', note: 'Buy now, pay in 3 interest-free instalments' },
 ] as const;
 
+/** Payment methods switched on in the admin panel. */
+export const PAYMENT_METHODS = ALL_PAYMENT_METHODS.filter((m) => SITE.payments[m.id] !== false);
+
 export function calcOrderTotals(subtotal: number) {
   const onlineFee = Math.round(subtotal * ONLINE_ORDER_FEE_RATE);
   return { subtotal, onlineFee, total: subtotal + onlineFee };
 }
 
-export const ANNOUNCEMENTS = [
+const DEFAULT_ANNOUNCEMENTS = [
   '🎄 Christmas Offers — Brand new laptops from Rs. 189,000 · Free ASUS backpack on selected models',
   '🖨️ HP, Epson & Canon ink tank printers from Rs. 47,500',
   '📞 Call or WhatsApp 077 393 5750 | Open 9.30 AM – 6.30 PM',
   '💳 Cash · Card · Bank Transfer · KOKO accepted',
 ];
+
+/** Top-bar messages: admin panel list if set, otherwise the defaults. */
+export const ANNOUNCEMENTS = SITE.announcements.length ? SITE.announcements : DEFAULT_ANNOUNCEMENTS;
 
 export const HERO_SLIDES: HeroSlide[] = [
   {
@@ -277,7 +303,7 @@ export function getCategoryPath(slug: string): { slug: string; name: string }[] 
 export function getSubcategories(slug: string, { includeEmpty = false } = {}): Category[] {
   return childrenOf(slug)
     .map((s) => CATEGORIES.find((c) => c.slug === s))
-    .filter((c): c is Category => Boolean(c) && (includeEmpty || c!.count > 0));
+    .filter((c): c is Category => Boolean(c) && (includeEmpty || (c!.count > 0 && !ADMIN_CATEGORIES.hidden.includes(c!.slug))));
 }
 
 /** Top-level order for the nav bar, mega menu and footer. */
@@ -297,7 +323,7 @@ function sectionsFor(p: RawProduct): Product['sections'] {
 }
 
 /** Real catalogue migrated from rdcomputers.lk (see data/products.json and data/extraction-report.json). */
-export const PRODUCTS: Product[] = productsData.map((p) => {
+const BASE_PRODUCTS: Product[] = productsData.map((p) => {
   const cat = categoriesData.find((c) => c.slug === p.primaryCategory);
   // Prefer local copies made by scripts/download-images.mjs; fall back to the original WordPress URLs.
   const localImages = (p as unknown as { localImages?: string[] }).localImages;
@@ -329,14 +355,76 @@ export const PRODUCTS: Product[] = productsData.map((p) => {
   };
 });
 
+/** Apply admin-panel edits (price, stock, name, photos, hide…) to a product. */
+function applyEdit(p: Product): Product {
+  const e = ADMIN_PRODUCTS.edits[p.slug];
+  if (!e) return p;
+  const out: Product = { ...p };
+  if (e.name?.trim()) out.name = e.name.trim();
+  if (e.brand?.trim()) out.brand = e.brand.trim();
+  if (e.warranty !== undefined) out.warranty = e.warranty?.trim() || null;
+  if (e.keySpecs) out.keySpecs = e.keySpecs.filter(Boolean).slice(0, 6);
+  if (e.highlights) { out.highlights = e.highlights.filter(Boolean); out.shortSpecs = out.highlights.slice(0, 4).join(' • '); }
+  if (e.images?.length) { out.image = e.images[0]; out.gallery = e.images; }
+  if (e.category && categoriesData.some((c) => c.slug === e.category)) {
+    const chain: string[] = [];
+    let cur: string | null = e.category;
+    while (cur) { chain.push(cur); cur = categoriesData.find((c) => c.slug === cur)?.parent ?? null; }
+    out.categorySlug = e.category;
+    out.categorySlugs = chain;
+    out.category = categoriesData.find((c) => c.slug === e.category)?.name ?? out.category;
+  }
+  if (e.price !== undefined) out.priceLkr = e.price && e.price > 0 ? Math.round(e.price) : null;
+  if (e.oldPrice !== undefined || e.price !== undefined) {
+    const old = e.oldPrice !== undefined ? e.oldPrice : p.originalPriceLkr ?? null;
+    out.originalPriceLkr = old && out.priceLkr && old > out.priceLkr ? Math.round(old) : undefined;
+    out.discountPercent = out.originalPriceLkr && out.priceLkr ? Math.round((1 - out.priceLkr / out.originalPriceLkr) * 100) || undefined : undefined;
+  }
+  if (e.christmasOffer !== undefined) out.isChristmasOffer = e.christmasOffer;
+  else if (e.price !== undefined || e.oldPrice !== undefined) out.isChristmasOffer = p.categorySlugs.includes('laptops') && !!out.originalPriceLkr;
+  return out;
+}
+
+/** Products created in the admin panel. */
+const ADDED_PRODUCTS: Product[] = ADMIN_PRODUCTS.added
+  .filter((a) => a.slug && a.name && !BASE_PRODUCTS.some((b) => b.slug === a.slug))
+  .map((a) => {
+    const chain: string[] = [];
+    let cur: string | null = categoriesData.some((c) => c.slug === a.category) ? a.category : 'accessories-cables';
+    while (cur) { chain.push(cur); cur = categoriesData.find((c) => c.slug === cur)?.parent ?? null; }
+    const images = a.images?.length ? a.images : ['/images/rd-logo-stacked.webp'];
+    const base: Product = {
+      id: `admin-${a.slug}`, slug: a.slug, name: a.name, brand: a.brand ?? '',
+      category: categoriesData.find((c) => c.slug === chain[0])?.name ?? chain[0], categorySlug: chain[0], categorySlugs: chain,
+      priceLkr: a.price && a.price > 0 ? a.price : null, stockStatus: 'Ask for Availability',
+      warranty: a.warranty ?? null, shortSpecs: (a.highlights ?? []).slice(0, 4).join(' • '), fullName: a.name,
+      keySpecs: a.keySpecs ?? [], specs: {}, highlights: a.highlights ?? [], image: images[0], gallery: images,
+      sections: chain.includes('laptops') ? ['christmas', 'featured', 'latest'] : ['featured', 'recommended'], sourceUrl: null,
+    };
+    return applyEdit({ ...base, stockStatus: resolveStock(a.slug, null) });
+  })
+  .map((p) => {
+    const a = ADMIN_PRODUCTS.added.find((x) => x.slug === p.slug)!;
+    const old = a.oldPrice && p.priceLkr && a.oldPrice > p.priceLkr ? a.oldPrice : undefined;
+    return { ...p, originalPriceLkr: p.originalPriceLkr ?? old, discountPercent: p.discountPercent ?? (old && p.priceLkr ? Math.round((1 - p.priceLkr / old) * 100) : undefined), stockStatus: a.stock ? ADMIN_STOCK[a.stock] : p.stockStatus };
+  });
+
+/** Every product shown on the site: catalogue + admin-added, with admin edits applied and hidden ones removed. */
+export const PRODUCTS: Product[] = [...BASE_PRODUCTS.map(applyEdit), ...ADDED_PRODUCTS].filter(
+  (p) => !ADMIN_PRODUCTS.edits[p.slug]?.hidden && !ADMIN_PRODUCTS.added.find((a) => a.slug === p.slug)?.hidden,
+);
+
+/** For the admin panel: every product including hidden ones. */
+export const ALL_PRODUCTS_FOR_ADMIN: Product[] = [...BASE_PRODUCTS, ...ADDED_PRODUCTS];
+
 /** Unified category tree: live-site categories + client-added ones (data/categories.json). Count = real products in the category or below it. */
 export const CATEGORIES: Category[] = categoriesData.map((c) => {
   const meta = CATEGORY_META[c.slug];
   const slugs = new Set(getDescendantSlugs(c.slug));
   return {
     slug: c.slug,
-    name: c.name,
-    navLabel: meta?.navLabel ?? c.name,
+    name: ADMIN_CATEGORIES.renamed[c.slug]?.trim() || c.name,
+    navLabel: ADMIN_CATEGORIES.renamed[c.slug]?.trim() || meta?.navLabel || c.name,
     icon: meta?.icon ?? 'LayoutGrid',
     parent: c.parent,
     aliases: c.aliases as string[],
@@ -354,7 +442,8 @@ export const ALL_TOP_LEVEL_CATEGORIES: Category[] = [
 ];
 
 /** Top-level categories shown in navigation: only those with products. */
-export const TOP_LEVEL_CATEGORIES: Category[] = ALL_TOP_LEVEL_CATEGORIES.filter((c) => c.count > 0);
+export const TOP_LEVEL_CATEGORIES: Category[] = ALL_TOP_LEVEL_CATEGORIES.filter((c) => c.count > 0 && !ADMIN_CATEGORIES.hidden.includes(c.slug));
+export const isCategoryHidden = (slug: string) => ADMIN_CATEGORIES.hidden.includes(slug);
 
 /** Products currently on sale (regular price above selling price). */
 export const isOnSale = (p: Product) => p.priceLkr !== null && !!p.originalPriceLkr && p.originalPriceLkr > p.priceLkr;
