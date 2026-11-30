@@ -373,7 +373,7 @@ export function ChristmasScene3D() {
                 <p className="mt-4 text-sm sm:text-base text-blue-100/80 leading-relaxed">{c.body}</p>
                 {i === CAPTIONS.length - 1 && (
                   <div className="mt-6 flex flex-wrap gap-3">
-                    <Link href="/special-offers" className="px-6 py-3 rounded-xl bg-[#D71920] hover:bg-[#B01218] text-white font-semibold text-sm shadow-lg shadow-red-900/40 inline-flex items-center gap-2">
+                    <Link href="/shop?tab=offers" className="px-6 py-3 rounded-xl bg-[#D71920] hover:bg-[#B01218] text-white font-semibold text-sm shadow-lg shadow-red-900/40 inline-flex items-center gap-2">
                       <Gift className="w-4 h-4" /> Shop Christmas Offers
                     </Link>
                     <Link href="/shop" className="px-6 py-3 rounded-xl bg-white/10 hover:bg-white/20 border border-white/25 text-white font-semibold text-sm inline-flex items-center gap-2">

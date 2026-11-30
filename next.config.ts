@@ -7,6 +7,16 @@ const legacyRedirects = redirectsData
   .map((r) => ({ source: r.from.replace(/\/$/, '') || '/', destination: r.to, permanent: true }))
   .filter((r) => r.source !== r.destination);
 
+/** Old standalone pages now live as sections of the five main pages (Shop / Services / About). */
+const mergedPageRedirects = [
+  { source: '/special-offers', destination: '/shop?tab=offers', permanent: true },
+  { source: '/pc-builder', destination: '/shop?tab=pc-builder', permanent: true },
+  { source: '/quotation', destination: '/services?tab=quotation', permanent: true },
+  { source: '/warranty', destination: '/about?tab=warranty', permanent: true },
+  { source: '/privacy-policy', destination: '/about?tab=privacy', permanent: true },
+  { source: '/terms', destination: '/about?tab=terms', permanent: true },
+];
+
 const nextConfig: NextConfig = {
   images: {
     formats: ['image/avif', 'image/webp'],
@@ -19,7 +29,7 @@ const nextConfig: NextConfig = {
     '/q/[data]/opengraph-image': ['./public/images/rd-logo-quote.png'],
   },
   async redirects() {
-    return legacyRedirects;
+    return [...mergedPageRedirects, ...legacyRedirects];
   },
 };
 

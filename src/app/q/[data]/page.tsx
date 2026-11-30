@@ -37,7 +37,7 @@ export default async function SharedQuotePage({ params }: Props) {
           <span className="text-xs font-bold uppercase tracking-widest text-[#D71920]">Shared Quotation</span>
           <h1 data-fx-skip className="font-heading font-bold text-2xl sm:text-3xl text-[#101114] mt-1">{quote.number}</h1>
         </div>
-        <Link href="/quotation" className="text-sm font-semibold text-[#D71920]">Create a new quotation →</Link>
+        <Link href="/services?tab=quotation" className="text-sm font-semibold text-[#D71920]">Create a new quotation →</Link>
       </div>
       <SharedQuoteActions data={data} />
       <div className="mt-5">

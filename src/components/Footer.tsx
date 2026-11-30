@@ -67,14 +67,14 @@ export function Footer() {
         <div>
           <h3 className="font-heading font-bold text-white text-sm uppercase tracking-wider mb-4">Quick Links</h3>
           <ul className="space-y-2 text-sm">
-            <li><Link href="/special-offers" className="hover:text-[#FFB800]">Christmas Special Offers</Link></li>
-            <li><Link href="/pc-builder" className="hover:text-[#FFB800]">Custom PC Builder</Link></li>
-            <li><Link href="/quotation" className="hover:text-[#FFB800]">Get a Quotation</Link></li>
+            <li><Link href="/shop?tab=offers" className="hover:text-[#FFB800]">Christmas Special Offers</Link></li>
+            <li><Link href="/shop?tab=pc-builder" className="hover:text-[#FFB800]">Custom PC Builder</Link></li>
+            <li><Link href="/services?tab=quotation" className="hover:text-[#FFB800]">Get a Quotation</Link></li>
             <li><Link href="/services" className="hover:text-[#FFB800]">Repair & CCTV Services</Link></li>
             <li><Link href="/about" className="hover:text-[#FFB800]">About Us</Link></li>
-            <li><Link href="/warranty" className="hover:text-[#FFB800]">Warranty Information</Link></li>
-            <li><Link href="/privacy-policy" className="hover:text-[#FFB800]">Privacy Policy</Link></li>
-            <li><Link href="/terms" className="hover:text-[#FFB800]">Terms & Conditions</Link></li>
+            <li><Link href="/about?tab=warranty" className="hover:text-[#FFB800]">Warranty Information</Link></li>
+            <li><Link href="/about?tab=privacy" className="hover:text-[#FFB800]">Privacy Policy</Link></li>
+            <li><Link href="/about?tab=terms" className="hover:text-[#FFB800]">Terms & Conditions</Link></li>
           </ul>
         </div>
 

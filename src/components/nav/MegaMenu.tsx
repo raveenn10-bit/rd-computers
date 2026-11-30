@@ -78,7 +78,7 @@ export function MegaMenu() {
               );
             })}
             <li role="none" className="mt-1 border-t border-gray-200/70 pt-1">
-              <Link role="menuitem" href="/special-offers" onClick={() => setOpen(false)} className="flex items-center gap-3 px-4 py-2.5 text-sm font-bold text-[#D71920]">
+              <Link role="menuitem" href="/shop?tab=offers" onClick={() => setOpen(false)} className="flex items-center gap-3 px-4 py-2.5 text-sm font-bold text-[#D71920]">
                 <Percent className="w-4 h-4" /> Special Offers
               </Link>
             </li>

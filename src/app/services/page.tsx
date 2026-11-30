@@ -1,16 +1,31 @@
 import Image from 'next/image';
 import type { Metadata } from 'next';
+import { Suspense } from 'react';
 import { MessageCircle, CheckCircle2 } from 'lucide-react';
 import { SERVICES, buildWhatsAppOrderUrl } from '@/data/catalog';
+import { PageTabs, resolveTab, type PageTab } from '@/components/PageTabs';
+import { QuotationBuilder } from '@/components/QuotationBuilder';
 
-export const metadata: Metadata = {
-  title: 'IT, Computer Repair & CCTV Services',
-  description: 'Computer repairs, custom PC assembly, networking, CCTV installation & hardware upgrades in Minuwangoda.',
+const TABS: PageTab[] = [
+  { id: 'services', label: 'Repair & CCTV Services', icon: 'Wrench' },
+  { id: 'quotation', label: 'Get a Quotation', icon: 'FileText' },
+];
+
+const META: Record<string, Metadata> = {
+  services: { title: 'IT, Computer Repair & CCTV Services', description: 'Computer repairs, custom PC assembly, networking, CCTV installation & hardware upgrades in Minuwangoda.' },
+  quotation: { title: 'Get a Quotation', description: 'Build and download an instant PDF quotation from RD Computers Minuwangoda — laptops, printers and PC components.' },
 };
 
-export default function ServicesPage() {
+type Props = { searchParams: Promise<{ tab?: string | string[] }> };
+
+export async function generateMetadata({ searchParams }: Props): Promise<Metadata> {
+  const tab = resolveTab(TABS, (await searchParams).tab);
+  return { ...META[tab], alternates: { canonical: tab === 'services' ? '/services' : `/services?tab=${tab}` } };
+}
+
+function ServicesGrid() {
   return (
-    <div className="max-w-7xl mx-auto px-4 py-10">
+    <div className="max-w-7xl mx-auto px-4 py-8">
       <div className="mb-8">
         <span className="text-xs font-bold uppercase tracking-wider text-[#D71920]">Technical Excellence</span>
         <h1 className="font-heading font-bold text-3xl text-[#101114]">Our Services</h1>
@@ -54,5 +69,15 @@ export default function ServicesPage() {
         ))}
       </div>
     </div>
+  );
+}
+
+export default async function ServicesPage({ searchParams }: Props) {
+  const tab = resolveTab(TABS, (await searchParams).tab);
+  return (
+    <>
+      <PageTabs base="/services" tabs={TABS} active={tab} label="Services sections" />
+      {tab === 'services' ? <ServicesGrid /> : <Suspense><QuotationBuilder /></Suspense>}
+    </>
   );
 }

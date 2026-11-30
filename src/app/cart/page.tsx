@@ -95,7 +95,7 @@ export default function CartPage() {
                 Proceed to Checkout <ArrowRight className="w-4 h-4" />
               </Link>
               <Link
-                href="/quotation"
+                href="/services?tab=quotation"
                 className="w-full py-3 rounded-xl border border-white/25 hover:bg-white/10 text-white font-semibold text-sm flex items-center justify-center gap-2"
               >
                 <FileText className="w-4 h-4" /> Get Quotation (PDF)

@@ -41,7 +41,7 @@ export function CustomPCBuilder() {
         .filter((c) => c.part)
         .map((c) => ({ name: `${c.slot}: ${c.part!.name}`, qty: 1, unitPriceLkr: c.part!.priceLkr ?? null }))
     );
-    router.push('/quotation?source=builder');
+    router.push('/services?tab=quotation&source=builder');
   };
 
   const pricedTotal = chosenParts.reduce((sum, item) => sum + (item.part?.priceLkr || 0), 0);

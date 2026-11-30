@@ -3,13 +3,14 @@
 import Image from 'next/image';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
-import { useEffect, useState } from 'react';
+import { Suspense, useEffect, useState } from 'react';
 import { createPortal } from 'react-dom';
 import {
-  Search, Heart, ShoppingCart, User, Phone, Clock, Menu, X, ChevronDown, Cpu, MessageCircle,
+  Search, Heart, ShoppingCart, User, Phone, Clock, Menu, X, ChevronDown, Tag, MessageCircle,
 } from 'lucide-react';
 import { ANNOUNCEMENTS, BUSINESS_INFO, PRODUCTS, TOP_LEVEL_CATEGORIES, priceLabel } from '@/data/catalog';
 import { MegaMenu } from '@/components/nav/MegaMenu';
+import { MainNav, MobileMainNav } from '@/components/nav/MainNav';
 import { MobileCategoryNav } from '@/components/nav/MobileCategoryNav';
 import { CategoryIcon } from '@/components/CategoryIcon';
 import { useStore } from '@/store/useStore';
@@ -75,8 +76,8 @@ export function Header() {
               <Phone className="w-3.5 h-3.5 text-[#D71920]" /> {BUSINESS_INFO.telephone}
             </a>
             <span className="flex items-center gap-1"><Clock className="w-3.5 h-3.5 text-[#D71920]" /> Open {BUSINESS_INFO.openingHours}</span>
-            <Link href="/quotation" className="hover:text-white font-semibold text-[#FFB800]">Get a Quote</Link>
-            <Link href="/warranty" className="hover:text-white">Warranty</Link>
+            <Link href="/services?tab=quotation" className="hover:text-white font-semibold text-[#FFB800]">Get a Quote</Link>
+            <Link href="/about?tab=warranty" className="hover:text-white">Warranty</Link>
             <Link href="/contact" className="hover:text-white">Minuwangoda Store</Link>
           </div>
         </div>
@@ -180,7 +181,7 @@ export function Header() {
 
       <nav aria-label="Categories" className="lg:hidden border-t border-gray-200/80 bg-white">
         <div className="flex gap-2 overflow-x-auto no-scrollbar snap-x snap-mandatory scroll-px-4 px-4 py-2">
-          <Link href="/special-offers" className="snap-start shrink-0 inline-flex items-center gap-1.5 h-8 px-3 rounded-full bg-[#D71920] text-white text-xs font-semibold">
+          <Link href="/shop?tab=offers" className="snap-start shrink-0 inline-flex items-center gap-1.5 h-8 px-3 rounded-full bg-[#D71920] text-white text-xs font-semibold">
             Special Offers
           </Link>
           {TOP_LEVEL_CATEGORIES.map((c) => (
@@ -198,24 +199,18 @@ export function Header() {
 
       <nav className="hidden lg:block bg-[#F4F5F7]/80 border-t border-gray-200/80 relative">
         <div className="max-w-7xl mx-auto px-4 flex items-center justify-between h-11 text-sm font-medium">
-          <div className="flex items-center gap-5">
+          <div className="flex items-center gap-6">
             <MegaMenu />
-            {TOP_LEVEL_CATEGORIES.map((c, i) => (
-              <Link
-                key={c.slug}
-                href={`/category/${c.slug}`}
-                className={`hover:text-[#D71920] transition whitespace-nowrap ${i >= 6 ? 'hidden 2xl:inline' : i >= 4 ? 'hidden xl:inline' : ''}`}
-              >
-                {c.navLabel}
-              </Link>
-            ))}
-            <Link href="/special-offers" className="text-[#D71920] font-bold">Special Offers</Link>
+            <span className="h-5 w-px bg-gray-300" aria-hidden />
+            <Suspense fallback={<div className="h-11" />}>
+              <MainNav />
+            </Suspense>
           </div>
           <Link
-            href="/pc-builder"
-            className="flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-[#101114] hover:text-[#D71920]"
+            href="/shop?tab=offers"
+            className="inline-flex items-center gap-1.5 h-8 px-3.5 rounded-full bg-[#D71920] text-white text-xs font-bold uppercase tracking-wider hover:bg-[#B01218] transition"
           >
-            <Cpu className="w-4 h-4 text-[#D71920]" /> Custom PC Builder
+            <Tag className="w-3.5 h-3.5" /> Special Offers
           </Link>
         </div>
       </nav>
@@ -232,26 +227,15 @@ export function Header() {
                 </button>
               </div>
               <div className="py-4 space-y-2 text-sm font-medium">
-                <Link href="/special-offers" onClick={() => setMobileMenuOpen(false)} className="block py-2 px-3 rounded-lg bg-red-50 text-[#D71920] font-bold">
+                <Link href="/shop?tab=offers" onClick={() => setMobileMenuOpen(false)} className="block py-2 px-3 rounded-lg bg-red-50 text-[#D71920] font-bold">
                   🎄 Christmas Special Offers
                 </Link>
-                <Link href="/pc-builder" onClick={() => setMobileMenuOpen(false)} className="block py-2 px-3 rounded-lg hover:bg-gray-100">
-                  Custom PC Builder
-                </Link>
-                <Link href="/shop" onClick={() => setMobileMenuOpen(false)} className="block py-2 px-3 rounded-lg hover:bg-gray-100">
-                  Shop All Products
-                </Link>
+                <p className="pt-3 pb-1 px-3 text-[10px] font-bold uppercase tracking-widest text-gray-400">Menu</p>
+                <Suspense>
+                  <MobileMainNav onNavigate={() => setMobileMenuOpen(false)} />
+                </Suspense>
                 <p className="pt-3 pb-1 px-3 text-[10px] font-bold uppercase tracking-widest text-gray-400">Categories</p>
                 <MobileCategoryNav onNavigate={() => setMobileMenuOpen(false)} />
-                <Link href="/services" onClick={() => setMobileMenuOpen(false)} className="block py-2 px-3 rounded-lg hover:bg-gray-100">
-                  Services
-                </Link>
-                <Link href="/about" onClick={() => setMobileMenuOpen(false)} className="block py-2 px-3 rounded-lg hover:bg-gray-100">
-                  About Us
-                </Link>
-                <Link href="/contact" onClick={() => setMobileMenuOpen(false)} className="block py-2 px-3 rounded-lg hover:bg-gray-100">
-                  Contact Us
-                </Link>
               </div>
             </div>
             <div className="pt-4 border-t border-gray-200 text-xs text-gray-500">

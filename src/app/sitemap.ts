@@ -6,8 +6,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const staticRoutes = [
     '',
     '/shop',
-    '/pc-builder',
-    '/special-offers',
     '/services',
     '/about',
     '/contact',
@@ -15,9 +13,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
     '/wishlist',
     '/checkout',
     '/account',
-    '/warranty',
-    '/privacy-policy',
-    '/terms',
     '/search',
   ].map((route) => ({
     url: `${baseUrl}${route}`,
