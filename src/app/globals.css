@@ -243,3 +243,8 @@ html.lenis, html.lenis body { height: auto; }
   .m-rail.rail-auto > * { --rail-item: auto; }
   .m-rail.rail-cat > * { --rail-item: 30%; }
 }
+
+/* Product gallery: autoplay progress on the active thumbnail */
+@keyframes rd-gallery-progress { from { width: 0 } to { width: 100% } }
+.rd-gallery-progress { animation-name: rd-gallery-progress; animation-timing-function: linear; animation-fill-mode: forwards; }
+@media (prefers-reduced-motion: reduce) { .rd-gallery-progress { animation: none; } }
