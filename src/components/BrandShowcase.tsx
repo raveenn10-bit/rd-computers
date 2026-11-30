@@ -18,9 +18,9 @@ export function BrandShowcase() {
         return (
           <li key={`${b.slug}-${copy}`} className="brand-chip relative shrink-0 grid place-items-center h-14 sm:h-20"
             style={{ ['--w' as string]: `${w}px`, ['--h' as string]: `${h}px` }}>
-            <Image src={`/images/brands/mono/${b.slug}.webp`} alt={copy ? '' : b.name} width={b.w} height={b.h} quality={95} sizes={`${w * 2}px`}
+            <Image src={`/images/brands/v2-mono/${b.slug}.webp`} alt={copy ? '' : b.name} width={b.w} height={b.h} quality={95} sizes={`${w * 2}px`}
               className="brand-mono brand-img absolute inset-0 m-auto" />
-            <Image src={`/images/brands/color/${b.slug}.webp`} alt="" width={b.w} height={b.h} quality={95} sizes={`${w * 2}px`}
+            <Image src={`/images/brands/v2-color/${b.slug}.webp`} alt="" width={b.w} height={b.h} quality={95} sizes={`${w * 2}px`}
               className="brand-color brand-img absolute inset-0 m-auto" aria-hidden />
           </li>
         );
