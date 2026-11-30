@@ -12,6 +12,7 @@ import { SmoothScroll } from '@/components/motion/SmoothScroll';
 import { ScrollProgress } from '@/components/motion/ScrollProgress';
 import { SnowFall } from '@/components/christmas/SnowFall';
 import { GoldSparkles } from '@/components/christmas/GoldSparkles';
+import { XmasDefs } from '@/components/christmas/Decor';
 import { Suspense } from 'react';
 
 const spaceGrotesk = Space_Grotesk({
@@ -74,6 +75,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     <html lang="en" className={`${spaceGrotesk.variable} ${inter.variable}`}>
       <body className="min-h-screen overflow-x-clip bg-white text-[#101114] antialiased pb-16 md:pb-0">
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(ORG_JSON_LD) }} />
+        <XmasDefs />
         <Header />
         <main className="overflow-x-clip">{children}</main>
         <CompareBar />

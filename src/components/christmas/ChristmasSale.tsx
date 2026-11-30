@@ -3,13 +3,13 @@
 import Link from 'next/link';
 import { useEffect, useState } from 'react';
 import { Gift, Sparkles, Truck } from 'lucide-react';
-import { Bokeh, FairyLights, GiftStack } from '@/components/christmas/Decor';
+import { Bells, Bokeh, ChristmasTree, FairyLights, GiftStack } from '@/components/christmas/Decor';
 
 const CAPTIONS = [
   {
     kicker: 'Season’s Greetings',
     title: 'A Merry Tech Christmas',
-    body: 'Scroll to unwrap this season’s biggest laptop, gaming PC and component deals at RD Computers Minuwangoda.',
+    body: 'This season’s laptop, gaming PC and component deals at RD Computers Minuwangoda.',
   },
   {
     kicker: 'Free on selected ASUS laptops',
@@ -51,7 +51,7 @@ export function ChristmasSale() {
   const countdown = useCountdown();
   const [main, ...points] = [CAPTIONS[2], CAPTIONS[0], CAPTIONS[1]];
   return (
-    <section className="relative overflow-hidden bg-[radial-gradient(ellipse_at_70%_20%,#1d2b55_0%,#0b1020_55%,#06080f_100%)] text-white pt-16 pb-28 sm:pb-32" aria-label="Christmas Mega Sale">
+    <section className="relative overflow-hidden bg-[radial-gradient(ellipse_at_70%_20%,#1d2b55_0%,#0b1020_55%,#06080f_100%)] text-white pt-20 pb-36 sm:pb-44" aria-label="Christmas Mega Sale">
       <Bokeh tone="dark" />
       <FairyLights count={30} />
       <div className="relative z-10 max-w-7xl mx-auto px-4 grid lg:grid-cols-[1.2fr_1fr] gap-10 items-center">
@@ -88,8 +88,12 @@ export function ChristmasSale() {
           ))}
         </div>
       </div>
+      <ChristmasTree className="pointer-events-none absolute bottom-0 left-[92px] sm:left-[140px] lg:left-[170px] z-0 h-[118px] sm:h-[150px] lg:h-[170px] w-auto" />
+      <ChristmasTree className="pointer-events-none absolute bottom-0 right-[92px] sm:right-[140px] lg:right-[170px] z-0 h-[96px] sm:h-[130px] lg:h-[150px] w-auto" />
       <GiftStack side="left" />
       <GiftStack side="right" />
+      <Bells className="absolute top-6 left-4 sm:left-8 w-12 sm:w-16 z-10" />
+      <Bells className="absolute top-6 right-4 sm:right-8 w-12 sm:w-16 z-10" delay={1.2} />
     </section>
   );
 }

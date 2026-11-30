@@ -356,3 +356,18 @@ html.lenis, html.lenis body { height: auto; }
 @media (prefers-reduced-motion: reduce) {
   .hero-rise { animation: none; opacity: 1; transform: none; }
 }
+
+/* Trees & bells */
+.tree-twinkle { animation: treeTwinkle 2.6s ease-in-out infinite; }
+@keyframes treeTwinkle { 0%, 100% { opacity: .25; } 50% { opacity: 1; } }
+.tree-star-glow { animation: starGlow 3s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
+@keyframes starGlow { 0%, 100% { opacity: .55; transform: scale(.9); } 50% { opacity: 1; transform: scale(1.12); } }
+.xmas-bells { transform-origin: 50% 0; animation: bellSwing 4.5s ease-in-out infinite; }
+@keyframes bellSwing { 0%, 100% { transform: rotate(-5deg); } 50% { transform: rotate(5deg); } }
+.xmas-bell-l, .xmas-bell-r { transform-box: fill-box; transform-origin: 50% 0; }
+.xmas-bell-l { animation: bellRing 4.5s ease-in-out infinite; }
+.xmas-bell-r { animation: bellRing 4.5s ease-in-out infinite reverse; }
+@keyframes bellRing { 0%, 100% { transform: rotate(4deg); } 50% { transform: rotate(-6deg); } }
+@media (prefers-reduced-motion: reduce) {
+  .tree-twinkle, .tree-star-glow, .xmas-bells, .xmas-bell-l, .xmas-bell-r { animation: none; }
+}

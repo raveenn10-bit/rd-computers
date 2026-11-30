@@ -9,7 +9,7 @@ import { ProductCard } from '@/components/ProductCard';
 import { QuickViewModal } from '@/components/QuickViewModal';
 import { CustomPCBuilder } from '@/components/CustomPCBuilder';
 import { ChristmasSale } from '@/components/christmas/ChristmasSale';
-import { Bokeh, FairyLights, GiftStack } from '@/components/christmas/Decor';
+import { Bells, Bokeh, ChristmasTree, FairyLights, GiftStack } from '@/components/christmas/Decor';
 import { PromoVideoHero } from '@/components/PromoVideoHero';
 import { TOP_LEVEL_CATEGORIES, PRODUCTS, SERVICES, Product } from '@/data/catalog';
 import { BrandShowcase } from '@/components/BrandShowcase';
@@ -77,7 +77,7 @@ export default function HomePage() {
 
       <ChristmasSale />
 
-      <section className="xmas-offers relative overflow-hidden pt-16 pb-28 sm:pb-36">
+      <section className="xmas-offers relative overflow-hidden pt-16 pb-36 sm:pb-44">
         <Bokeh tone="light" />
         <FairyLights count={30} />
         <div className="max-w-7xl mx-auto px-4 relative">
@@ -96,8 +96,11 @@ export default function HomePage() {
           ))}
         </div>
         </div>
+        <ChristmasTree className="pointer-events-none absolute bottom-0 left-[92px] sm:left-[140px] lg:left-[170px] z-0 h-[110px] sm:h-[140px] lg:h-[160px] w-auto" />
+        <ChristmasTree className="pointer-events-none absolute bottom-0 right-[92px] sm:right-[140px] lg:right-[170px] z-0 h-[90px] sm:h-[120px] lg:h-[140px] w-auto" />
         <GiftStack side="left" />
         <GiftStack side="right" />
+        <Bells className="absolute top-8 right-3 sm:right-6 w-11 sm:w-14 z-10" delay={0.6} />
       </section>
 
       {/* Promotional Banners Bento Grid */}

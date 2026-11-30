@@ -38,7 +38,13 @@ export function QuotationBuilder() {
   const [customer, setCustomer] = useState<QuoteCustomer>(EMPTY_CUSTOMER);
   const [includeOnlineFee, setIncludeOnlineFee] = useState(true);
   const [busy, setBusy] = useState(false);
-  const [meta] = useState(() => ({ number: newQuoteNumber(), date: new Date() }));
+  // Quote number/date are random/time-based: create them on the client only (avoids a hydration mismatch).
+  const [meta, setMeta] = useState<{ number: string; date: Date }>({ number: 'RD-Q-……', date: new Date('2026-01-01T00:00:00+05:30') });
+  const [metaReady, setMetaReady] = useState(false);
+  useEffect(() => {
+    setMeta({ number: newQuoteNumber(), date: new Date() });
+    setMetaReady(true);
+  }, []);
   const [addSlug, setAddSlug] = useState('');
 
   // Seed items once the persisted cart has hydrated
@@ -247,7 +253,7 @@ export function QuotationBuilder() {
 
       {/* Live preview (also the print layout) */}
       <div className="lg:col-span-3 min-w-0">
-        <QuoteSheet quote={quote} emptyText={ready ? 'No items — add products to build your quotation.' : 'Loading…'} />
+        {metaReady && <QuoteSheet quote={quote} emptyText={ready ? 'No items — add products to build your quotation.' : 'Loading…'} />}
         <p className="text-xs text-gray-400 mt-3 print:hidden">
           Live preview. Need help? <Link href="/contact" className="text-[#D71920] font-semibold">Contact us</Link>.
         </p>

@@ -145,3 +145,107 @@ export function SnowDrift({ className = '' }: { className?: string }) {
     </div>
   );
 }
+
+/* ───────────────────────── Christmas tree ───────────────────────── */
+
+const ORNAMENTS = [
+  { x: 50, y: 40, c: '#F5C542' }, { x: 38, y: 62, c: '#C8102E' }, { x: 62, y: 70, c: '#F4EFE6' },
+  { x: 30, y: 92, c: '#F5C542' }, { x: 55, y: 96, c: '#C8102E' }, { x: 72, y: 104, c: '#F5C542' },
+  { x: 24, y: 124, c: '#C8102E' }, { x: 46, y: 128, c: '#F4EFE6' }, { x: 66, y: 134, c: '#C8102E' }, { x: 80, y: 126, c: '#F5C542' },
+];
+const TWINKLES = [
+  { x: 44, y: 52 }, { x: 58, y: 56 }, { x: 34, y: 80 }, { x: 64, y: 86 }, { x: 46, y: 108 },
+  { x: 28, y: 112 }, { x: 74, y: 118 }, { x: 36, y: 140 }, { x: 58, y: 146 }, { x: 18, y: 146 }, { x: 84, y: 146 },
+];
+
+/** A decorated pine tree with a glowing star, baubles and softly twinkling lights. */
+export function ChristmasTree({ className = '', snow = true }: { className?: string; snow?: boolean }) {
+  return (
+    <svg viewBox="0 0 100 180" className={`xmas-tree ${className}`} aria-hidden>
+      <ellipse cx="50" cy="176" rx="34" ry="3.5" fill="rgba(0,0,0,.22)" />
+      <rect x="44" y="154" width="12" height="20" rx="2" fill="#6b3f1f" />
+      <rect x="44" y="154" width="4" height="20" fill="#8a5a33" opacity=".6" />
+      {/* three tiers */}
+      <path d="M50 92 L92 158 Q50 168 8 158 Z" fill="url(#treeG)" />
+      <path d="M50 58 L84 120 Q50 130 16 120 Z" fill="url(#treeG)" />
+      <path d="M50 22 L74 80 Q50 88 26 80 Z" fill="url(#treeG)" />
+      {snow && (
+        <g fill="#fff" opacity=".92">
+          <path d="M26 80 Q50 88 74 80 Q66 86 58 84 Q50 90 42 85 Q34 87 26 80Z" />
+          <path d="M16 120 Q50 130 84 120 Q74 127 64 124 Q54 131 44 126 Q30 129 16 120Z" />
+          <path d="M8 158 Q50 168 92 158 Q80 166 68 163 Q56 170 44 165 Q26 168 8 158Z" />
+        </g>
+      )}
+      {/* garland */}
+      <path d="M30 70 Q50 78 68 64" stroke="#F5C542" strokeWidth="1.3" fill="none" opacity=".8" />
+      <path d="M22 108 Q50 118 78 100" stroke="#F5C542" strokeWidth="1.3" fill="none" opacity=".8" />
+      <path d="M14 146 Q50 156 86 138" stroke="#F5C542" strokeWidth="1.3" fill="none" opacity=".8" />
+      {ORNAMENTS.map((o, i) => (
+        <g key={i}>
+          <circle cx={o.x} cy={o.y} r="3.6" fill={o.c} />
+          <circle cx={o.x - 1.1} cy={o.y - 1.2} r="1" fill="#fff" opacity=".7" />
+        </g>
+      ))}
+      {TWINKLES.map((t, i) => (
+        <circle key={i} className="tree-twinkle" cx={t.x} cy={t.y} r="1.6" fill="#fff4c2" style={{ animationDelay: `${(i * 0.43) % 2.6}s` }} />
+      ))}
+      {/* star */}
+      <circle className="tree-star-glow" cx="50" cy="18" r="13" fill="url(#starGlow)" />
+      <path d="M50 6 L53.2 14.4 L62 14.6 L55 20 L57.6 28.6 L50 23.6 L42.4 28.6 L45 20 L38 14.6 L46.8 14.4 Z" fill="#FFD34D" stroke="#E8A317" strokeWidth=".8" />
+    </svg>
+  );
+}
+
+/* ───────────────────────── Jingle bells ───────────────────────── */
+
+function Bell({ x, flip }: { x: number; flip?: boolean }) {
+  return (
+    <g transform={`translate(${x} 0) ${flip ? 'scale(-1 1)' : ''}`}>
+      <path d="M0 -20 C -11 -20 -15 -8 -15 4 C -15 10 -18 13 -21 15 L 21 15 C 18 13 15 10 15 4 C 15 -8 11 -20 0 -20 Z" fill="url(#bellG)" stroke="#a87412" strokeWidth=".8" />
+      <path d="M -8 -12 C -11 -6 -11 2 -10 8" stroke="#fff6cf" strokeWidth="2.2" strokeLinecap="round" fill="none" opacity=".7" />
+      <rect x="-21" y="13" width="42" height="4" rx="2" fill="#d79a1f" />
+      <circle cx="0" cy="20" r="4" fill="#c98a16" />
+      <circle cx="-1" cy="19" r="1.3" fill="#fff3c4" opacity=".8" />
+    </g>
+  );
+}
+
+/**
+ * A pair of golden bells tied with a red bow, gently swinging. Hang it from the top of a section.
+ */
+export function Bells({ className = '', delay = 0 }: { className?: string; delay?: number }) {
+  return (
+    <div className={`pointer-events-none ${className}`} aria-hidden>
+      <svg viewBox="-40 -48 80 80" className="xmas-bells w-full h-auto overflow-visible" style={{ animationDelay: `${delay}s` }}>
+        <line x1="0" y1="-48" x2="0" y2="-36" stroke="#8b0f1f" strokeWidth="2" />
+        <g className="xmas-bell-l"><Bell x={-11} /></g>
+        <g className="xmas-bell-r"><Bell x={11} flip /></g>
+        {/* bow */}
+        <path d="M0 -34 C -14 -46 -22 -30 -6 -30 Z" fill="#C8102E" />
+        <path d="M0 -34 C 14 -46 22 -30 6 -30 Z" fill="#C8102E" />
+        <path d="M-3 -31 L -12 -14 L -6 -16 Z M3 -31 L 12 -14 L 6 -16 Z" fill="#a10c24" />
+        <circle cx="0" cy="-32" r="4" fill="#e0213f" />
+      </svg>
+    </div>
+  );
+}
+
+/**
+ * Shared SVG gradients for the tree and bells — rendered once in the layout so every instance
+ * (including ones hidden on small screens) can reference them. Not display:none on purpose.
+ */
+export function XmasDefs() {
+  return (
+    <svg width="0" height="0" style={{ position: 'absolute' }} aria-hidden focusable="false">
+      <defs>
+        <linearGradient id="treeG" x1="0" x2="1" y1="0" y2="0">
+          <stop offset="0" stopColor="#0d5a34" /><stop offset=".55" stopColor="#13804a" /><stop offset="1" stopColor="#0a4a2b" />
+        </linearGradient>
+        <radialGradient id="starGlow"><stop offset="0" stopColor="#fff3c4" stopOpacity=".95" /><stop offset="1" stopColor="#ffd34d" stopOpacity="0" /></radialGradient>
+        <linearGradient id="bellG" x1="0" x2="1">
+          <stop offset="0" stopColor="#f7d36a" /><stop offset=".45" stopColor="#ffe9a3" /><stop offset="1" stopColor="#c98a16" />
+        </linearGradient>
+      </defs>
+    </svg>
+  );
+}

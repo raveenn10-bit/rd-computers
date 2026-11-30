@@ -7,7 +7,7 @@ import { MapPin, Phone, Mail, Send, Clock } from 'lucide-react';
 import { BUSINESS_INFO, TOP_LEVEL_CATEGORIES } from '@/data/catalog';
 import { PaymentLogos } from '@/components/PaymentLogos';
 import { SocialIcon } from '@/components/BrandLogo';
-import { Bokeh, SnowDrift } from '@/components/christmas/Decor';
+import { Bells, Bokeh, SnowDrift } from '@/components/christmas/Decor';
 
 const SOCIALS = [
   { name: 'Facebook', href: BUSINESS_INFO.facebook, icon: '/images/social/facebook.webp', handle: 'RD Computers' },
@@ -29,6 +29,8 @@ export function Footer() {
   return (
     <footer className="footer-glow relative overflow-hidden text-gray-300 pt-20 sm:pt-24 pb-10 md:pb-8">
       <SnowDrift />
+      <Bells className="absolute top-8 left-4 sm:left-10 w-10 sm:w-14 z-10" />
+      <Bells className="absolute top-8 right-4 sm:right-10 w-10 sm:w-14 z-10" delay={1.5} />
       <Bokeh tone="dark" className="opacity-60" />
       <div className="relative z-10 max-w-7xl mx-auto px-4 grid grid-cols-2 lg:grid-cols-4 gap-x-6 gap-y-10">
         <div className="col-span-2 lg:col-span-1">
