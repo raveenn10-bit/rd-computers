@@ -134,7 +134,7 @@ export function Header() {
                 >
                   <div>
                     <p className="font-medium text-[#101114]">{item.name}</p>
-                    <p className="text-xs text-gray-500">{item.category} • {item.brand}</p>
+                    <p className="text-xs text-gray-500">{[item.category, item.brand].filter(Boolean).join(' • ')}</p>
                   </div>
                   <span className="font-heading font-bold text-[#D71920]">
                     {priceLabel(item)}

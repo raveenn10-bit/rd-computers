@@ -218,6 +218,32 @@ for m in CLIENT_MANIFEST:
         warranty=None, condition='Used' if used else ('Brand New' if new else None), clientListNo=m['id'],
         issues=['Price not supplied — shown as Call / WhatsApp for Price', 'Specs and warranty not supplied'],
     ))
+# ── Cables price list (WhatsApp, 2026-11-30) with studio images (data/cables-manifest.json) ──
+CABLE_TYPES = [  # (slug prefix, display name, chips) — checked longest prefix first
+  ('usb-printer-cable', 'USB Printer Cable', ['USB-A to USB-B']),
+  ('usb-extension-cable', 'USB Extension Cable', ['USB-A Male to Female']),
+  ('hdmi-cable-4k', 'HDMI 4K Cable', ['4K']),
+  ('hdmi-cable', 'HDMI Cable', []),
+  ('vga-cable', 'VGA Cable', []),
+  ('network-cable-cat6', 'Cat6 Network Cable', ['Cat6', 'RJ45']),
+  ('dvi-cable', 'DVI Cable', []),
+  ('dp-to-dp-cable', 'DisplayPort to DisplayPort Cable', ['DP to DP']),
+]
+def _len_m(slug):
+    m = _re.search(r'(\d+(?:-5)?)m$', slug)
+    return float(m.group(1).replace('-5', '.5'))
+CABLES = json.load(open(os.path.join(ROOT, 'data', 'cables-manifest.json')))
+CABLES.sort(key=lambda c: ([t[0] for t in CABLE_TYPES].index(next(t[0] for t in CABLE_TYPES if c['slug'].startswith(t[0]))), _len_m(c['slug'])))
+for i, c in enumerate(CABLES, 1):
+    prefix, label, chips = next(t for t in CABLE_TYPES if c['slug'].startswith(t[0]))
+    length = f"{_len_m(c['slug']):g}m"
+    PRODUCTS.append(dict(
+        id=f'rd-c{i:02d}', slug=c['slug'], name=f'{label} {length}', regular=c['price'], sale=c['price'],
+        cats=['cables-adapters', 'accessories-cables'], brand='', tags=[], images=[c['image']], short=[],
+        specs={'Type': label, 'Length': length}, warranty=None, condition=None,
+        issues=['Stock status not supplied'], _chips=[length] + chips, _stockUnknown=True,
+    ))
+
 assert len({p['slug'] for p in PRODUCTS}) == len(PRODUCTS), 'duplicate product slug'
 assert len({p['name'].lower() for p in PRODUCTS}) == len(PRODUCTS), 'duplicate product name'
 
@@ -252,6 +278,8 @@ for p in PRODUCTS:
     p['fullName'] = p['name']
     if p['id'] in DISPLAY:
         p['name'], p['keySpecs'] = DISPLAY[p['id']]
+    elif '_chips' in p:
+        p['keySpecs'] = p['_chips']
     else:
         for a, b in NAME_FIXES:
             p['name'] = p['name'].replace(a, b)
@@ -266,7 +294,7 @@ for p in PRODUCTS:
         'categories': p['cats'], 'primaryCategory': primary, 'tags': p['tags'],
         'regularPriceLkr': p['regular'], 'salePriceLkr': p['sale'],
         'discountPercent': round((p['regular'] - p['sale']) / p['regular'] * 100) if p['regular'] else 0,
-        'currency': 'LKR', 'inStock': True if p['regular'] else None, 'stockQuantity': None, 'condition': p['condition'],
+        'currency': 'LKR', 'inStock': None if p.get('_stockUnknown') else (True if p['regular'] else None), 'stockQuantity': None, 'condition': p['condition'],
         'warranty': p['warranty'], 'shortDescription': p['short'], 'specs': p['specs'],
         'images': list(dict.fromkeys(p['images'])),
         'sourceUrl': f"{SRC}/product/{p['slug']}/" if isinstance(p['id'], int) else None, 'newPath': f"/product/{p['slug']}",
@@ -283,7 +311,7 @@ for slug, name, parent, wpid in CATEGORIES:
                      'note': 'New category requested by client (not on live site)' if is_new else (None if wpid else 'Shown in live site menu but has no published products')})
 
 brands = []
-for b in sorted({p['brand'] for p in products}):
+for b in sorted({p['brand'] for p in products if p['brand']}):
     brands.append({'name': b, 'slug': b.lower(), 'productCount': sum(1 for p in products if p['brand'] == b), 'logo': None})
 
 company = {

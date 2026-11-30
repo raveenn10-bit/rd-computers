@@ -9,11 +9,11 @@
     "Rendered homepage and product page"
   ],
   "totals": {
-    "products": 57,
-    "categoriesWithProducts": 13,
+    "products": 84,
+    "categoriesWithProducts": 15,
     "categoriesInMenu": 46,
     "brands": 17,
-    "uniqueImages": 73,
+    "uniqueImages": 100,
     "imagesDownloaded": 0,
     "pages": 3,
     "posts": 4,
@@ -281,6 +281,87 @@
     "rd-56": [
       "Price not supplied — shown as Call / WhatsApp for Price",
       "Specs and warranty not supplied"
+    ],
+    "rd-c01": [
+      "Stock status not supplied"
+    ],
+    "rd-c02": [
+      "Stock status not supplied"
+    ],
+    "rd-c03": [
+      "Stock status not supplied"
+    ],
+    "rd-c04": [
+      "Stock status not supplied"
+    ],
+    "rd-c05": [
+      "Stock status not supplied"
+    ],
+    "rd-c06": [
+      "Stock status not supplied"
+    ],
+    "rd-c07": [
+      "Stock status not supplied"
+    ],
+    "rd-c08": [
+      "Stock status not supplied"
+    ],
+    "rd-c09": [
+      "Stock status not supplied"
+    ],
+    "rd-c10": [
+      "Stock status not supplied"
+    ],
+    "rd-c11": [
+      "Stock status not supplied"
+    ],
+    "rd-c12": [
+      "Stock status not supplied"
+    ],
+    "rd-c13": [
+      "Stock status not supplied"
+    ],
+    "rd-c14": [
+      "Stock status not supplied"
+    ],
+    "rd-c15": [
+      "Stock status not supplied"
+    ],
+    "rd-c16": [
+      "Stock status not supplied"
+    ],
+    "rd-c17": [
+      "Stock status not supplied"
+    ],
+    "rd-c18": [
+      "Stock status not supplied"
+    ],
+    "rd-c19": [
+      "Stock status not supplied"
+    ],
+    "rd-c20": [
+      "Stock status not supplied"
+    ],
+    "rd-c21": [
+      "Stock status not supplied"
+    ],
+    "rd-c22": [
+      "Stock status not supplied"
+    ],
+    "rd-c23": [
+      "Stock status not supplied"
+    ],
+    "rd-c24": [
+      "Stock status not supplied"
+    ],
+    "rd-c25": [
+      "Stock status not supplied"
+    ],
+    "rd-c26": [
+      "Stock status not supplied"
+    ],
+    "rd-c27": [
+      "Stock status not supplied"
     ]
   }
 }

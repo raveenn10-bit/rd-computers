@@ -2429,5 +2429,1106 @@
       "Price not supplied — shown as Call / WhatsApp for Price",
       "Specs and warranty not supplied"
     ]
+  },
+  {
+    "id": "rd-c01",
+    "wpId": null,
+    "clientListNo": null,
+    "slug": "usb-printer-cable-1-5m",
+    "sku": null,
+    "name": "USB Printer Cable 1.5m",
+    "fullName": "USB Printer Cable 1.5m",
+    "keySpecs": [
+      "1.5m",
+      "USB-A to USB-B"
+    ],
+    "brand": "",
+    "categories": [
+      "cables-adapters",
+      "accessories-cables"
+    ],
+    "primaryCategory": "cables-adapters",
+    "tags": [],
+    "regularPriceLkr": 450,
+    "salePriceLkr": 450,
+    "discountPercent": 0,
+    "currency": "LKR",
+    "inStock": null,
+    "stockQuantity": null,
+    "condition": null,
+    "warranty": null,
+    "shortDescription": [],
+    "specs": {
+      "Type": "USB Printer Cable",
+      "Length": "1.5m"
+    },
+    "images": [
+      "/images/products/cables/usb-printer-cable-1-5m.webp"
+    ],
+    "sourceUrl": null,
+    "newPath": "/product/usb-printer-cable-1-5m",
+    "dataIssues": [
+      "Stock status not supplied"
+    ]
+  },
+  {
+    "id": "rd-c02",
+    "wpId": null,
+    "clientListNo": null,
+    "slug": "usb-printer-cable-3m",
+    "sku": null,
+    "name": "USB Printer Cable 3m",
+    "fullName": "USB Printer Cable 3m",
+    "keySpecs": [
+      "3m",
+      "USB-A to USB-B"
+    ],
+    "brand": "",
+    "categories": [
+      "cables-adapters",
+      "accessories-cables"
+    ],
+    "primaryCategory": "cables-adapters",
+    "tags": [],
+    "regularPriceLkr": 750,
+    "salePriceLkr": 750,
+    "discountPercent": 0,
+    "currency": "LKR",
+    "inStock": null,
+    "stockQuantity": null,
+    "condition": null,
+    "warranty": null,
+    "shortDescription": [],
+    "specs": {
+      "Type": "USB Printer Cable",
+      "Length": "3m"
+    },
+    "images": [
+      "/images/products/cables/usb-printer-cable-3m.webp"
+    ],
+    "sourceUrl": null,
+    "newPath": "/product/usb-printer-cable-3m",
+    "dataIssues": [
+      "Stock status not supplied"
+    ]
+  },
+  {
+    "id": "rd-c03",
+    "wpId": null,
+    "clientListNo": null,
+    "slug": "usb-printer-cable-5m",
+    "sku": null,
+    "name": "USB Printer Cable 5m",
+    "fullName": "USB Printer Cable 5m",
+    "keySpecs": [
+      "5m",
+      "USB-A to USB-B"
+    ],
+    "brand": "",
+    "categories": [
+      "cables-adapters",
+      "accessories-cables"
+    ],
+    "primaryCategory": "cables-adapters",
+    "tags": [],
+    "regularPriceLkr": 1000,
+    "salePriceLkr": 1000,
+    "discountPercent": 0,
+    "currency": "LKR",
+    "inStock": null,
+    "stockQuantity": null,
+    "condition": null,
+    "warranty": null,
+    "shortDescription": [],
+    "specs": {
+      "Type": "USB Printer Cable",
+      "Length": "5m"
+    },
+    "images": [
+      "/images/products/cables/usb-printer-cable-5m.webp"
+    ],
+    "sourceUrl": null,
+    "newPath": "/product/usb-printer-cable-5m",
+    "dataIssues": [
+      "Stock status not supplied"
+    ]
+  },
+  {
+    "id": "rd-c04",
+    "wpId": null,
+    "clientListNo": null,
+    "slug": "usb-printer-cable-10m",
+    "sku": null,
+    "name": "USB Printer Cable 10m",
+    "fullName": "USB Printer Cable 10m",
+    "keySpecs": [
+      "10m",
+      "USB-A to USB-B"
+    ],
+    "brand": "",
+    "categories": [
+      "cables-adapters",
+      "accessories-cables"
+    ],
+    "primaryCategory": "cables-adapters",
+    "tags": [],
+    "regularPriceLkr": 1500,
+    "salePriceLkr": 1500,
+    "discountPercent": 0,
+    "currency": "LKR",
+    "inStock": null,
+    "stockQuantity": null,
+    "condition": null,
+    "warranty": null,
+    "shortDescription": [],
+    "specs": {
+      "Type": "USB Printer Cable",
+      "Length": "10m"
+    },
+    "images": [
+      "/images/products/cables/usb-printer-cable-10m.webp"
+    ],
+    "sourceUrl": null,
+    "newPath": "/product/usb-printer-cable-10m",
+    "dataIssues": [
+      "Stock status not supplied"
+    ]
+  },
+  {
+    "id": "rd-c05",
+    "wpId": null,
+    "clientListNo": null,
+    "slug": "usb-extension-cable-1-5m",
+    "sku": null,
+    "name": "USB Extension Cable 1.5m",
+    "fullName": "USB Extension Cable 1.5m",
+    "keySpecs": [
+      "1.5m",
+      "USB-A Male to Female"
+    ],
+    "brand": "",
+    "categories": [
+      "cables-adapters",
+      "accessories-cables"
+    ],
+    "primaryCategory": "cables-adapters",
+    "tags": [],
+    "regularPriceLkr": 450,
+    "salePriceLkr": 450,
+    "discountPercent": 0,
+    "currency": "LKR",
+    "inStock": null,
+    "stockQuantity": null,
+    "condition": null,
+    "warranty": null,
+    "shortDescription": [],
+    "specs": {
+      "Type": "USB Extension Cable",
+      "Length": "1.5m"
+    },
+    "images": [
+      "/images/products/cables/usb-extension-cable-1-5m.webp"
+    ],
+    "sourceUrl": null,
+    "newPath": "/product/usb-extension-cable-1-5m",
+    "dataIssues": [
+      "Stock status not supplied"
+    ]
+  },
+  {
+    "id": "rd-c06",
+    "wpId": null,
+    "clientListNo": null,
+    "slug": "usb-extension-cable-3m",
+    "sku": null,
+    "name": "USB Extension Cable 3m",
+    "fullName": "USB Extension Cable 3m",
+    "keySpecs": [
+      "3m",
+      "USB-A Male to Female"
+    ],
+    "brand": "",
+    "categories": [
+      "cables-adapters",
+      "accessories-cables"
+    ],
+    "primaryCategory": "cables-adapters",
+    "tags": [],
+    "regularPriceLkr": 750,
+    "salePriceLkr": 750,
+    "discountPercent": 0,
+    "currency": "LKR",
+    "inStock": null,
+    "stockQuantity": null,
+    "condition": null,
+    "warranty": null,
+    "shortDescription": [],
+    "specs": {
+      "Type": "USB Extension Cable",
+      "Length": "3m"
+    },
+    "images": [
+      "/images/products/cables/usb-extension-cable-3m.webp"
+    ],
+    "sourceUrl": null,
+    "newPath": "/product/usb-extension-cable-3m",
+    "dataIssues": [
+      "Stock status not supplied"
+    ]
+  },
+  {
+    "id": "rd-c07",
+    "wpId": null,
+    "clientListNo": null,
+    "slug": "usb-extension-cable-5m",
+    "sku": null,
+    "name": "USB Extension Cable 5m",
+    "fullName": "USB Extension Cable 5m",
+    "keySpecs": [
+      "5m",
+      "USB-A Male to Female"
+    ],
+    "brand": "",
+    "categories": [
+      "cables-adapters",
+      "accessories-cables"
+    ],
+    "primaryCategory": "cables-adapters",
+    "tags": [],
+    "regularPriceLkr": 1000,
+    "salePriceLkr": 1000,
+    "discountPercent": 0,
+    "currency": "LKR",
+    "inStock": null,
+    "stockQuantity": null,
+    "condition": null,
+    "warranty": null,
+    "shortDescription": [],
+    "specs": {
+      "Type": "USB Extension Cable",
+      "Length": "5m"
+    },
+    "images": [
+      "/images/products/cables/usb-extension-cable-5m.webp"
+    ],
+    "sourceUrl": null,
+    "newPath": "/product/usb-extension-cable-5m",
+    "dataIssues": [
+      "Stock status not supplied"
+    ]
+  },
+  {
+    "id": "rd-c08",
+    "wpId": null,
+    "clientListNo": null,
+    "slug": "usb-extension-cable-10m",
+    "sku": null,
+    "name": "USB Extension Cable 10m",
+    "fullName": "USB Extension Cable 10m",
+    "keySpecs": [
+      "10m",
+      "USB-A Male to Female"
+    ],
+    "brand": "",
+    "categories": [
+      "cables-adapters",
+      "accessories-cables"
+    ],
+    "primaryCategory": "cables-adapters",
+    "tags": [],
+    "regularPriceLkr": 1500,
+    "salePriceLkr": 1500,
+    "discountPercent": 0,
+    "currency": "LKR",
+    "inStock": null,
+    "stockQuantity": null,
+    "condition": null,
+    "warranty": null,
+    "shortDescription": [],
+    "specs": {
+      "Type": "USB Extension Cable",
+      "Length": "10m"
+    },
+    "images": [
+      "/images/products/cables/usb-extension-cable-10m.webp"
+    ],
+    "sourceUrl": null,
+    "newPath": "/product/usb-extension-cable-10m",
+    "dataIssues": [
+      "Stock status not supplied"
+    ]
+  },
+  {
+    "id": "rd-c09",
+    "wpId": null,
+    "clientListNo": null,
+    "slug": "hdmi-cable-4k-1-5m",
+    "sku": null,
+    "name": "HDMI 4K Cable 1.5m",
+    "fullName": "HDMI 4K Cable 1.5m",
+    "keySpecs": [
+      "1.5m",
+      "4K"
+    ],
+    "brand": "",
+    "categories": [
+      "cables-adapters",
+      "accessories-cables"
+    ],
+    "primaryCategory": "cables-adapters",
+    "tags": [],
+    "regularPriceLkr": 750,
+    "salePriceLkr": 750,
+    "discountPercent": 0,
+    "currency": "LKR",
+    "inStock": null,
+    "stockQuantity": null,
+    "condition": null,
+    "warranty": null,
+    "shortDescription": [],
+    "specs": {
+      "Type": "HDMI 4K Cable",
+      "Length": "1.5m"
+    },
+    "images": [
+      "/images/products/cables/hdmi-cable-4k-1-5m.webp"
+    ],
+    "sourceUrl": null,
+    "newPath": "/product/hdmi-cable-4k-1-5m",
+    "dataIssues": [
+      "Stock status not supplied"
+    ]
+  },
+  {
+    "id": "rd-c10",
+    "wpId": null,
+    "clientListNo": null,
+    "slug": "hdmi-cable-4k-3m",
+    "sku": null,
+    "name": "HDMI 4K Cable 3m",
+    "fullName": "HDMI 4K Cable 3m",
+    "keySpecs": [
+      "3m",
+      "4K"
+    ],
+    "brand": "",
+    "categories": [
+      "cables-adapters",
+      "accessories-cables"
+    ],
+    "primaryCategory": "cables-adapters",
+    "tags": [],
+    "regularPriceLkr": 1100,
+    "salePriceLkr": 1100,
+    "discountPercent": 0,
+    "currency": "LKR",
+    "inStock": null,
+    "stockQuantity": null,
+    "condition": null,
+    "warranty": null,
+    "shortDescription": [],
+    "specs": {
+      "Type": "HDMI 4K Cable",
+      "Length": "3m"
+    },
+    "images": [
+      "/images/products/cables/hdmi-cable-4k-3m.webp"
+    ],
+    "sourceUrl": null,
+    "newPath": "/product/hdmi-cable-4k-3m",
+    "dataIssues": [
+      "Stock status not supplied"
+    ]
+  },
+  {
+    "id": "rd-c11",
+    "wpId": null,
+    "clientListNo": null,
+    "slug": "hdmi-cable-1-5m",
+    "sku": null,
+    "name": "HDMI Cable 1.5m",
+    "fullName": "HDMI Cable 1.5m",
+    "keySpecs": [
+      "1.5m"
+    ],
+    "brand": "",
+    "categories": [
+      "cables-adapters",
+      "accessories-cables"
+    ],
+    "primaryCategory": "cables-adapters",
+    "tags": [],
+    "regularPriceLkr": 500,
+    "salePriceLkr": 500,
+    "discountPercent": 0,
+    "currency": "LKR",
+    "inStock": null,
+    "stockQuantity": null,
+    "condition": null,
+    "warranty": null,
+    "shortDescription": [],
+    "specs": {
+      "Type": "HDMI Cable",
+      "Length": "1.5m"
+    },
+    "images": [
+      "/images/products/cables/hdmi-cable-1-5m.webp"
+    ],
+    "sourceUrl": null,
+    "newPath": "/product/hdmi-cable-1-5m",
+    "dataIssues": [
+      "Stock status not supplied"
+    ]
+  },
+  {
+    "id": "rd-c12",
+    "wpId": null,
+    "clientListNo": null,
+    "slug": "hdmi-cable-3m",
+    "sku": null,
+    "name": "HDMI Cable 3m",
+    "fullName": "HDMI Cable 3m",
+    "keySpecs": [
+      "3m"
+    ],
+    "brand": "",
+    "categories": [
+      "cables-adapters",
+      "accessories-cables"
+    ],
+    "primaryCategory": "cables-adapters",
+    "tags": [],
+    "regularPriceLkr": 750,
+    "salePriceLkr": 750,
+    "discountPercent": 0,
+    "currency": "LKR",
+    "inStock": null,
+    "stockQuantity": null,
+    "condition": null,
+    "warranty": null,
+    "shortDescription": [],
+    "specs": {
+      "Type": "HDMI Cable",
+      "Length": "3m"
+    },
+    "images": [
+      "/images/products/cables/hdmi-cable-3m.webp"
+    ],
+    "sourceUrl": null,
+    "newPath": "/product/hdmi-cable-3m",
+    "dataIssues": [
+      "Stock status not supplied"
+    ]
+  },
+  {
+    "id": "rd-c13",
+    "wpId": null,
+    "clientListNo": null,
+    "slug": "hdmi-cable-5m",
+    "sku": null,
+    "name": "HDMI Cable 5m",
+    "fullName": "HDMI Cable 5m",
+    "keySpecs": [
+      "5m"
+    ],
+    "brand": "",
+    "categories": [
+      "cables-adapters",
+      "accessories-cables"
+    ],
+    "primaryCategory": "cables-adapters",
+    "tags": [],
+    "regularPriceLkr": 1000,
+    "salePriceLkr": 1000,
+    "discountPercent": 0,
+    "currency": "LKR",
+    "inStock": null,
+    "stockQuantity": null,
+    "condition": null,
+    "warranty": null,
+    "shortDescription": [],
+    "specs": {
+      "Type": "HDMI Cable",
+      "Length": "5m"
+    },
+    "images": [
+      "/images/products/cables/hdmi-cable-5m.webp"
+    ],
+    "sourceUrl": null,
+    "newPath": "/product/hdmi-cable-5m",
+    "dataIssues": [
+      "Stock status not supplied"
+    ]
+  },
+  {
+    "id": "rd-c14",
+    "wpId": null,
+    "clientListNo": null,
+    "slug": "hdmi-cable-10m",
+    "sku": null,
+    "name": "HDMI Cable 10m",
+    "fullName": "HDMI Cable 10m",
+    "keySpecs": [
+      "10m"
+    ],
+    "brand": "",
+    "categories": [
+      "cables-adapters",
+      "accessories-cables"
+    ],
+    "primaryCategory": "cables-adapters",
+    "tags": [],
+    "regularPriceLkr": 1500,
+    "salePriceLkr": 1500,
+    "discountPercent": 0,
+    "currency": "LKR",
+    "inStock": null,
+    "stockQuantity": null,
+    "condition": null,
+    "warranty": null,
+    "shortDescription": [],
+    "specs": {
+      "Type": "HDMI Cable",
+      "Length": "10m"
+    },
+    "images": [
+      "/images/products/cables/hdmi-cable-10m.webp"
+    ],
+    "sourceUrl": null,
+    "newPath": "/product/hdmi-cable-10m",
+    "dataIssues": [
+      "Stock status not supplied"
+    ]
+  },
+  {
+    "id": "rd-c15",
+    "wpId": null,
+    "clientListNo": null,
+    "slug": "vga-cable-1-5m",
+    "sku": null,
+    "name": "VGA Cable 1.5m",
+    "fullName": "VGA Cable 1.5m",
+    "keySpecs": [
+      "1.5m"
+    ],
+    "brand": "",
+    "categories": [
+      "cables-adapters",
+      "accessories-cables"
+    ],
+    "primaryCategory": "cables-adapters",
+    "tags": [],
+    "regularPriceLkr": 500,
+    "salePriceLkr": 500,
+    "discountPercent": 0,
+    "currency": "LKR",
+    "inStock": null,
+    "stockQuantity": null,
+    "condition": null,
+    "warranty": null,
+    "shortDescription": [],
+    "specs": {
+      "Type": "VGA Cable",
+      "Length": "1.5m"
+    },
+    "images": [
+      "/images/products/cables/vga-cable-1-5m.webp"
+    ],
+    "sourceUrl": null,
+    "newPath": "/product/vga-cable-1-5m",
+    "dataIssues": [
+      "Stock status not supplied"
+    ]
+  },
+  {
+    "id": "rd-c16",
+    "wpId": null,
+    "clientListNo": null,
+    "slug": "vga-cable-3m",
+    "sku": null,
+    "name": "VGA Cable 3m",
+    "fullName": "VGA Cable 3m",
+    "keySpecs": [
+      "3m"
+    ],
+    "brand": "",
+    "categories": [
+      "cables-adapters",
+      "accessories-cables"
+    ],
+    "primaryCategory": "cables-adapters",
+    "tags": [],
+    "regularPriceLkr": 750,
+    "salePriceLkr": 750,
+    "discountPercent": 0,
+    "currency": "LKR",
+    "inStock": null,
+    "stockQuantity": null,
+    "condition": null,
+    "warranty": null,
+    "shortDescription": [],
+    "specs": {
+      "Type": "VGA Cable",
+      "Length": "3m"
+    },
+    "images": [
+      "/images/products/cables/vga-cable-3m.webp"
+    ],
+    "sourceUrl": null,
+    "newPath": "/product/vga-cable-3m",
+    "dataIssues": [
+      "Stock status not supplied"
+    ]
+  },
+  {
+    "id": "rd-c17",
+    "wpId": null,
+    "clientListNo": null,
+    "slug": "vga-cable-5m",
+    "sku": null,
+    "name": "VGA Cable 5m",
+    "fullName": "VGA Cable 5m",
+    "keySpecs": [
+      "5m"
+    ],
+    "brand": "",
+    "categories": [
+      "cables-adapters",
+      "accessories-cables"
+    ],
+    "primaryCategory": "cables-adapters",
+    "tags": [],
+    "regularPriceLkr": 950,
+    "salePriceLkr": 950,
+    "discountPercent": 0,
+    "currency": "LKR",
+    "inStock": null,
+    "stockQuantity": null,
+    "condition": null,
+    "warranty": null,
+    "shortDescription": [],
+    "specs": {
+      "Type": "VGA Cable",
+      "Length": "5m"
+    },
+    "images": [
+      "/images/products/cables/vga-cable-5m.webp"
+    ],
+    "sourceUrl": null,
+    "newPath": "/product/vga-cable-5m",
+    "dataIssues": [
+      "Stock status not supplied"
+    ]
+  },
+  {
+    "id": "rd-c18",
+    "wpId": null,
+    "clientListNo": null,
+    "slug": "vga-cable-10m",
+    "sku": null,
+    "name": "VGA Cable 10m",
+    "fullName": "VGA Cable 10m",
+    "keySpecs": [
+      "10m"
+    ],
+    "brand": "",
+    "categories": [
+      "cables-adapters",
+      "accessories-cables"
+    ],
+    "primaryCategory": "cables-adapters",
+    "tags": [],
+    "regularPriceLkr": 1350,
+    "salePriceLkr": 1350,
+    "discountPercent": 0,
+    "currency": "LKR",
+    "inStock": null,
+    "stockQuantity": null,
+    "condition": null,
+    "warranty": null,
+    "shortDescription": [],
+    "specs": {
+      "Type": "VGA Cable",
+      "Length": "10m"
+    },
+    "images": [
+      "/images/products/cables/vga-cable-10m.webp"
+    ],
+    "sourceUrl": null,
+    "newPath": "/product/vga-cable-10m",
+    "dataIssues": [
+      "Stock status not supplied"
+    ]
+  },
+  {
+    "id": "rd-c19",
+    "wpId": null,
+    "clientListNo": null,
+    "slug": "vga-cable-15m",
+    "sku": null,
+    "name": "VGA Cable 15m",
+    "fullName": "VGA Cable 15m",
+    "keySpecs": [
+      "15m"
+    ],
+    "brand": "",
+    "categories": [
+      "cables-adapters",
+      "accessories-cables"
+    ],
+    "primaryCategory": "cables-adapters",
+    "tags": [],
+    "regularPriceLkr": 1950,
+    "salePriceLkr": 1950,
+    "discountPercent": 0,
+    "currency": "LKR",
+    "inStock": null,
+    "stockQuantity": null,
+    "condition": null,
+    "warranty": null,
+    "shortDescription": [],
+    "specs": {
+      "Type": "VGA Cable",
+      "Length": "15m"
+    },
+    "images": [
+      "/images/products/cables/vga-cable-15m.webp"
+    ],
+    "sourceUrl": null,
+    "newPath": "/product/vga-cable-15m",
+    "dataIssues": [
+      "Stock status not supplied"
+    ]
+  },
+  {
+    "id": "rd-c20",
+    "wpId": null,
+    "clientListNo": null,
+    "slug": "vga-cable-20m",
+    "sku": null,
+    "name": "VGA Cable 20m",
+    "fullName": "VGA Cable 20m",
+    "keySpecs": [
+      "20m"
+    ],
+    "brand": "",
+    "categories": [
+      "cables-adapters",
+      "accessories-cables"
+    ],
+    "primaryCategory": "cables-adapters",
+    "tags": [],
+    "regularPriceLkr": 2500,
+    "salePriceLkr": 2500,
+    "discountPercent": 0,
+    "currency": "LKR",
+    "inStock": null,
+    "stockQuantity": null,
+    "condition": null,
+    "warranty": null,
+    "shortDescription": [],
+    "specs": {
+      "Type": "VGA Cable",
+      "Length": "20m"
+    },
+    "images": [
+      "/images/products/cables/vga-cable-20m.webp"
+    ],
+    "sourceUrl": null,
+    "newPath": "/product/vga-cable-20m",
+    "dataIssues": [
+      "Stock status not supplied"
+    ]
+  },
+  {
+    "id": "rd-c21",
+    "wpId": null,
+    "clientListNo": null,
+    "slug": "network-cable-cat6-1-5m",
+    "sku": null,
+    "name": "Cat6 Network Cable 1.5m",
+    "fullName": "Cat6 Network Cable 1.5m",
+    "keySpecs": [
+      "1.5m",
+      "Cat6",
+      "RJ45"
+    ],
+    "brand": "",
+    "categories": [
+      "cables-adapters",
+      "accessories-cables"
+    ],
+    "primaryCategory": "cables-adapters",
+    "tags": [],
+    "regularPriceLkr": 350,
+    "salePriceLkr": 350,
+    "discountPercent": 0,
+    "currency": "LKR",
+    "inStock": null,
+    "stockQuantity": null,
+    "condition": null,
+    "warranty": null,
+    "shortDescription": [],
+    "specs": {
+      "Type": "Cat6 Network Cable",
+      "Length": "1.5m"
+    },
+    "images": [
+      "/images/products/cables/network-cable-cat6-1-5m.webp"
+    ],
+    "sourceUrl": null,
+    "newPath": "/product/network-cable-cat6-1-5m",
+    "dataIssues": [
+      "Stock status not supplied"
+    ]
+  },
+  {
+    "id": "rd-c22",
+    "wpId": null,
+    "clientListNo": null,
+    "slug": "network-cable-cat6-3m",
+    "sku": null,
+    "name": "Cat6 Network Cable 3m",
+    "fullName": "Cat6 Network Cable 3m",
+    "keySpecs": [
+      "3m",
+      "Cat6",
+      "RJ45"
+    ],
+    "brand": "",
+    "categories": [
+      "cables-adapters",
+      "accessories-cables"
+    ],
+    "primaryCategory": "cables-adapters",
+    "tags": [],
+    "regularPriceLkr": 550,
+    "salePriceLkr": 550,
+    "discountPercent": 0,
+    "currency": "LKR",
+    "inStock": null,
+    "stockQuantity": null,
+    "condition": null,
+    "warranty": null,
+    "shortDescription": [],
+    "specs": {
+      "Type": "Cat6 Network Cable",
+      "Length": "3m"
+    },
+    "images": [
+      "/images/products/cables/network-cable-cat6-3m.webp"
+    ],
+    "sourceUrl": null,
+    "newPath": "/product/network-cable-cat6-3m",
+    "dataIssues": [
+      "Stock status not supplied"
+    ]
+  },
+  {
+    "id": "rd-c23",
+    "wpId": null,
+    "clientListNo": null,
+    "slug": "network-cable-cat6-5m",
+    "sku": null,
+    "name": "Cat6 Network Cable 6.5m",
+    "fullName": "Cat6 Network Cable 6.5m",
+    "keySpecs": [
+      "6.5m",
+      "Cat6",
+      "RJ45"
+    ],
+    "brand": "",
+    "categories": [
+      "cables-adapters",
+      "accessories-cables"
+    ],
+    "primaryCategory": "cables-adapters",
+    "tags": [],
+    "regularPriceLkr": 750,
+    "salePriceLkr": 750,
+    "discountPercent": 0,
+    "currency": "LKR",
+    "inStock": null,
+    "stockQuantity": null,
+    "condition": null,
+    "warranty": null,
+    "shortDescription": [],
+    "specs": {
+      "Type": "Cat6 Network Cable",
+      "Length": "6.5m"
+    },
+    "images": [
+      "/images/products/cables/network-cable-cat6-5m.webp"
+    ],
+    "sourceUrl": null,
+    "newPath": "/product/network-cable-cat6-5m",
+    "dataIssues": [
+      "Stock status not supplied"
+    ]
+  },
+  {
+    "id": "rd-c24",
+    "wpId": null,
+    "clientListNo": null,
+    "slug": "network-cable-cat6-10m",
+    "sku": null,
+    "name": "Cat6 Network Cable 10m",
+    "fullName": "Cat6 Network Cable 10m",
+    "keySpecs": [
+      "10m",
+      "Cat6",
+      "RJ45"
+    ],
+    "brand": "",
+    "categories": [
+      "cables-adapters",
+      "accessories-cables"
+    ],
+    "primaryCategory": "cables-adapters",
+    "tags": [],
+    "regularPriceLkr": 1000,
+    "salePriceLkr": 1000,
+    "discountPercent": 0,
+    "currency": "LKR",
+    "inStock": null,
+    "stockQuantity": null,
+    "condition": null,
+    "warranty": null,
+    "shortDescription": [],
+    "specs": {
+      "Type": "Cat6 Network Cable",
+      "Length": "10m"
+    },
+    "images": [
+      "/images/products/cables/network-cable-cat6-10m.webp"
+    ],
+    "sourceUrl": null,
+    "newPath": "/product/network-cable-cat6-10m",
+    "dataIssues": [
+      "Stock status not supplied"
+    ]
+  },
+  {
+    "id": "rd-c25",
+    "wpId": null,
+    "clientListNo": null,
+    "slug": "network-cable-cat6-15m",
+    "sku": null,
+    "name": "Cat6 Network Cable 15m",
+    "fullName": "Cat6 Network Cable 15m",
+    "keySpecs": [
+      "15m",
+      "Cat6",
+      "RJ45"
+    ],
+    "brand": "",
+    "categories": [
+      "cables-adapters",
+      "accessories-cables"
+    ],
+    "primaryCategory": "cables-adapters",
+    "tags": [],
+    "regularPriceLkr": 1250,
+    "salePriceLkr": 1250,
+    "discountPercent": 0,
+    "currency": "LKR",
+    "inStock": null,
+    "stockQuantity": null,
+    "condition": null,
+    "warranty": null,
+    "shortDescription": [],
+    "specs": {
+      "Type": "Cat6 Network Cable",
+      "Length": "15m"
+    },
+    "images": [
+      "/images/products/cables/network-cable-cat6-15m.webp"
+    ],
+    "sourceUrl": null,
+    "newPath": "/product/network-cable-cat6-15m",
+    "dataIssues": [
+      "Stock status not supplied"
+    ]
+  },
+  {
+    "id": "rd-c26",
+    "wpId": null,
+    "clientListNo": null,
+    "slug": "dvi-cable-1-5m",
+    "sku": null,
+    "name": "DVI Cable 1.5m",
+    "fullName": "DVI Cable 1.5m",
+    "keySpecs": [
+      "1.5m"
+    ],
+    "brand": "",
+    "categories": [
+      "cables-adapters",
+      "accessories-cables"
+    ],
+    "primaryCategory": "cables-adapters",
+    "tags": [],
+    "regularPriceLkr": 850,
+    "salePriceLkr": 850,
+    "discountPercent": 0,
+    "currency": "LKR",
+    "inStock": null,
+    "stockQuantity": null,
+    "condition": null,
+    "warranty": null,
+    "shortDescription": [],
+    "specs": {
+      "Type": "DVI Cable",
+      "Length": "1.5m"
+    },
+    "images": [
+      "/images/products/cables/dvi-cable-1-5m.webp"
+    ],
+    "sourceUrl": null,
+    "newPath": "/product/dvi-cable-1-5m",
+    "dataIssues": [
+      "Stock status not supplied"
+    ]
+  },
+  {
+    "id": "rd-c27",
+    "wpId": null,
+    "clientListNo": null,
+    "slug": "dp-to-dp-cable-1-5m",
+    "sku": null,
+    "name": "DisplayPort to DisplayPort Cable 1.5m",
+    "fullName": "DisplayPort to DisplayPort Cable 1.5m",
+    "keySpecs": [
+      "1.5m",
+      "DP to DP"
+    ],
+    "brand": "",
+    "categories": [
+      "cables-adapters",
+      "accessories-cables"
+    ],
+    "primaryCategory": "cables-adapters",
+    "tags": [],
+    "regularPriceLkr": 950,
+    "salePriceLkr": 950,
+    "discountPercent": 0,
+    "currency": "LKR",
+    "inStock": null,
+    "stockQuantity": null,
+    "condition": null,
+    "warranty": null,
+    "shortDescription": [],
+    "specs": {
+      "Type": "DisplayPort to DisplayPort Cable",
+      "Length": "1.5m"
+    },
+    "images": [
+      "/images/products/cables/dp-to-dp-cable-1-5m.webp"
+    ],
+    "sourceUrl": null,
+    "newPath": "/product/dp-to-dp-cable-1-5m",
+    "dataIssues": [
+      "Stock status not supplied"
+    ]
   }
 ]

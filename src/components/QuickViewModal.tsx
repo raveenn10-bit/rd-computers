@@ -42,7 +42,7 @@ export function QuickViewModal({ product, onClose }: QuickViewModalProps) {
         <div className="p-6 flex flex-col justify-between">
           <div>
             <span className="text-xs font-bold uppercase tracking-wider text-[#D71920]">
-              {product.brand} • {product.category}
+              {[product.brand, product.category].filter(Boolean).join(' • ')}
             </span>
             <h3 className="font-heading font-bold text-xl text-[#101114] mt-1">{product.name}</h3>
             <div className="flex items-baseline gap-2.5 mt-3">

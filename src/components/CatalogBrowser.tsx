@@ -87,7 +87,7 @@ export function CatalogBrowser({
 
   const brandFacets = useMemo(() => {
     const counts = new Map<string, number>();
-    scoped.forEach((p) => counts.set(p.brand, (counts.get(p.brand) ?? 0) + 1));
+    scoped.forEach((p) => p.brand && counts.set(p.brand, (counts.get(p.brand) ?? 0) + 1));
     return [...counts.entries()].sort((a, b) => a[0].localeCompare(b[0]));
   }, [scoped]);
 

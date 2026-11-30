@@ -286,6 +286,141 @@
       "slug": "ezviz-h8c-pro-4g",
       "title": "EZVIZ H8c Pro 4G Camera – RD Computers",
       "description": "EZVIZ H8c Pro 4G Camera"
+    },
+    {
+      "slug": "usb-printer-cable-1-5m",
+      "title": "USB Printer Cable 1.5m – RD Computers",
+      "description": "USB Printer Cable 1.5m"
+    },
+    {
+      "slug": "usb-printer-cable-3m",
+      "title": "USB Printer Cable 3m – RD Computers",
+      "description": "USB Printer Cable 3m"
+    },
+    {
+      "slug": "usb-printer-cable-5m",
+      "title": "USB Printer Cable 5m – RD Computers",
+      "description": "USB Printer Cable 5m"
+    },
+    {
+      "slug": "usb-printer-cable-10m",
+      "title": "USB Printer Cable 10m – RD Computers",
+      "description": "USB Printer Cable 10m"
+    },
+    {
+      "slug": "usb-extension-cable-1-5m",
+      "title": "USB Extension Cable 1.5m – RD Computers",
+      "description": "USB Extension Cable 1.5m"
+    },
+    {
+      "slug": "usb-extension-cable-3m",
+      "title": "USB Extension Cable 3m – RD Computers",
+      "description": "USB Extension Cable 3m"
+    },
+    {
+      "slug": "usb-extension-cable-5m",
+      "title": "USB Extension Cable 5m – RD Computers",
+      "description": "USB Extension Cable 5m"
+    },
+    {
+      "slug": "usb-extension-cable-10m",
+      "title": "USB Extension Cable 10m – RD Computers",
+      "description": "USB Extension Cable 10m"
+    },
+    {
+      "slug": "hdmi-cable-4k-1-5m",
+      "title": "HDMI 4K Cable 1.5m – RD Computers",
+      "description": "HDMI 4K Cable 1.5m"
+    },
+    {
+      "slug": "hdmi-cable-4k-3m",
+      "title": "HDMI 4K Cable 3m – RD Computers",
+      "description": "HDMI 4K Cable 3m"
+    },
+    {
+      "slug": "hdmi-cable-1-5m",
+      "title": "HDMI Cable 1.5m – RD Computers",
+      "description": "HDMI Cable 1.5m"
+    },
+    {
+      "slug": "hdmi-cable-3m",
+      "title": "HDMI Cable 3m – RD Computers",
+      "description": "HDMI Cable 3m"
+    },
+    {
+      "slug": "hdmi-cable-5m",
+      "title": "HDMI Cable 5m – RD Computers",
+      "description": "HDMI Cable 5m"
+    },
+    {
+      "slug": "hdmi-cable-10m",
+      "title": "HDMI Cable 10m – RD Computers",
+      "description": "HDMI Cable 10m"
+    },
+    {
+      "slug": "vga-cable-1-5m",
+      "title": "VGA Cable 1.5m – RD Computers",
+      "description": "VGA Cable 1.5m"
+    },
+    {
+      "slug": "vga-cable-3m",
+      "title": "VGA Cable 3m – RD Computers",
+      "description": "VGA Cable 3m"
+    },
+    {
+      "slug": "vga-cable-5m",
+      "title": "VGA Cable 5m – RD Computers",
+      "description": "VGA Cable 5m"
+    },
+    {
+      "slug": "vga-cable-10m",
+      "title": "VGA Cable 10m – RD Computers",
+      "description": "VGA Cable 10m"
+    },
+    {
+      "slug": "vga-cable-15m",
+      "title": "VGA Cable 15m – RD Computers",
+      "description": "VGA Cable 15m"
+    },
+    {
+      "slug": "vga-cable-20m",
+      "title": "VGA Cable 20m – RD Computers",
+      "description": "VGA Cable 20m"
+    },
+    {
+      "slug": "network-cable-cat6-1-5m",
+      "title": "Cat6 Network Cable 1.5m – RD Computers",
+      "description": "Cat6 Network Cable 1.5m"
+    },
+    {
+      "slug": "network-cable-cat6-3m",
+      "title": "Cat6 Network Cable 3m – RD Computers",
+      "description": "Cat6 Network Cable 3m"
+    },
+    {
+      "slug": "network-cable-cat6-5m",
+      "title": "Cat6 Network Cable 6.5m – RD Computers",
+      "description": "Cat6 Network Cable 6.5m"
+    },
+    {
+      "slug": "network-cable-cat6-10m",
+      "title": "Cat6 Network Cable 10m – RD Computers",
+      "description": "Cat6 Network Cable 10m"
+    },
+    {
+      "slug": "network-cable-cat6-15m",
+      "title": "Cat6 Network Cable 15m – RD Computers",
+      "description": "Cat6 Network Cable 15m"
+    },
+    {
+      "slug": "dvi-cable-1-5m",
+      "title": "DVI Cable 1.5m – RD Computers",
+      "description": "DVI Cable 1.5m"
+    },
+    {
+      "slug": "dp-to-dp-cable-1-5m",
+      "title": "DisplayPort to DisplayPort Cable 1.5m – RD Computers",
+      "description": "DisplayPort to DisplayPort Cable 1.5m"
     }
   ],
   "liveSiteFindings": [

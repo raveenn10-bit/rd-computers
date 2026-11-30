@@ -1,0 +1,137 @@
+[
+  {
+    "slug": "dp-to-dp-cable-1-5m",
+    "price": 950,
+    "image": "/images/products/cables/dp-to-dp-cable-1-5m.webp"
+  },
+  {
+    "slug": "dvi-cable-1-5m",
+    "price": 850,
+    "image": "/images/products/cables/dvi-cable-1-5m.webp"
+  },
+  {
+    "slug": "hdmi-cable-1-5m",
+    "price": 500,
+    "image": "/images/products/cables/hdmi-cable-1-5m.webp"
+  },
+  {
+    "slug": "hdmi-cable-10m",
+    "price": 1500,
+    "image": "/images/products/cables/hdmi-cable-10m.webp"
+  },
+  {
+    "slug": "hdmi-cable-3m",
+    "price": 750,
+    "image": "/images/products/cables/hdmi-cable-3m.webp"
+  },
+  {
+    "slug": "hdmi-cable-4k-1-5m",
+    "price": 750,
+    "image": "/images/products/cables/hdmi-cable-4k-1-5m.webp"
+  },
+  {
+    "slug": "hdmi-cable-4k-3m",
+    "price": 1100,
+    "image": "/images/products/cables/hdmi-cable-4k-3m.webp"
+  },
+  {
+    "slug": "hdmi-cable-5m",
+    "price": 1000,
+    "image": "/images/products/cables/hdmi-cable-5m.webp"
+  },
+  {
+    "slug": "network-cable-cat6-1-5m",
+    "price": 350,
+    "image": "/images/products/cables/network-cable-cat6-1-5m.webp"
+  },
+  {
+    "slug": "network-cable-cat6-10m",
+    "price": 1000,
+    "image": "/images/products/cables/network-cable-cat6-10m.webp"
+  },
+  {
+    "slug": "network-cable-cat6-15m",
+    "price": 1250,
+    "image": "/images/products/cables/network-cable-cat6-15m.webp"
+  },
+  {
+    "slug": "network-cable-cat6-3m",
+    "price": 550,
+    "image": "/images/products/cables/network-cable-cat6-3m.webp"
+  },
+  {
+    "slug": "network-cable-cat6-5m",
+    "price": 750,
+    "image": "/images/products/cables/network-cable-cat6-5m.webp"
+  },
+  {
+    "slug": "usb-extension-cable-1-5m",
+    "price": 450,
+    "image": "/images/products/cables/usb-extension-cable-1-5m.webp"
+  },
+  {
+    "slug": "usb-extension-cable-10m",
+    "price": 1500,
+    "image": "/images/products/cables/usb-extension-cable-10m.webp"
+  },
+  {
+    "slug": "usb-extension-cable-3m",
+    "price": 750,
+    "image": "/images/products/cables/usb-extension-cable-3m.webp"
+  },
+  {
+    "slug": "usb-extension-cable-5m",
+    "price": 1000,
+    "image": "/images/products/cables/usb-extension-cable-5m.webp"
+  },
+  {
+    "slug": "usb-printer-cable-1-5m",
+    "price": 450,
+    "image": "/images/products/cables/usb-printer-cable-1-5m.webp"
+  },
+  {
+    "slug": "usb-printer-cable-10m",
+    "price": 1500,
+    "image": "/images/products/cables/usb-printer-cable-10m.webp"
+  },
+  {
+    "slug": "usb-printer-cable-3m",
+    "price": 750,
+    "image": "/images/products/cables/usb-printer-cable-3m.webp"
+  },
+  {
+    "slug": "usb-printer-cable-5m",
+    "price": 1000,
+    "image": "/images/products/cables/usb-printer-cable-5m.webp"
+  },
+  {
+    "slug": "vga-cable-1-5m",
+    "price": 500,
+    "image": "/images/products/cables/vga-cable-1-5m.webp"
+  },
+  {
+    "slug": "vga-cable-10m",
+    "price": 1350,
+    "image": "/images/products/cables/vga-cable-10m.webp"
+  },
+  {
+    "slug": "vga-cable-15m",
+    "price": 1950,
+    "image": "/images/products/cables/vga-cable-15m.webp"
+  },
+  {
+    "slug": "vga-cable-20m",
+    "price": 2500,
+    "image": "/images/products/cables/vga-cable-20m.webp"
+  },
+  {
+    "slug": "vga-cable-3m",
+    "price": 750,
+    "image": "/images/products/cables/vga-cable-3m.webp"
+  },
+  {
+    "slug": "vga-cable-5m",
+    "price": 950,
+    "image": "/images/products/cables/vga-cable-5m.webp"
+  }
+]

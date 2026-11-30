@@ -32,7 +32,7 @@ export default async function ProductDetailPage({ params }: { params: Promise<{ 
     '@context': 'https://schema.org',
     '@type': 'Product',
     name: product.name,
-    brand: { '@type': 'Brand', name: product.brand },
+    ...(product.brand ? { brand: { '@type': 'Brand', name: product.brand } } : {}),
     description: product.highlights.join('. '),
     image: product.gallery,
     url: `https://${BUSINESS_INFO.domain}/product/${product.slug}`,
@@ -81,7 +81,7 @@ export default async function ProductDetailPage({ params }: { params: Promise<{ 
 
         <div>
           <span className="text-xs font-bold uppercase tracking-wider text-[#D71920]">
-            {product.brand}{product.condition ? ` • ${product.condition}` : ''}
+            {[product.brand, product.condition].filter(Boolean).join(' • ')}
           </span>
           <h1 className="font-heading font-bold text-3xl text-[#101114] mt-1">{product.name}</h1>
           {product.keySpecs.length > 0 && (
