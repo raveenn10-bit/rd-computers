@@ -66,7 +66,7 @@ const ORG_JSON_LD = {
   openingHoursSpecification: [{ '@type': 'OpeningHoursSpecification', opens: '09:30', closes: '18:30' }],
   paymentAccepted: 'Cash, Credit Card, Bank Transfer, KOKO',
   currenciesAccepted: 'LKR',
-  sameAs: [BUSINESS_INFO.instagram],
+  sameAs: [BUSINESS_INFO.facebook, BUSINESS_INFO.instagram, BUSINESS_INFO.tiktok],
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {

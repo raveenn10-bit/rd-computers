@@ -43,11 +43,11 @@ export const PAYMENT_BADGES = [
  */
 export function PaymentLogos() {
   return (
-    <ul className="grid grid-cols-3 gap-2 w-full sm:w-auto sm:flex sm:flex-wrap sm:items-center sm:gap-2.5" aria-label="Accepted payment methods">
+    <ul className="grid grid-cols-3 gap-1.5 w-full sm:w-auto sm:flex sm:flex-wrap sm:items-center sm:gap-2" aria-label="Accepted payment methods">
       {PAYMENT_BADGES.map((b) => (
-        <li key={b.id} className="flex items-center justify-center rounded-lg bg-white/[0.04] ring-1 ring-white/10 p-1.5 sm:p-0 sm:bg-transparent sm:ring-0">
+        <li key={b.id} className="flex items-center justify-center rounded-lg bg-white/[0.04] ring-1 ring-white/10 p-1 sm:p-0 sm:bg-transparent sm:ring-0">
           <Image src={b.src} alt={b.alt} title={b.alt} width={b.w} height={120}
-            className="h-9 sm:h-10 w-auto max-w-full object-contain drop-shadow-sm transition-transform duration-200 hover:-translate-y-0.5" />
+            className="h-6 sm:h-7 w-auto max-w-full object-contain drop-shadow-sm transition-transform duration-200 hover:-translate-y-0.5" />
         </li>
       ))}
     </ul>

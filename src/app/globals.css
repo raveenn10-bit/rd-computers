@@ -339,3 +339,11 @@ html.lenis, html.lenis body { height: auto; }
   .brand-marquee { overflow-x: auto; }
   .brand-marquee-inner { animation: none; }
 }
+
+/* Footer — deep navy fading into a warm crimson glow (client's colour reference) */
+.footer-glow {
+  background:
+    radial-gradient(ellipse 70% 55% at 12% 100%, rgba(190, 18, 18, .85) 0%, rgba(120, 14, 16, .55) 38%, transparent 72%),
+    radial-gradient(ellipse 60% 40% at 90% 100%, rgba(110, 16, 18, .55) 0%, transparent 70%),
+    linear-gradient(180deg, #02050c 0%, #03060d 40%, #12070b 70%, #3a0b0e 100%);
+}
