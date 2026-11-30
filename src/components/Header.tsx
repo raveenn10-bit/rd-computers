@@ -78,11 +78,11 @@ export function Header() {
           </button>
           <Link href="/" className="flex items-center shrink-0">
             <Image
-              src="/images/rd-logo.webp"
+              src="/images/rd-logo-stacked.webp"
               alt="RD Computers Minuwangoda"
-              width={900}
-              height={111}
-              className="h-[18px] min-[400px]:h-5 sm:h-7 lg:h-8 w-auto object-contain"
+              width={640}
+              height={317}
+              className="h-10 sm:h-12 lg:h-14 w-auto object-contain"
               priority
             />
           </Link>
@@ -222,7 +222,7 @@ export function Header() {
           <div className="w-80 max-w-full h-full bg-white p-5 overflow-y-auto flex flex-col justify-between">
             <div>
               <div className="flex items-center justify-between pb-4 border-b border-gray-200">
-                <Image src="/images/rd-logo.webp" alt="RD Computers" width={900} height={111} className="h-6 w-auto object-contain" />
+                <Image src="/images/rd-logo-stacked.webp" alt="RD Computers" width={640} height={317} className="h-10 w-auto object-contain" />
                 <button type="button" onClick={() => setMobileMenuOpen(false)} aria-label="Close menu">
                   <X className="w-6 h-6" />
                 </button>
