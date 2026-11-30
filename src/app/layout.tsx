@@ -68,7 +68,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       <body className="min-h-screen overflow-x-clip bg-white text-[#101114] antialiased pb-16 md:pb-0">
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(ORG_JSON_LD) }} />
         <Header />
-        <main>{children}</main>
+        <main className="overflow-x-clip">{children}</main>
         <CompareBar />
         <Footer />
         <MobileBottomNav />

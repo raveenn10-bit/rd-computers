@@ -128,3 +128,23 @@
 @media (prefers-reduced-motion: reduce) {
   .wa-float, .wa-pulse, .xmas-bulb, .xmas-bar::after { animation: none; }
 }
+
+/* Never let 3D scroll transforms widen the page on phones/tablets (prevents mobile zoom-out). */
+html {
+  overflow-x: hidden;
+}
+
+/* Hero slider: hide arrows on touch-size screens (swipe + dots instead), brand-colour them elsewhere */
+.swiper-button-prev,
+.swiper-button-next {
+  color: #fff !important;
+}
+@media (max-width: 767px) {
+  .swiper-button-prev,
+  .swiper-button-next {
+    display: none !important;
+  }
+}
+.swiper-pagination-bullet-active {
+  background: #D71920 !important;
+}
