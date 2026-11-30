@@ -32,7 +32,7 @@ export function Footer() {
             />
           </div>
           <p className="text-sm text-gray-400 leading-relaxed mb-4">
-            Your trusted Sri Lankan destination for brand-new & certified used laptops, custom gaming PCs, enterprise networking, CCTV and chip-level computer repairs.
+            Brand new laptops, ink tank printers, PC components and computer services — RD Computers, Minuwangoda.
           </p>
           <div className="space-y-2 text-xs">
             <a href={BUSINESS_INFO.mapsUrl} target="_blank" rel="noopener noreferrer" className="flex items-start gap-2 hover:text-white">

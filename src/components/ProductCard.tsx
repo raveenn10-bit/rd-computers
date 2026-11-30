@@ -21,7 +21,7 @@ export function ProductCard({ product, onQuickView }: ProductCardProps) {
   );
 
   return (
-    <div className="group bg-white border border-gray-200 rounded-xl overflow-hidden hover:border-[#D71920]/40 hover:shadow-lg transition-all duration-300 flex flex-col">
+    <div className="group bg-white border border-gray-200 rounded-xl overflow-hidden hover:border-[#D71920]/40 hover:-translate-y-1 hover:shadow-[0_18px_40px_-18px_rgba(16,17,20,0.35)] transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] flex flex-col">
       <div className="relative aspect-square bg-white p-4 overflow-hidden border-b border-gray-100">
         <Link href={`/product/${product.slug}`} className="block w-full h-full relative">
           <Image
@@ -29,7 +29,7 @@ export function ProductCard({ product, onQuickView }: ProductCardProps) {
             alt={product.name}
             fill
             sizes="(max-width: 640px) 50vw, (max-width: 1024px) 33vw, 25vw"
-            className="object-contain group-hover:scale-105 transition-transform duration-300"
+            className="object-contain group-hover:scale-[1.07] transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)]"
           />
         </Link>
 

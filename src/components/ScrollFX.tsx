@@ -4,6 +4,7 @@ import { useEffect } from 'react';
 import { usePathname } from 'next/navigation';
 import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
+import { SplitText } from 'gsap/SplitText';
 
 /**
  * Site-wide GSAP 3D scroll motion. Elements opt in with data-fx:
@@ -18,7 +19,8 @@ export function ScrollFX() {
   const pathname = usePathname();
 
   useEffect(() => {
-    gsap.registerPlugin(ScrollTrigger);
+    gsap.registerPlugin(ScrollTrigger, SplitText);
+    const splits: SplitText[] = [];
     const mm = gsap.matchMedia();
     let raf = requestAnimationFrame(() => {
       raf = requestAnimationFrame(() => {
@@ -28,9 +30,9 @@ export function ScrollFX() {
           gsap.utils.toArray<HTMLElement>('[data-fx="rise3d"]').forEach((el) => {
             gsap.fromTo(
               el,
-              { autoAlpha: 0, y: 90, rotateX: -18, scale: 0.96, transformPerspective: 1200, transformOrigin: '50% 100%' },
+              { autoAlpha: 0, y: 60, rotateX: -8, scale: 0.98, transformPerspective: 1400, transformOrigin: '50% 100%' },
               {
-                autoAlpha: 1, y: 0, rotateX: 0, scale: 1, duration: 1.1, ease: 'power3.out',
+                autoAlpha: 1, y: 0, rotateX: 0, scale: 1, duration: 1.2, ease: 'expo.out',
                 scrollTrigger: { trigger: el, start: 'top 90%', end: 'bottom 5%', toggleActions: toggle },
               }
             );
@@ -40,10 +42,10 @@ export function ScrollFX() {
             const kids = Array.from(el.children) as HTMLElement[];
             gsap.fromTo(
               kids,
-              { autoAlpha: 0, y: 60, z: -220, rotateY: -28, rotateX: 12, transformPerspective: 1000 },
+              { autoAlpha: 0, y: 46, rotateX: 10, scale: 0.96, transformPerspective: 1200, transformOrigin: '50% 100%' },
               {
-                autoAlpha: 1, y: 0, z: 0, rotateY: 0, rotateX: 0, duration: 0.9, ease: 'back.out(1.3)',
-                stagger: { each: 0.08, from: 'start' },
+                autoAlpha: 1, y: 0, rotateX: 0, scale: 1, duration: 1, ease: 'expo.out',
+                stagger: { each: 0.07, from: 'start' },
                 scrollTrigger: { trigger: el, start: 'top 88%', end: 'bottom 5%', toggleActions: toggle },
               }
             );
@@ -77,11 +79,24 @@ export function ScrollFX() {
 
           gsap.utils.toArray<HTMLElement>('main h2:not([data-fx-skip])').forEach((el) => {
             if (el.closest('[data-fx]') || el.closest('[aria-label="Christmas Mega Sale"]')) return;
-            gsap.fromTo(
-              el,
-              { autoAlpha: 0, y: 30, rotateX: -50, transformPerspective: 600, transformOrigin: '50% 100%' },
-              { autoAlpha: 1, y: 0, rotateX: 0, duration: 0.8, ease: 'power3.out', scrollTrigger: { trigger: el, start: 'top 92%', toggleActions: toggle } }
-            );
+            const split = SplitText.create(el, { type: 'words', mask: 'words', wordsClass: 'split-word' });
+            splits.push(split);
+            gsap.from(split.words, {
+              yPercent: 110,
+              duration: 0.9,
+              ease: 'expo.out',
+              stagger: 0.06,
+              scrollTrigger: { trigger: el, start: 'top 90%', toggleActions: 'play none none reverse' },
+            });
+          });
+
+          // Section eyebrow labels (e.g. "01 / CATEGORIES") slide in with a line wipe
+          gsap.utils.toArray<HTMLElement>('main section span.uppercase.tracking-widest').forEach((el) => {
+            if (el.closest('[aria-label="Christmas Mega Sale"]')) return;
+            gsap.from(el, {
+              autoAlpha: 0, x: -24, duration: 0.8, ease: 'expo.out',
+              scrollTrigger: { trigger: el, start: 'top 92%', toggleActions: 'play none none reverse' },
+            });
           });
         });
         ScrollTrigger.refresh();
@@ -94,6 +109,7 @@ export function ScrollFX() {
       cancelAnimationFrame(raf);
       window.removeEventListener('load', onLoad);
       mm.revert();
+      splits.forEach((sp) => sp.revert());
     };
   }, [pathname]);
 

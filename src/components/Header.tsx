@@ -28,6 +28,13 @@ export function Header() {
   }, []);
 
   const cartCount = cart.reduce((sum, item) => sum + item.quantity, 0);
+  const [scrolled, setScrolled] = useState(false);
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 12);
+    onScroll();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => window.removeEventListener('scroll', onScroll);
+  }, []);
   const suggestions = query.trim().length > 1
     ? PRODUCTS.filter((p) =>
         `${p.name} ${p.brand} ${p.category} ${p.shortSpecs}`.toLowerCase().includes(query.toLowerCase())
@@ -43,7 +50,7 @@ export function Header() {
   };
 
   return (
-    <header className="sticky top-0 z-50 bg-white/95 backdrop-blur-md border-b border-gray-200/80 shadow-sm">
+    <header className={`sticky top-0 z-50 bg-white/95 backdrop-blur-md border-b border-gray-200/80 transition-shadow duration-300 ${scrolled ? 'shadow-[0_8px_30px_-12px_rgba(16,17,20,0.25)]' : 'shadow-sm'}`}>
       <div className="xmas-bar relative bg-[#101114] text-white text-xs py-2 px-4 overflow-hidden">
         <div className="max-w-7xl mx-auto flex items-center justify-between gap-4">
           <span className="truncate font-medium text-[#FFB800]">{ANNOUNCEMENTS[announcementIdx]}</span>
@@ -147,7 +154,7 @@ export function Header() {
           >
             <ShoppingCart className="w-4 h-4" />
             <span className="hidden sm:inline">Cart</span>
-            <span className="min-w-[20px] h-5 rounded-full bg-[#FFB800] text-[#101114] text-xs font-bold flex items-center justify-center px-1">
+            <span key={cartCount} className="cart-bump min-w-[20px] h-5 rounded-full bg-[#FFB800] text-[#101114] text-xs font-bold flex items-center justify-center px-1">
               {cartCount}
             </span>
           </Link>

@@ -8,6 +8,8 @@ import { MobileBottomNav } from '@/components/MobileBottomNav';
 import { CompareBar } from '@/components/CompareBar';
 import { WhatsAppFloat } from '@/components/WhatsAppFloat';
 import { ScrollFX } from '@/components/ScrollFX';
+import { SmoothScroll } from '@/components/motion/SmoothScroll';
+import { ScrollProgress } from '@/components/motion/ScrollProgress';
 import { SnowFall } from '@/components/christmas/SnowFall';
 
 const spaceGrotesk = Space_Grotesk({
@@ -75,6 +77,8 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <WhatsAppFloat />
         <SnowFall />
         <ScrollFX />
+        <SmoothScroll />
+        <ScrollProgress />
       </body>
     </html>
   );

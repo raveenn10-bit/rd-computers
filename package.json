@@ -2,7 +2,7 @@
   "name": "rd-computers-storefront",
   "version": "1.0.0",
   "private": true,
-  "description": "RD Computers Minuwangoda \u2014 Premium E-Commerce Storefront (Phase 01) by Harsh Apex Digital Solutions",
+  "description": "RD Computers Minuwangoda — Premium E-Commerce Storefront (Phase 01) by Harsh Apex Digital Solutions",
   "scripts": {
     "dev": "next dev",
     "build": "next build",
@@ -14,6 +14,7 @@
   "dependencies": {
     "clsx": "^2.1.1",
     "gsap": "^3.12.5",
+    "lenis": "^1.3.29",
     "lucide-react": "^0.460.0",
     "motion": "^11.11.17",
     "next": "^15.0.3",
