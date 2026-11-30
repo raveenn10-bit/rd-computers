@@ -110,6 +110,10 @@ CATEGORIES = [
   ('computer-components', 'Computer Components', None, 25), ('computer-casing', 'Computer Casing', 'computer-components', 86),
   ('gaming-gear', 'Gaming Gear', None, None), ('monitors-displays', 'Monitors & Displays', None, None),
   ('printers', 'Printers', None, 58),
+  # Added at client request (2026-11-30) — not on the live WordPress site
+  ('printer-accessories', 'Printer Accessories', 'printers', 'new'),
+  ('toners', 'Toners', 'printer-accessories', 'new'), ('cartridges', 'Cartridges', 'printer-accessories', 'new'),
+  ('ink-bottles', 'Ink Bottles', 'printer-accessories', 'new'),
 ]
 
 def wp_cat_path(slug):
@@ -138,9 +142,10 @@ for p in PRODUCTS:
 cat_rows = []
 for slug, name, parent, wpid in CATEGORIES:
     count = sum(1 for p in products if slug in p['categories'])
-    cat_rows.append({'slug': slug, 'name': name, 'parent': parent, 'wpId': wpid, 'productCount': count,
-                     'sourceUrl': SRC + wp_cat_path(slug), 'newPath': f'/category/{slug}',
-                     'note': None if wpid else 'Shown in live site menu but has no published products'})
+    is_new = wpid == 'new'
+    cat_rows.append({'slug': slug, 'name': name, 'parent': parent, 'wpId': None if is_new else wpid, 'productCount': count,
+                     'sourceUrl': None if is_new else SRC + wp_cat_path(slug), 'newPath': f'/category/{slug}',
+                     'note': 'New category requested by client (not on live site)' if is_new else (None if wpid else 'Shown in live site menu but has no published products')})
 
 brands = []
 for b in sorted({p['brand'] for p in products}):
@@ -209,6 +214,8 @@ redirects = []
 for p in products:
     redirects.append({'from': f"/product/{p['slug']}/", 'to': p['newPath'], 'status': 301, 'note': 'Slug preserved'})
 for c in cat_rows:
+    if c['sourceUrl'] is None:
+        continue
     redirects.append({'from': wp_cat_path(c['slug']), 'to': c['newPath'], 'status': 301})
 redirects += [
   {'from': '/shop/', 'to': '/shop', 'status': 301}, {'from': '/cart/', 'to': '/cart', 'status': 301},

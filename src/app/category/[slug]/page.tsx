@@ -16,6 +16,7 @@ export default async function CategoryPage({ params }: { params: Promise<{ slug:
       title={category.name}
       subtitle={category.description}
       initialCategory={category.slug}
+      subcategories={CATEGORIES.filter((c) => c.parent === category.slug)}
     />
   );
 }

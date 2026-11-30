@@ -177,9 +177,16 @@ export function Header() {
                         {cat.count > 0 && <span className="text-[10px] font-bold text-[#D71920]">{cat.count}</span>}
                       </Link>
                       {CATEGORIES.filter((sub) => sub.parent === cat.slug).map((sub) => (
-                        <Link key={sub.slug} href={`/category/${sub.slug}`} className="mt-1 block text-xs text-gray-500 hover:text-[#D71920]">
-                          {sub.name}
-                        </Link>
+                        <div key={sub.slug}>
+                          <Link href={`/category/${sub.slug}`} className="mt-1 block text-xs text-gray-500 hover:text-[#D71920]">
+                            {sub.name}
+                          </Link>
+                          {CATEGORIES.filter((g) => g.parent === sub.slug).map((g) => (
+                            <Link key={g.slug} href={`/category/${g.slug}`} className="mt-0.5 ml-3 block text-[11px] text-gray-400 hover:text-[#D71920]">
+                              — {g.name}
+                            </Link>
+                          ))}
+                        </div>
                       ))}
                     </div>
                   ))}

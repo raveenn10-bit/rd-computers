@@ -1,5 +1,6 @@
 'use client';
 
+import Link from 'next/link';
 import { useMemo, useState } from 'react';
 import { SlidersHorizontal } from 'lucide-react';
 import { BRANDS, CATEGORIES, PRODUCTS, Product, formatLkr } from '@/data/catalog';
@@ -7,6 +8,7 @@ import { ProductCard } from '@/components/ProductCard';
 import { QuickViewModal } from '@/components/QuickViewModal';
 
 interface CatalogBrowserProps {
+  subcategories?: { slug: string; name: string }[];
   title: string;
   subtitle?: string;
   initialCategory?: string;
@@ -20,6 +22,7 @@ export function CatalogBrowser({
   initialCategory = 'all',
   initialQuery = '',
   onlyChristmas = false,
+  subcategories = [],
 }: CatalogBrowserProps) {
   const [selectedCategory, setSelectedCategory] = useState(initialCategory);
   const [selectedBrand, setSelectedBrand] = useState('all');
@@ -57,6 +60,15 @@ export function CatalogBrowser({
       <div className="mb-8">
         <h1 className="font-heading font-bold text-3xl text-[#101114]">{title}</h1>
         {subtitle && <p className="text-sm text-gray-600 mt-1">{subtitle}</p>}
+        {subcategories.length > 0 && (
+          <div className="mt-4 flex flex-wrap gap-2">
+            {subcategories.map((sc) => (
+              <Link key={sc.slug} href={`/category/${sc.slug}`} className="px-3.5 py-1.5 rounded-full border border-gray-200 bg-white text-xs font-semibold text-[#101114] hover:border-[#D71920] hover:text-[#D71920]">
+                {sc.name}
+              </Link>
+            ))}
+          </div>
+        )}
       </div>
 
       <div className="grid grid-cols-1 lg:grid-cols-4 gap-8">

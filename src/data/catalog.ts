@@ -158,6 +158,10 @@ const CATEGORY_META: Record<string, { image: string; description: string }> = {
   'gaming-gear': { image: '/images/prod-peripherals.webp', description: 'Gaming gear' },
   'monitors-displays': { image: '/images/prod-monitor.webp', description: 'Monitors & displays' },
   printers: { image: '/images/prod-printer.webp', description: 'HP, Epson & Canon ink tank printers' },
+  'printer-accessories': { image: '/images/prod-printer.webp', description: 'Toners, cartridges & ink bottles' },
+  toners: { image: '/images/prod-printer.webp', description: 'Printer toners' },
+  cartridges: { image: '/images/prod-printer.webp', description: 'Printer ink cartridges' },
+  'ink-bottles': { image: '/images/prod-printer.webp', description: 'Refill ink bottles for ink tank printers' },
 };
 
 /** Live-site category tree (rdcomputers.lk menu). Count = published products. */

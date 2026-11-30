@@ -108,5 +108,45 @@
     "sourceUrl": "https://rdcomputers.lk/product-category/printers/",
     "newPath": "/category/printers",
     "note": null
+  },
+  {
+    "slug": "printer-accessories",
+    "name": "Printer Accessories",
+    "parent": "printers",
+    "wpId": null,
+    "productCount": 0,
+    "sourceUrl": null,
+    "newPath": "/category/printer-accessories",
+    "note": "New category requested by client (not on live site)"
+  },
+  {
+    "slug": "toners",
+    "name": "Toners",
+    "parent": "printer-accessories",
+    "wpId": null,
+    "productCount": 0,
+    "sourceUrl": null,
+    "newPath": "/category/toners",
+    "note": "New category requested by client (not on live site)"
+  },
+  {
+    "slug": "cartridges",
+    "name": "Cartridges",
+    "parent": "printer-accessories",
+    "wpId": null,
+    "productCount": 0,
+    "sourceUrl": null,
+    "newPath": "/category/cartridges",
+    "note": "New category requested by client (not on live site)"
+  },
+  {
+    "slug": "ink-bottles",
+    "name": "Ink Bottles",
+    "parent": "printer-accessories",
+    "wpId": null,
+    "productCount": 0,
+    "sourceUrl": null,
+    "newPath": "/category/ink-bottles",
+    "note": "New category requested by client (not on live site)"
   }
 ]
