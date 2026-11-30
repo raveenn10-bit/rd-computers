@@ -69,6 +69,7 @@ export function Footer() {
           <ul className="space-y-2 text-sm">
             <li><Link href="/special-offers" className="hover:text-[#FFB800]">Christmas Special Offers</Link></li>
             <li><Link href="/pc-builder" className="hover:text-[#FFB800]">Custom PC Builder</Link></li>
+            <li><Link href="/quotation" className="hover:text-[#FFB800]">Get a Quotation</Link></li>
             <li><Link href="/services" className="hover:text-[#FFB800]">Repair & CCTV Services</Link></li>
             <li><Link href="/about" className="hover:text-[#FFB800]">About Us</Link></li>
             <li><Link href="/warranty" className="hover:text-[#FFB800]">Warranty Information</Link></li>

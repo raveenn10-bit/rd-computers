@@ -1,7 +1,9 @@
 'use client';
 
 import { useState } from 'react';
-import { Cpu, AlertTriangle, MessageCircle, RotateCcw, CheckCircle2 } from 'lucide-react';
+import { useRouter } from 'next/navigation';
+import { stashQuoteItems } from '@/lib/quotation';
+import { Cpu, AlertTriangle, MessageCircle, RotateCcw, CheckCircle2, FileText } from 'lucide-react';
 import { PC_BUILDER_PARTS, formatLkr, buildWhatsAppOrderUrl } from '@/data/catalog';
 
 const SLOTS = [
@@ -31,6 +33,16 @@ export function CustomPCBuilder() {
     const part = PC_BUILDER_PARTS[slot.key].find((p) => p.id === selected[slot.key]);
     return { slot: slot.label, key: slot.key, part };
   });
+
+  const router = useRouter();
+  const openQuotation = () => {
+    stashQuoteItems(
+      chosenParts
+        .filter((c) => c.part)
+        .map((c) => ({ name: `${c.slot}: ${c.part!.name}`, qty: 1, unitPriceLkr: c.part!.priceLkr ?? null }))
+    );
+    router.push('/quotation?source=builder');
+  };
 
   const pricedTotal = chosenParts.reduce((sum, item) => sum + (item.part?.priceLkr || 0), 0);
   const unpricedCount = chosenParts.filter((c) => !c.part?.priceLkr).length;
@@ -141,6 +153,13 @@ export function CustomPCBuilder() {
           >
             <MessageCircle className="w-4 h-4" /> Request WhatsApp Quotation
           </a>
+          <button
+            type="button"
+            onClick={openQuotation}
+            className="mt-2.5 w-full py-3 px-4 rounded-xl border border-white/25 hover:bg-white/10 text-white font-semibold text-sm flex items-center justify-center gap-2 transition"
+          >
+            <FileText className="w-4 h-4" /> Download Quotation (PDF)
+          </button>
           <p className="text-[11px] text-gray-400 text-center mt-2">
             Part prices and availability are confirmed by RD Computers on WhatsApp.
           </p>

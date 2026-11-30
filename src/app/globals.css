@@ -205,3 +205,12 @@ html.lenis, html.lenis body { height: auto; }
   .hero-copy > * { opacity: 1; }
   .btn-shine::after { display: none; }
 }
+
+/* Quotation print: only the quotation sheet, with brand colours */
+@media print {
+  @page { size: A4; margin: 10mm; }
+  body * { visibility: hidden !important; }
+  #quote-sheet, #quote-sheet * { visibility: visible !important; }
+  #quote-sheet { position: absolute; inset: 0 auto auto 0; width: 100%; }
+  * { -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; }
+}

@@ -32,7 +32,7 @@ export const useStore = create<StoreState>()(
       cart: [],
       wishlist: [],
       compareIds: [],
-      recentSearches: ['ASUS ExpertBook', 'RTX 4060 Ti', 'HP 250R G10'],
+      recentSearches: ['ASUS Vivobook', 'Dell 15', 'Canon PIXMA'],
       user: null,
 
       addToCart: (product, qty = 1) => {

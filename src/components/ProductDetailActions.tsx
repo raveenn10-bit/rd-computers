@@ -1,7 +1,8 @@
 'use client';
 
+import Link from 'next/link';
 import { useState } from 'react';
-import { ShoppingCart, Heart, MessageCircle } from 'lucide-react';
+import { ShoppingCart, Heart, MessageCircle, FileText } from 'lucide-react';
 import { Product } from '@/data/catalog';
 import { useStore } from '@/store/useStore';
 
@@ -44,6 +45,12 @@ export function ProductDetailActions({ product, waUrl }: { product: Product; waU
       >
         <MessageCircle className="w-4 h-4" /> Order / Enquire via WhatsApp
       </a>
+      <Link
+        href={`/quotation?product=${product.slug}&qty=${qty}`}
+        className="w-full h-11 rounded-lg border border-gray-300 hover:border-[#D71920] hover:text-[#D71920] text-[#101114] font-semibold text-sm flex items-center justify-center gap-2 transition"
+      >
+        <FileText className="w-4 h-4" /> Get Quotation (PDF)
+      </Link>
     </div>
   );
 }

@@ -2,7 +2,7 @@
 
 import Image from 'next/image';
 import Link from 'next/link';
-import { Trash2, MessageCircle, ArrowRight } from 'lucide-react';
+import { Trash2, MessageCircle, ArrowRight, FileText } from 'lucide-react';
 import { useStore } from '@/store/useStore';
 import { formatLkr, buildWhatsAppOrderUrl, calcOrderTotals } from '@/data/catalog';
 
@@ -89,7 +89,13 @@ export default function CartPage() {
                 href="/checkout"
                 className="w-full py-3 rounded-xl bg-[#D71920] hover:bg-[#B01218] text-white font-semibold text-sm flex items-center justify-center gap-2"
               >
-                Proceed to Checkout UI <ArrowRight className="w-4 h-4" />
+                Proceed to Checkout <ArrowRight className="w-4 h-4" />
+              </Link>
+              <Link
+                href="/quotation"
+                className="w-full py-3 rounded-xl border border-white/25 hover:bg-white/10 text-white font-semibold text-sm flex items-center justify-center gap-2"
+              >
+                <FileText className="w-4 h-4" /> Get Quotation (PDF)
               </Link>
             </div>
           </div>

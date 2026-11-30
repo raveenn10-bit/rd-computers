@@ -59,6 +59,7 @@ export function Header() {
               <Phone className="w-3.5 h-3.5 text-[#D71920]" /> {BUSINESS_INFO.telephone}
             </a>
             <span className="flex items-center gap-1"><Clock className="w-3.5 h-3.5 text-[#D71920]" /> Open {BUSINESS_INFO.openingHours}</span>
+            <Link href="/quotation" className="hover:text-white font-semibold text-[#FFB800]">Get a Quote</Link>
             <Link href="/warranty" className="hover:text-white">Warranty</Link>
             <Link href="/contact" className="hover:text-white">Minuwangoda Store</Link>
           </div>
