@@ -3,7 +3,7 @@
 import Link from 'next/link';
 import { useState } from 'react';
 import { ShoppingCart, Heart, MessageCircle, FileText } from 'lucide-react';
-import { Product } from '@/data/catalog';
+import { Product, canOrderOnline } from '@/data/catalog';
 import { useStore } from '@/store/useStore';
 
 export function ProductDetailActions({ product, waUrl }: { product: Product; waUrl: string }) {
@@ -23,7 +23,17 @@ export function ProductDetailActions({ product, waUrl }: { product: Product; waU
           <MessageCircle className="w-4 h-4" /> Call / WhatsApp for Price
         </a>
       )}
-      <div className={`items-center gap-3 ${product.priceLkr === null ? 'hidden' : 'flex'}`}>
+      {product.stockStatus === 'Pre-Order' && (
+        <p className="rounded-lg bg-sky-50 border border-sky-100 text-sky-800 text-xs px-3 py-2">
+          <strong>Pre-Order:</strong> not on the shelf right now — we can arrange it within 1 day.
+        </p>
+      )}
+      {product.stockStatus === 'Out of Stock' && (
+        <p className="rounded-lg bg-gray-100 border border-gray-200 text-gray-600 text-xs px-3 py-2">
+          <strong>Out of stock.</strong> Message us on WhatsApp and we&apos;ll tell you when it&apos;s back or suggest an alternative.
+        </p>
+      )}
+      <div className={`items-center gap-3 ${canOrderOnline(product) ? 'flex' : 'hidden'}`}>
         <div className="flex items-center border border-gray-300 rounded-lg h-11">
           <button type="button" onClick={() => setQty(Math.max(1, qty - 1))} className="px-3 text-lg">-</button>
           <span className="px-3 font-semibold text-sm">{qty}</span>
@@ -34,7 +44,7 @@ export function ProductDetailActions({ product, waUrl }: { product: Product; waU
           onClick={() => addToCart(product, qty)}
           className="flex-1 h-11 rounded-lg bg-[#101114] hover:bg-[#D71920] text-white font-semibold text-sm flex items-center justify-center gap-2 transition"
         >
-          <ShoppingCart className="w-4 h-4" /> Add to Cart
+          <ShoppingCart className="w-4 h-4" /> {product.stockStatus === 'Pre-Order' ? 'Pre-Order Now' : 'Add to Cart'}
         </button>
         <button
           type="button"

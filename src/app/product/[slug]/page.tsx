@@ -2,7 +2,8 @@ import Image from 'next/image';
 import Link from 'next/link';
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
-import { PRODUCTS, BUSINESS_INFO, formatLkr, buildWhatsAppOrderUrl, priceLabel } from '@/data/catalog';
+import { PRODUCTS, BUSINESS_INFO, formatLkr, buildWhatsAppOrderUrl, priceLabel, STOCK_META } from '@/data/catalog';
+import { StockBadge } from '@/components/StockBadge';
 import { ProductDetailActions } from '@/components/ProductDetailActions';
 
 export function generateStaticParams() {
@@ -40,7 +41,7 @@ export default async function ProductDetailPage({ params }: { params: Promise<{ 
         '@type': 'Offer',
         priceCurrency: 'LKR',
         price: product.priceLkr,
-        availability: 'https://schema.org/InStock',
+        availability: STOCK_META[product.stockStatus].schema,
         itemCondition: product.condition === 'Used' ? 'https://schema.org/UsedCondition' : 'https://schema.org/NewCondition',
         seller: { '@type': 'Organization', name: BUSINESS_INFO.brand },
       },
@@ -87,6 +88,7 @@ export default async function ProductDetailPage({ params }: { params: Promise<{ 
 
           <div className="mt-5 flex items-baseline gap-3">
             <span className={`font-heading font-bold text-[#D71920] ${product.priceLkr === null ? 'text-2xl' : 'text-3xl'}`}>{priceLabel(product)}</span>
+              <StockBadge status={product.stockStatus} withNote className="text-xs" />
             {product.originalPriceLkr && (
               <span className="text-base text-gray-400 line-through">{formatLkr(product.originalPriceLkr)}</span>
             )}
@@ -113,6 +115,10 @@ export default async function ProductDetailPage({ params }: { params: Promise<{ 
                   <dd className="col-span-2 text-[#101114]">{v}</dd>
                 </div>
               ))}
+              <div className="grid grid-cols-3 px-4 py-2.5 gap-4">
+                <dt className="font-medium text-gray-500">Availability</dt>
+                <dd className="col-span-2"><StockBadge status={product.stockStatus} withNote /></dd>
+              </div>
               <div className="grid grid-cols-3 px-4 py-2.5 gap-4">
                 <dt className="font-medium text-gray-500">Warranty</dt>
                 <dd className="col-span-2 text-[#101114] font-medium">{product.warranty ?? 'Please ask us on WhatsApp'}</dd>

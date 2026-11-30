@@ -5,6 +5,7 @@ import Link from 'next/link';
 import { Heart, Eye, ShoppingCart, MessageCircle, ArrowLeftRight } from 'lucide-react';
 import { Product, formatLkr, buildWhatsAppOrderUrl, priceLabel } from '@/data/catalog';
 import { useStore } from '@/store/useStore';
+import { StockBadge } from '@/components/StockBadge';
 
 interface ProductCardProps {
   product: Product;
@@ -87,9 +88,7 @@ export function ProductCard({ product, onQuickView }: ProductCardProps) {
               {product.brand}
               {product.condition === 'Used' && <span className="ml-1.5 px-1.5 py-px rounded bg-amber-100 text-amber-700 normal-case tracking-normal">Used</span>}
             </span>
-            <span className={product.stockStatus === 'In Stock' ? 'text-emerald-600 font-semibold' : 'text-amber-600 font-semibold'}>
-              {product.stockStatus}
-            </span>
+            <StockBadge status={product.stockStatus} />
           </div>
           <Link href={`/product/${product.slug}`} className="font-heading font-bold text-sm text-[#101114] hover:text-[#D71920] line-clamp-2">
             {product.name}
@@ -109,7 +108,16 @@ export function ProductCard({ product, onQuickView }: ProductCardProps) {
             )}
           </div>
           <div className="grid grid-cols-5 gap-1.5">
-            {product.priceLkr === null ? (
+            {product.priceLkr !== null && product.stockStatus === 'Out of Stock' ? (
+              <a
+                href={waUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="col-span-4 py-2 px-2.5 rounded-lg bg-gray-200 text-gray-600 text-xs font-semibold flex items-center justify-center gap-1.5 hover:bg-gray-300 transition"
+              >
+                Out of Stock · Ask
+              </a>
+            ) : product.priceLkr === null ? (
               <a
                 href={waUrl}
                 target="_blank"
@@ -124,7 +132,7 @@ export function ProductCard({ product, onQuickView }: ProductCardProps) {
                 onClick={() => addToCart(product, 1)}
                 className="col-span-4 py-2 px-2.5 rounded-lg bg-[#101114] hover:bg-[#D71920] text-white text-xs font-semibold flex items-center justify-center gap-1.5 transition"
               >
-                <ShoppingCart className="w-3.5 h-3.5" /> Add to Cart
+                <ShoppingCart className="w-3.5 h-3.5" /> {product.stockStatus === 'Pre-Order' ? 'Pre-Order' : 'Add to Cart'}
               </button>
             )}
             <a

@@ -1,0 +1,4 @@
+{
+  "_readme": "Set a product's availability by slug: \"in-stock\", \"out-of-stock\" or \"pre-order\" (pre-order = can be arranged within 1 day). Products not listed: live-site items default to in-stock, others show 'Ask for Availability'.",
+  "items": {}
+}

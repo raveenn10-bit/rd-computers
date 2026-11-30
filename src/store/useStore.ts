@@ -36,7 +36,7 @@ export const useStore = create<StoreState>()(
       user: null,
 
       addToCart: (product, qty = 1) => {
-        if (product.priceLkr === null) return;
+        if (product.priceLkr === null || product.stockStatus === 'Out of Stock') return;
         const existing = get().cart.find((c) => c.product.id === product.id);
         if (existing) {
           set({

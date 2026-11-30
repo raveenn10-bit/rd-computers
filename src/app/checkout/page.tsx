@@ -20,7 +20,7 @@ export default function CheckoutPage() {
   const waUrl = buildWhatsAppOrderUrl(
     `Hello RD Computers, Order Request (Checkout UI):\n` +
       `Customer: ${name || 'Customer'}\nPhone: ${phone || 'N/A'}\nMethod: ${deliveryMethod}\nPayment: ${paymentLabel}\nAddress: ${address || 'Minuwangoda Pickup'}\n\nItems:\n` +
-      cart.map((c) => `• ${c.product.name} x${c.quantity} (${formatLkr((c.product.priceLkr ?? 0) * c.quantity)})`).join('\n') +
+      cart.map((c) => `• ${c.product.name}${c.product.stockStatus === 'Pre-Order' ? ' [PRE-ORDER]' : ''} x${c.quantity} (${formatLkr((c.product.priceLkr ?? 0) * c.quantity)})`).join('\n') +
       `\n\nSubtotal: ${formatLkr(subtotal)}\nOnline Order Fee (3%): ${formatLkr(onlineFee)}\nEstimated Total: ${formatLkr(total)}`
   );
 
@@ -96,7 +96,10 @@ export default function CheckoutPage() {
           <div className="space-y-2 text-xs border-y border-gray-800 py-3">
             {cart.map((c) => (
               <div key={c.product.id} className="flex justify-between gap-2">
-                <span className="text-gray-300">{c.product.name} × {c.quantity}</span>
+                <span className="text-gray-300">
+                  {c.product.name} × {c.quantity}
+                  {c.product.stockStatus === 'Pre-Order' && <span className="ml-1.5 text-sky-300 text-[11px] font-semibold">Pre-Order · within 1 day</span>}
+                </span>
                 <span className="font-semibold">{formatLkr((c.product.priceLkr ?? 0) * c.quantity)}</span>
               </div>
             ))}

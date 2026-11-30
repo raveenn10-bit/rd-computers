@@ -1,6 +1,26 @@
 import productsData from '../../data/products.json';
 import categoriesData from '../../data/categories.json';
 import brandsData from '../../data/brands.json';
+import stockData from '../../data/stock-status.json';
+
+export type StockStatus = 'In Stock' | 'Pre-Order' | 'Out of Stock' | 'Ask for Availability';
+
+/** Display + schema metadata for each availability state. */
+export const STOCK_META: Record<StockStatus, { label: string; note?: string; tone: string; dot: string; schema: string }> = {
+  'In Stock': { label: 'In Stock', tone: 'text-emerald-600', dot: 'bg-emerald-500', schema: 'https://schema.org/InStock' },
+  'Pre-Order': { label: 'Pre-Order', note: 'Arranged within 1 day', tone: 'text-sky-600', dot: 'bg-sky-500', schema: 'https://schema.org/PreOrder' },
+  'Out of Stock': { label: 'Out of Stock', tone: 'text-gray-500', dot: 'bg-gray-400', schema: 'https://schema.org/OutOfStock' },
+  'Ask for Availability': { label: 'Ask for Availability', tone: 'text-amber-600', dot: 'bg-amber-500', schema: 'https://schema.org/LimitedAvailability' },
+};
+
+const STOCK_CODES: Record<string, StockStatus> = { 'in-stock': 'In Stock', 'pre-order': 'Pre-Order', 'out-of-stock': 'Out of Stock' };
+
+/** data/stock-status.json overrides; otherwise live-site items are in stock and the rest are "ask". */
+function resolveStock(slug: string, liveInStock: boolean | null): StockStatus {
+  const code = (stockData.items as Record<string, string>)[slug];
+  if (code && STOCK_CODES[code]) return STOCK_CODES[code];
+  return liveInStock ? 'In Stock' : 'Ask for Availability';
+}
 
 export interface Product {
   id: string;
@@ -15,7 +35,7 @@ export interface Product {
   priceLkr: number | null;
   originalPriceLkr?: number;
   discountPercent?: number;
-  stockStatus: 'In Stock' | 'Ask for Availability';
+  stockStatus: StockStatus;
   isChristmasOffer?: boolean;
   condition?: 'Brand New' | 'Used';
   /** Null when the live site does not state a warranty. */
@@ -280,7 +300,7 @@ export const PRODUCTS: Product[] = productsData.map((p) => {
     priceLkr: p.salePriceLkr,
     originalPriceLkr: p.regularPriceLkr && p.salePriceLkr && p.regularPriceLkr > p.salePriceLkr ? p.regularPriceLkr : undefined,
     discountPercent: p.discountPercent > 0 ? p.discountPercent : undefined,
-    stockStatus: p.inStock ? 'In Stock' : 'Ask for Availability',
+    stockStatus: resolveStock(p.slug, p.inStock),
     isChristmasOffer: p.categories.includes('laptops') && !!p.regularPriceLkr && !!p.salePriceLkr && p.regularPriceLkr > p.salePriceLkr,
     condition: (p.condition ?? undefined) as Product['condition'],
     warranty: p.warranty,
@@ -319,6 +339,9 @@ export const TOP_LEVEL_CATEGORIES: Category[] = [
 
 /** Products currently on sale (regular price above selling price). */
 export const isOnSale = (p: Product) => p.priceLkr !== null && !!p.originalPriceLkr && p.originalPriceLkr > p.priceLkr;
+
+/** Can be added to the cart / ordered online (has a price and is not out of stock). */
+export const canOrderOnline = (p: Pick<Product, 'priceLkr' | 'stockStatus'>) => p.priceLkr !== null && p.stockStatus !== 'Out of Stock';
 
 /** Price label used everywhere a price is shown. */
 export const priceLabel = (p: Pick<Product, 'priceLkr'>) => (p.priceLkr === null ? 'Call / WhatsApp for Price' : formatLkr(p.priceLkr));

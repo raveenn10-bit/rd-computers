@@ -3,7 +3,8 @@
 import Image from 'next/image';
 import Link from 'next/link';
 import { X, ShoppingCart, MessageCircle, ShieldCheck, Check } from 'lucide-react';
-import { Product, formatLkr, buildWhatsAppOrderUrl, priceLabel } from '@/data/catalog';
+import { Product, formatLkr, buildWhatsAppOrderUrl, priceLabel, canOrderOnline } from '@/data/catalog';
+import { StockBadge } from '@/components/StockBadge';
 import { useStore } from '@/store/useStore';
 
 interface QuickViewModalProps {
@@ -67,6 +68,7 @@ export function QuickViewModal({ product, onClose }: QuickViewModalProps) {
             <div className="mt-4 p-2.5 rounded-lg bg-[#F4F5F7] text-xs flex items-center gap-2 text-gray-700">
               <ShieldCheck className="w-4 h-4 text-[#D71920] shrink-0" />
               <span>{product.warranty ?? 'Warranty: ask us'}</span>
+                <StockBadge status={product.stockStatus} withNote />
             </div>
           </div>
 
@@ -74,14 +76,15 @@ export function QuickViewModal({ product, onClose }: QuickViewModalProps) {
             <div className="flex gap-2">
               <button
                 type="button"
-                disabled={product.priceLkr === null}
+                disabled={!canOrderOnline(product)}
                 onClick={() => {
                   addToCart(product, 1);
                   onClose();
                 }}
                 className="flex-1 py-2.5 px-4 rounded-lg bg-[#101114] hover:bg-[#D71920] text-white text-sm font-semibold flex items-center justify-center gap-2 transition"
               >
-                <ShoppingCart className="w-4 h-4" /> Add to Cart
+                <ShoppingCart className="w-4 h-4" />{' '}
+                {product.stockStatus === 'Out of Stock' ? 'Out of Stock' : product.stockStatus === 'Pre-Order' ? 'Pre-Order' : 'Add to Cart'}
               </button>
               <a
                 href={waUrl}

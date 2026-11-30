@@ -20,6 +20,12 @@ import {
   readStashedQuoteItems,
 } from '@/lib/quotation';
 
+/** Warranty + pre-order note shown under an item on the quotation. */
+function itemNote(p: { warranty: string | null; stockStatus: string }) {
+  const parts = [p.warranty ? `Warranty: ${p.warranty}` : '', p.stockStatus === 'Pre-Order' ? 'Pre-Order — arranged within 1 day' : ''].filter(Boolean);
+  return parts.length ? parts.join(' • ') : undefined;
+}
+
 const EMPTY_CUSTOMER: QuoteCustomer = { name: '', phone: '', email: '', company: '', notes: '' };
 
 export function QuotationBuilder() {
@@ -41,13 +47,13 @@ export function QuotationBuilder() {
     let seed: QuoteItem[] = [];
     if (slug) {
       const p = PRODUCTS.find((x) => x.slug === slug);
-      if (p) seed = [{ name: p.name, description: p.warranty ? `Warranty: ${p.warranty}` : undefined, qty: Number(params.get('qty')) || 1, unitPriceLkr: p.priceLkr }];
+      if (p) seed = [{ name: p.name, description: itemNote(p), qty: Number(params.get('qty')) || 1, unitPriceLkr: p.priceLkr }];
     } else if (source === 'builder') {
       seed = readStashedQuoteItems() ?? [];
     } else {
       seed = cart.map((c) => ({
         name: c.product.name,
-        description: c.product.warranty ? `Warranty: ${c.product.warranty}` : undefined,
+        description: itemNote(c.product),
         qty: c.quantity,
         unitPriceLkr: c.product.priceLkr,
       }));
@@ -67,7 +73,7 @@ export function QuotationBuilder() {
   const addProduct = () => {
     const p = PRODUCTS.find((x) => x.slug === addSlug);
     if (!p) return;
-    setItems((list) => [...list, { name: p.name, description: p.warranty ? `Warranty: ${p.warranty}` : undefined, qty: 1, unitPriceLkr: p.priceLkr }]);
+    setItems((list) => [...list, { name: p.name, description: itemNote(p), qty: 1, unitPriceLkr: p.priceLkr }]);
     setAddSlug('');
   };
 

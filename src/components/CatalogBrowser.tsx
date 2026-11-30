@@ -14,6 +14,7 @@ import {
   isOnSale,
   type Category,
   type Product,
+  type StockStatus,
 } from '@/data/catalog';
 import { ProductCard } from '@/components/ProductCard';
 import { QuickViewModal } from '@/components/QuickViewModal';
@@ -56,7 +57,7 @@ export function CatalogBrowser({
 }: CatalogBrowserProps) {
   const [selectedCategory, setSelectedCategory] = useState(initialCategory);
   const [selectedBrands, setSelectedBrands] = useState<string[]>([]);
-  const [inStockOnly, setInStockOnly] = useState(false);
+  const [availability, setAvailability] = useState<'all' | StockStatus>('all');
   const [condition, setCondition] = useState<'all' | 'Brand New' | 'Used'>('all');
   const [sortBy, setSortBy] = useState<SortKey>('featured');
   const [searchText, setSearchText] = useState(initialQuery);
@@ -93,16 +94,19 @@ export function CatalogBrowser({
   const filtered = useMemo(() => {
     let list = scoped.filter((p) => (p.priceLkr === null ? maxPrice >= priceCeiling : p.priceLkr <= maxPrice));
     if (selectedBrands.length) list = list.filter((p) => selectedBrands.includes(p.brand));
-    if (inStockOnly) list = list.filter((p) => p.stockStatus === 'In Stock');
+    if (availability !== 'all') list = list.filter((p) => p.stockStatus === availability);
     if (condition !== 'all') list = list.filter((p) => p.condition === condition);
     const priced = (p: Product, empty: number) => p.priceLkr ?? empty;
     if (sortBy === 'price-asc') list.sort((a, b) => priced(a, Infinity) - priced(b, Infinity));
     else if (sortBy === 'price-desc') list.sort((a, b) => priced(b, -1) - priced(a, -1));
-    else if (sortBy === 'featured') list.sort((a, b) => Number(b.priceLkr !== null) - Number(a.priceLkr !== null));
+    else if (sortBy === 'featured') {
+      const rank = (p: Product) => (p.stockStatus === 'Out of Stock' ? 2 : p.priceLkr === null ? 1 : 0);
+      list.sort((a, b) => rank(a) - rank(b));
+    }
     else if (sortBy === 'discount') list.sort((a, b) => (b.discountPercent ?? 0) - (a.discountPercent ?? 0));
     else if (sortBy === 'name') list.sort((a, b) => a.name.localeCompare(b.name));
     return list;
-  }, [scoped, maxPrice, selectedBrands, inStockOnly, condition, sortBy, priceCeiling]);
+  }, [scoped, maxPrice, selectedBrands, availability, condition, sortBy, priceCeiling]);
 
   const currentCat = selectedCategory !== 'all' ? CATEGORIES.find((c) => c.slug === selectedCategory) : undefined;
   const subcategories = currentCat ? getSubcategories(currentCat.slug) : [];
@@ -117,10 +121,10 @@ export function CatalogBrowser({
     return CATEGORIES.filter((c) => [c.name, ...c.aliases].some((n) => n.toLowerCase().includes(q))).slice(0, 8);
   }, [searchText, currentCat]);
 
-  const activeFilterCount = selectedBrands.length + (inStockOnly ? 1 : 0) + (maxPrice < priceCeiling ? 1 : 0) + (condition !== 'all' ? 1 : 0);
+  const activeFilterCount = selectedBrands.length + (availability !== 'all' ? 1 : 0) + (maxPrice < priceCeiling ? 1 : 0) + (condition !== 'all' ? 1 : 0);
   const resetFilters = () => {
     setSelectedBrands([]);
-    setInStockOnly(false);
+    setAvailability('all');
     setMaxPrice(priceCeiling);
     setCondition('all');
   };
@@ -288,10 +292,27 @@ export function CatalogBrowser({
             />
           </div>
 
-          <label className="flex items-center gap-2 text-xs font-semibold text-gray-600 cursor-pointer">
-            <input type="checkbox" checked={inStockOnly} onChange={(e) => setInStockOnly(e.target.checked)} className="w-3.5 h-3.5 accent-[#D71920]" />
-            In stock only (price listed)
-          </label>
+          <fieldset>
+            <legend className="block text-xs font-semibold text-gray-600 mb-1.5">Availability</legend>
+            <div className="flex flex-wrap gap-1.5">
+              {(['all', 'In Stock', 'Pre-Order', 'Out of Stock', 'Ask for Availability'] as const).map((st) => {
+                const n = st === 'all' ? scoped.length : scoped.filter((p) => p.stockStatus === st).length;
+                if (st !== 'all' && n === 0) return null;
+                return (
+                  <button
+                    key={st}
+                    type="button"
+                    onClick={() => setAvailability(st)}
+                    aria-pressed={availability === st}
+                    className={`px-2.5 py-1.5 rounded-full text-[11px] font-semibold border transition ${availability === st ? 'bg-[#101114] text-white border-[#101114]' : 'bg-white border-gray-200 text-gray-600 hover:border-gray-400'}`}
+                  >
+                    {st === 'all' ? 'All' : st} <span className="opacity-60">{n}</span>
+                  </button>
+                );
+              })}
+            </div>
+            {availability === 'Pre-Order' && <p className="mt-1.5 text-[11px] text-sky-700">Pre-order items can be arranged within 1 day.</p>}
+          </fieldset>
           <fieldset>
             <legend className="block text-xs font-semibold text-gray-600 mb-1.5">Condition</legend>
             <div className="flex gap-2">
