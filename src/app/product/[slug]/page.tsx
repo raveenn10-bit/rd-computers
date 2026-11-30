@@ -1,4 +1,4 @@
-import Image from 'next/image';
+import { ProductGallery } from '@/components/ProductGallery';
 import Link from 'next/link';
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
@@ -64,20 +64,7 @@ export default async function ProductDetailPage({ params }: { params: Promise<{ 
       </div>
 
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-10">
-        <div>
-          <div className="bg-white border border-gray-200 rounded-2xl p-6 relative aspect-square">
-            <Image src={product.image} alt={product.name} fill sizes="(max-width: 1024px) 100vw, 50vw" className="object-contain p-6" priority />
-          </div>
-          {product.gallery.length > 1 && (
-            <div className="mt-3 grid grid-cols-4 sm:grid-cols-6 gap-2">
-              {product.gallery.map((src, i) => (
-                <a key={src} href={src} target="_blank" rel="noopener noreferrer" className="relative aspect-square rounded-lg border border-gray-200 bg-white hover:border-[#D71920]">
-                  <Image src={src} alt={`${product.name} image ${i + 1}`} fill sizes="96px" className="object-contain p-1.5" />
-                </a>
-              ))}
-            </div>
-          )}
-        </div>
+        <ProductGallery images={product.gallery.length ? product.gallery : [product.image]} alt={product.name} />
 
         <div>
           <span className="text-xs font-bold uppercase tracking-wider text-[#D71920]">
