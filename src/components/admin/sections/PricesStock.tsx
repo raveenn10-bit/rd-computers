@@ -18,6 +18,7 @@ export function PricesStock({ ctx }: { ctx: AdminCtx }) {
   const rows = useMemo(() => {
     const needle = q.trim().toLowerCase();
     return ctx.catalog.filter((p) => {
+      if (draft.edits[p.slug]?.deleted) return false;
       if (needle && !`${p.name} ${p.brand}`.toLowerCase().includes(needle)) return false;
       if (cat) {
         let c: string | null = p.category;
@@ -27,7 +28,7 @@ export function PricesStock({ ctx }: { ctx: AdminCtx }) {
       }
       return true;
     });
-  }, [ctx.catalog, ctx.categories, q, cat]);
+  }, [ctx.catalog, ctx.categories, q, cat, draft.edits]);
 
   const value = useCallback(<K extends keyof ProductEdit>(slug: string, key: K, fallback: ProductEdit[K]): ProductEdit[K] => {
     const added = draft.added.find((a) => a.slug === slug);

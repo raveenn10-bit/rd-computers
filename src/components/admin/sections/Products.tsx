@@ -16,14 +16,16 @@ const slugify = (s: string) => s.toLowerCase().replace(/[^a-z0-9]+/g, '-').repla
 /** Add new products, or edit details of existing ones (name, photos, specs, warranty, category). */
 export function ProductsSection({ ctx }: { ctx: AdminCtx }) {
   const { draft, setDraft, dirty, reset } = useDraft<ProductsFile>(ctx.files.products);
-  const [q, setQ] = useState('');
-  const [editing, setEditing] = useState<Form | null>(null);
-  const [isNew, setIsNew] = useState(false);
+  const startsNew = ctx.search === '__new__';
+  const [q, setQ] = useState(startsNew ? '' : ctx.search);
+  const [showDeleted, setShowDeleted] = useState(false);
+  const blankForm = (): Form => ({ slug: '', name: '', brand: '', category: ctx.categories.find((c) => c.parent)?.slug ?? 'cables-adapters', price: '', oldPrice: '', stock: 'in-stock', warranty: '', keySpecs: '', highlights: '', images: [], hidden: false });
+  const [editing, setEditing] = useState<Form | null>(startsNew ? blankForm() : null);
+  const [isNew, setIsNew] = useState(startsNew);
   const [saving, setSaving] = useState(false);
   const [uploading, setUploading] = useState(false);
   const [previews, setPreviews] = useState<Record<string, string>>({});
 
-  const leafCats = ctx.categories.filter((c) => c.parent);
   const catName = (slug: string) => ctx.categories.find((c) => c.slug === slug)?.name ?? slug;
 
   // Catalogue + products added in this session (not yet in the deployed catalogue)
@@ -33,8 +35,10 @@ export function ProductsSection({ ctx }: { ctx: AdminCtx }) {
       .map((a) => ({ slug: a.slug, name: a.name, brand: a.brand, category: a.category, price: a.price, oldPrice: a.oldPrice ?? null, stock: 'Ask for Availability',
         image: a.images[0] ?? '', images: a.images, warranty: a.warranty ?? null, keySpecs: a.keySpecs ?? [], highlights: a.highlights ?? [], added: true }));
     const n = q.trim().toLowerCase();
-    return [...extra, ...ctx.catalog].filter((p) => !n || `${p.name} ${p.brand}`.toLowerCase().includes(n));
-  }, [ctx.catalog, draft.added, q]);
+    return [...extra, ...ctx.catalog]
+      .filter((p) => Boolean(draft.edits[p.slug]?.deleted) === showDeleted)
+      .filter((p) => !n || `${p.name} ${p.brand}`.toLowerCase().includes(n));
+  }, [ctx.catalog, draft.added, draft.edits, q, showDeleted]);
 
   const open = (p: CatalogItem) => {
     const a = draft.added.find((x) => x.slug === p.slug);
@@ -58,7 +62,7 @@ export function ProductsSection({ ctx }: { ctx: AdminCtx }) {
 
   const startNew = () => {
     setIsNew(true);
-    setEditing({ slug: '', name: '', brand: '', category: leafCats[0]?.slug ?? 'cables-adapters', price: '', oldPrice: '', stock: 'in-stock', warranty: '', keySpecs: '', highlights: '', images: [], hidden: false });
+    setEditing(blankForm());
   };
 
   const apply = () => {
@@ -95,11 +99,22 @@ export function ProductsSection({ ctx }: { ctx: AdminCtx }) {
     ctx.notify('Product updated — press “Save & publish” to put it on the website.');
   };
 
-  const removeAdded = (slug: string) => {
-    if (!confirm('Delete this product? This cannot be undone after you publish.')) return;
-    setDraft((d) => ({ ...d, added: d.added.filter((a) => a.slug !== slug) }));
+  const removeProduct = (slug: string) => {
+    if (!confirm('Delete this product from the website?')) return;
+    setDraft((d) => {
+      const n = structuredClone(d);
+      if (n.added.some((a) => a.slug === slug)) n.added = n.added.filter((a) => a.slug !== slug);
+      else n.edits[slug] = { ...(n.edits[slug] ?? {}), deleted: true };
+      return n;
+    });
     setEditing(null);
+    ctx.notify('Deleted — press “Save & publish” to remove it from the website.');
   };
+  const restore = (slug: string) => setDraft((d) => {
+    const n = structuredClone(d);
+    if (n.edits[slug]) delete n.edits[slug].deleted;
+    return n;
+  });
 
   const onPhoto = async (files: FileList | null) => {
     if (!files?.length || !editing) return;
@@ -190,8 +205,8 @@ export function ProductsSection({ ctx }: { ctx: AdminCtx }) {
           <div className="flex flex-wrap gap-3 pt-2">
             <button type="button" onClick={apply} className="h-11 px-5 rounded-lg bg-[#101114] text-white text-sm font-bold">{isNew ? 'Add product' : 'Done'}</button>
             <button type="button" onClick={() => setEditing(null)} className="h-11 px-5 rounded-lg border border-gray-300 text-sm font-semibold">Cancel</button>
-            {!isNew && draft.added.some((a) => a.slug === f.slug) && (
-              <button type="button" onClick={() => removeAdded(f.slug)} className="h-11 px-5 rounded-lg text-sm font-semibold text-red-600 hover:bg-red-50">Delete product</button>
+            {!isNew && (
+              <button type="button" onClick={() => removeProduct(f.slug)} className="h-11 px-5 rounded-lg text-sm font-semibold text-red-600 hover:bg-red-50">Delete product</button>
             )}
           </div>
         </Card>
@@ -207,13 +222,17 @@ export function ProductsSection({ ctx }: { ctx: AdminCtx }) {
         <input className={inputCls} placeholder="Search products…" value={q} onChange={(e) => setQ(e.target.value)} aria-label="Search products" />
         <button type="button" onClick={startNew} className="h-11 px-5 shrink-0 rounded-lg bg-[#D71920] text-white text-sm font-bold">+ Add new product</button>
       </div>
+      <div className="mb-4 flex gap-2 text-sm">
+        <button type="button" onClick={() => setShowDeleted(false)} className={`h-9 px-3 rounded-full font-semibold ${!showDeleted ? 'bg-[#101114] text-white' : 'bg-white border border-gray-200'}`}>All products</button>
+        <button type="button" onClick={() => setShowDeleted(true)} className={`h-9 px-3 rounded-full font-semibold ${showDeleted ? 'bg-[#101114] text-white' : 'bg-white border border-gray-200'}`}>Deleted ({Object.values(draft.edits).filter((e) => e.deleted).length})</button>
+      </div>
       <ul className="grid sm:grid-cols-2 gap-3">
         {list.map((p) => {
           const e = draft.added.find((a) => a.slug === p.slug) ?? draft.edits[p.slug];
           const img = e?.images?.[0] ?? p.image;
           return (
             <li key={p.slug}>
-              <button type="button" onClick={() => open(p)} className="w-full flex gap-3 items-center text-left rounded-xl border border-gray-200 bg-white p-3 hover:border-[#D71920]">
+              <button type="button" onClick={() => (showDeleted ? restore(p.slug) : open(p))} title={showDeleted ? 'Tap to restore' : 'Tap to edit'} className="w-full flex gap-3 items-center text-left rounded-xl border border-gray-200 bg-white p-3 hover:border-[#D71920]">
                 <span className="relative w-14 h-14 shrink-0 rounded-lg bg-gray-50 overflow-hidden">
                   {img && (img.startsWith('/images/uploads/') ? (
                     // eslint-disable-next-line @next/next/no-img-element
@@ -224,7 +243,7 @@ export function ProductsSection({ ctx }: { ctx: AdminCtx }) {
                 </span>
                 <span className="min-w-0">
                   <span className="block text-sm font-semibold leading-snug line-clamp-2">{e?.name ?? p.name}</span>
-                  <span className="block text-xs text-gray-500">{catName(e?.category ?? p.category)}{p.added && ' · added by you'}{e?.hidden && ' · hidden'}</span>
+                  <span className="block text-xs text-gray-500">{catName(e?.category ?? p.category)}{p.added && ' · added by you'}{e?.hidden && ' · hidden'}{showDeleted && ' · tap to restore'}</span>
                 </span>
               </button>
             </li>

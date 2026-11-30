@@ -10,6 +10,8 @@ export interface ProductEdit {
   oldPrice?: number | null;
   stock?: StockCode;
   hidden?: boolean;
+  /** Removed from the website and from the admin list (can be restored from "Deleted"). */
+  deleted?: boolean;
   warranty?: string | null;
   keySpecs?: string[];
   highlights?: string[];
@@ -39,6 +41,8 @@ export interface CategoriesFile {
   _readme?: string;
   hidden: string[];
   renamed: Record<string, string>;
+  /** Categories created in the admin panel. */
+  added?: { slug: string; name: string; parent: string | null }[];
 }
 
 export interface SiteFile {

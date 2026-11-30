@@ -1,5 +1,5 @@
 import productsData from '../../data/products.json';
-import categoriesData from '../../data/categories.json';
+import categoriesBase from '../../data/categories.json';
 import brandsData from '../../data/brands.json';
 import stockData from '../../data/stock-status.json';
 import productsAdminFile from '../../data/admin/products.json';
@@ -9,6 +9,14 @@ import { SITE } from '@/data/site';
 
 const ADMIN_PRODUCTS = productsAdminFile as unknown as ProductsFile;
 const ADMIN_CATEGORIES = categoriesAdminFile as unknown as CategoriesFile;
+
+/** Catalogue categories + ones created in the admin panel. */
+const categoriesData = [
+  ...categoriesBase,
+  ...(ADMIN_CATEGORIES.added ?? [])
+    .filter((a) => a.slug && a.name && !categoriesBase.some((c) => c.slug === a.slug))
+    .map((a) => ({ slug: a.slug, name: a.name, parent: a.parent || null, aliases: [] as string[], alsoIn: [] as string[] })),
+] as Array<{ slug: string; name: string; parent: string | null; aliases: string[]; alsoIn: string[] }>;
 
 export type StockStatus = 'In Stock' | 'Pre-Order' | 'Out of Stock' | 'Ask for Availability';
 
@@ -411,7 +419,7 @@ const ADDED_PRODUCTS: Product[] = ADMIN_PRODUCTS.added
 
 /** Every product shown on the site: catalogue + admin-added, with admin edits applied and hidden ones removed. */
 export const PRODUCTS: Product[] = [...BASE_PRODUCTS.map(applyEdit), ...ADDED_PRODUCTS].filter(
-  (p) => !ADMIN_PRODUCTS.edits[p.slug]?.hidden && !ADMIN_PRODUCTS.added.find((a) => a.slug === p.slug)?.hidden,
+  (p) => !ADMIN_PRODUCTS.edits[p.slug]?.hidden && !ADMIN_PRODUCTS.edits[p.slug]?.deleted && !ADMIN_PRODUCTS.added.find((a) => a.slug === p.slug)?.hidden,
 );
 
 /** For the admin panel: every product including hidden ones. */
