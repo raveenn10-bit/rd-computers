@@ -38,7 +38,7 @@ export const MAIN_NAV: NavItem[] = [
     href: '/contact',
     items: [
       { label: 'Contact & Directions', href: '/contact', icon: 'MapPin', note: BUSINESS_INFO.openingHours },
-      { label: 'WhatsApp Us', href: BUSINESS_INFO.whatsapp, icon: 'MessageCircle', note: BUSINESS_INFO.whatsappNumber, external: true },
+      { label: 'WhatsApp Us', href: BUSINESS_INFO.whatsapp, icon: 'whatsapp', note: BUSINESS_INFO.whatsappNumber, external: true },
     ],
   },
 ];

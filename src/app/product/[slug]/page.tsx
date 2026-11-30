@@ -6,6 +6,7 @@ import { PRODUCTS, BUSINESS_INFO, formatLkr, buildWhatsAppOrderUrl, priceLabel, 
 import { StockBadge } from '@/components/StockBadge';
 import { ProductDetailActions } from '@/components/ProductDetailActions';
 import { PaymentBadgesInline } from '@/components/PaymentLogos';
+import { BrandLogo } from '@/components/BrandLogo';
 
 export function generateStaticParams() {
   return PRODUCTS.map((p) => ({ slug: p.slug }));
@@ -68,8 +69,8 @@ export default async function ProductDetailPage({ params }: { params: Promise<{ 
         <ProductGallery images={product.gallery.length ? product.gallery : [product.image]} alt={product.name} />
 
         <div>
-          <span className="text-xs font-bold uppercase tracking-wider text-[#D71920]">
-            {[product.brand, product.condition].filter(Boolean).join(' • ')}
+          <span className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-[#D71920]">
+            {product.brand && <BrandLogo brand={product.brand} size={18} />}{product.condition && <span>{product.condition}</span>}
           </span>
           <h1 className="font-heading font-bold text-3xl text-[#101114] mt-1">{product.name}</h1>
           {product.keySpecs.length > 0 && (

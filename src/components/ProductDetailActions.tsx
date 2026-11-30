@@ -2,9 +2,10 @@
 
 import Link from 'next/link';
 import { useState } from 'react';
-import { ShoppingCart, Heart, MessageCircle, FileText } from 'lucide-react';
+import { ShoppingCart, Heart, FileText } from 'lucide-react';
 import { Product, canOrderOnline } from '@/data/catalog';
 import { useStore } from '@/store/useStore';
+import { SocialIcon } from '@/components/BrandLogo';
 
 export function ProductDetailActions({ product, waUrl }: { product: Product; waUrl: string }) {
   const { addToCart, toggleWishlist, wishlist } = useStore();
@@ -20,7 +21,7 @@ export function ProductDetailActions({ product, waUrl }: { product: Product; waU
           rel="noopener noreferrer"
           className="w-full h-12 rounded-lg bg-[#D71920] hover:bg-[#B01218] text-white font-semibold text-sm flex items-center justify-center gap-2 transition"
         >
-          <MessageCircle className="w-4 h-4" /> Call / WhatsApp for Price
+          <SocialIcon name="whatsapp" className="w-4 h-4" /> Call / WhatsApp for Price
         </a>
       )}
       {product.stockStatus === 'Pre-Order' && (
@@ -63,7 +64,7 @@ export function ProductDetailActions({ product, waUrl }: { product: Product; waU
         rel="noopener noreferrer"
         className={`${product.priceLkr === null ? 'hidden' : 'flex'} w-full h-11 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white font-semibold text-sm items-center justify-center gap-2 transition`}
       >
-        <MessageCircle className="w-4 h-4" /> Order / Enquire via WhatsApp
+        <SocialIcon name="whatsapp" className="w-4 h-4" /> Order / Enquire via WhatsApp
       </a>
       <Link
         href={`/services?tab=quotation&product=${product.slug}&qty=${qty}`}

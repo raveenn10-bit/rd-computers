@@ -2,9 +2,10 @@
 
 import Image from 'next/image';
 import Link from 'next/link';
-import { Trash2, MessageCircle, ArrowRight, FileText } from 'lucide-react';
+import { Trash2, ArrowRight, FileText } from 'lucide-react';
 import { useStore } from '@/store/useStore';
 import { formatLkr, buildWhatsAppOrderUrl, calcOrderTotals } from '@/data/catalog';
+import { SocialIcon } from '@/components/BrandLogo';
 
 export default function CartPage() {
   const { cart, updateQty, removeFromCart, clearCart } = useStore();
@@ -86,7 +87,7 @@ export default function CartPage() {
                 rel="noopener noreferrer"
                 className="w-full py-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-semibold text-sm flex items-center justify-center gap-2"
               >
-                <MessageCircle className="w-4 h-4" /> Order via WhatsApp
+                <SocialIcon name="whatsapp" className="w-4 h-4" /> Order via WhatsApp
               </a>
               <Link
                 href="/checkout"

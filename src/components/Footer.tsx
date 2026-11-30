@@ -3,9 +3,10 @@
 import Image from 'next/image';
 import Link from 'next/link';
 import { useState } from 'react';
-import { MapPin, Phone, Mail, Instagram, MessageCircle, Send, Clock } from 'lucide-react';
+import { MapPin, Phone, Mail, Send, Clock } from 'lucide-react';
 import { BUSINESS_INFO, TOP_LEVEL_CATEGORIES } from '@/data/catalog';
 import { PaymentLogos } from '@/components/PaymentLogos';
+import { SocialIcon } from '@/components/BrandLogo';
 
 export function Footer() {
   const [email, setEmail] = useState('');
@@ -102,7 +103,7 @@ export function Footer() {
               rel="noopener noreferrer"
               className="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg bg-emerald-600 text-white text-xs font-semibold hover:bg-emerald-700"
             >
-              <MessageCircle className="w-4 h-4" /> WhatsApp Us
+              <SocialIcon name="whatsapp" className="w-4 h-4" /> WhatsApp Us
             </a>
             <a
               href={BUSINESS_INFO.instagram}
@@ -110,7 +111,7 @@ export function Footer() {
               rel="noopener noreferrer"
               className="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg bg-[#181A20] border border-gray-700 text-white text-xs hover:border-[#D71920]"
             >
-              <Instagram className="w-4 h-4" /> {BUSINESS_INFO.instagramHandle}
+              <SocialIcon name="instagram" className="w-4 h-4" /> {BUSINESS_INFO.instagramHandle}
             </a>
           </div>
         </div>

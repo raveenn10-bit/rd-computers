@@ -2,10 +2,12 @@
 
 import Image from 'next/image';
 import Link from 'next/link';
-import { Heart, Eye, ShoppingCart, MessageCircle, ArrowLeftRight } from 'lucide-react';
+import { Heart, Eye, ShoppingCart, ArrowLeftRight } from 'lucide-react';
 import { Product, formatLkr, buildWhatsAppOrderUrl, priceLabel } from '@/data/catalog';
 import { useStore } from '@/store/useStore';
 import { StockBadge } from '@/components/StockBadge';
+import { SocialIcon } from '@/components/BrandLogo';
+import { BrandLogo } from '@/components/BrandLogo';
 
 interface ProductCardProps {
   product: Product;
@@ -85,7 +87,7 @@ export function ProductCard({ product, onQuickView }: ProductCardProps) {
         <div>
           <div className="flex items-center justify-between text-[11px] text-gray-500 mb-1">
             <span className="font-semibold uppercase tracking-wider">
-              {product.brand}
+              {product.brand && <BrandLogo brand={product.brand} size={12} className="align-middle" />}
               {product.condition === 'Used' && <span className="ml-1.5 px-1.5 py-px rounded bg-amber-100 text-amber-700 normal-case tracking-normal">Used</span>}
             </span>
             <StockBadge status={product.stockStatus} compact />
@@ -132,7 +134,7 @@ export function ProductCard({ product, onQuickView }: ProductCardProps) {
                 rel="noopener noreferrer"
                 className="col-span-4 py-2 px-2.5 rounded-lg bg-[#101114] hover:bg-[#D71920] text-white text-xs font-semibold flex items-center justify-center gap-1.5 transition"
               >
-                <MessageCircle className="w-3.5 h-3.5" /> Get Price
+                <SocialIcon name="whatsapp" className="w-3.5 h-3.5" /> Get Price
               </a>
             ) : (
               <button
@@ -150,7 +152,7 @@ export function ProductCard({ product, onQuickView }: ProductCardProps) {
               aria-label="WhatsApp enquiry"
               className="col-span-1 py-2 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white flex items-center justify-center transition"
             >
-              <MessageCircle className="w-4 h-4" />
+              <SocialIcon name="whatsapp" className="w-4 h-4" />
             </a>
           </div>
         </div>

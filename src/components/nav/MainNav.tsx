@@ -6,6 +6,7 @@ import { useEffect, useRef, useState } from 'react';
 import { ChevronDown } from 'lucide-react';
 import { MAIN_NAV, type NavItem, type NavLink } from '@/data/nav';
 import { CategoryIcon } from '@/components/CategoryIcon';
+import { SocialIcon } from '@/components/BrandLogo';
 
 /** True when a nav link points at the page/tab currently shown. */
 function useIsCurrent() {
@@ -29,7 +30,7 @@ function DropdownLink({ link, onNavigate, current }: { link: NavLink; onNavigate
   const inner = (
     <>
       <span className={`mt-0.5 grid place-items-center w-8 h-8 shrink-0 rounded-lg ${current ? 'bg-[#D71920] text-white' : 'bg-[#D71920]/10 text-[#D71920]'}`}>
-        <CategoryIcon name={link.icon} className="w-4 h-4" />
+        {link.icon === 'whatsapp' ? <SocialIcon name="whatsapp" className="w-4 h-4" /> : <CategoryIcon name={link.icon} className="w-4 h-4" />}
       </span>
       <span className="min-w-0">
         <span className={`block text-sm font-semibold ${current ? 'text-[#D71920]' : 'text-[#101114] group-hover/item:text-[#D71920]'}`}>{link.label}</span>
@@ -146,7 +147,7 @@ export function MobileMainNav({ onNavigate }: { onNavigate: () => void }) {
                 {item.items.map((l) => {
                   const cur = isCurrent(l.href, true);
                   const cls = `flex items-center gap-2.5 h-11 px-3 rounded-lg text-sm ${cur ? 'bg-red-50 text-[#D71920] font-semibold' : 'text-gray-700 hover:bg-gray-100'}`;
-                  const content = (<><CategoryIcon name={l.icon} className="w-4 h-4 text-[#D71920]" />{l.label}</>);
+                  const content = (<>{l.icon === 'whatsapp' ? <SocialIcon name="whatsapp" className="w-4 h-4 text-[#25D366]" /> : <CategoryIcon name={l.icon} className="w-4 h-4 text-[#D71920]" />}{l.label}</>);
                   return (
                     <li key={l.label}>
                       {l.external ? (

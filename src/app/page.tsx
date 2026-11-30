@@ -11,6 +11,7 @@ import { CustomPCBuilder } from '@/components/CustomPCBuilder';
 import { ChristmasScene3D } from '@/components/christmas/ChristmasScene3D';
 import { PromoVideoHero } from '@/components/PromoVideoHero';
 import { BRANDS, TOP_LEVEL_CATEGORIES, PRODUCTS, SERVICES, Product } from '@/data/catalog';
+import { BrandLogo } from '@/components/BrandLogo';
 
 const PROMO_BANNERS = [
   { title: 'Brand New Laptops', tag: 'ASUS • Dell • HP', sub: 'From Rs. 189,000', href: '/category/brand-new-laptops', img: '/images/promo-office-pcs.webp', dark: false },
@@ -74,8 +75,8 @@ export default function HomePage() {
       <section className="bg-[#F4F5F7] border-y border-gray-200 py-5 overflow-hidden">
         <div className="animate-marquee flex items-center gap-12 px-4">
           {[...BRANDS, ...BRANDS].map((brand, idx) => (
-            <span key={`${brand}-${idx}`} className="font-heading font-bold text-lg tracking-wider text-gray-500 hover:text-[#101114] transition select-none">
-              {brand}
+            <span key={`${brand}-${idx}`} className="shrink-0 flex items-center h-10 opacity-80 hover:opacity-100 transition select-none text-gray-500 font-heading font-bold text-lg tracking-wider">
+              <BrandLogo brand={brand} size={26} />
             </span>
           ))}
         </div>

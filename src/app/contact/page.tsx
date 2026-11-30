@@ -1,8 +1,9 @@
 'use client';
 
 import { useState } from 'react';
-import { MapPin, Phone, Mail, MessageCircle, Send, Clock, CreditCard } from 'lucide-react';
+import { MapPin, Phone, Mail, Send, Clock, CreditCard } from 'lucide-react';
 import { BUSINESS_INFO, buildWhatsAppOrderUrl } from '@/data/catalog';
+import { SocialIcon } from '@/components/BrandLogo';
 
 export default function ContactPage() {
   const [name, setName] = useState('');
@@ -43,7 +44,7 @@ export default function ContactPage() {
               rel="noopener noreferrer"
               className="px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-semibold flex items-center gap-2"
             >
-              <MessageCircle className="w-4 h-4" /> Chat on WhatsApp
+              <SocialIcon name="whatsapp" className="w-4 h-4" /> Chat on WhatsApp
             </a>
             <a
               href={BUSINESS_INFO.mapsUrl}

@@ -3,7 +3,7 @@
 import Link from 'next/link';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { useSearchParams } from 'next/navigation';
-import { CheckCircle2, Download, Loader2, MessageCircle, Minus, Plus, Printer, Share2, Trash2 } from 'lucide-react';
+import { CheckCircle2, Download, Loader2, Minus, Plus, Printer, Share2, Trash2 } from 'lucide-react';
 import { PRODUCTS, buildWhatsAppOrderUrl, formatLkr, priceLabel } from '@/data/catalog';
 import { useStore } from '@/store/useStore';
 import { QuoteSheet } from '@/components/QuoteSheet';
@@ -19,6 +19,7 @@ import {
   quoteWhatsAppText,
   readStashedQuoteItems,
 } from '@/lib/quotation';
+import { SocialIcon } from '@/components/BrandLogo';
 
 /** Warranty + pre-order note shown under an item on the quotation. */
 function itemNote(p: { warranty: string | null; stockStatus: string }) {
@@ -217,7 +218,7 @@ export function QuotationBuilder() {
             disabled={busy || !canSend}
             className="h-12 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-semibold text-sm flex items-center justify-center gap-2 disabled:opacity-40 disabled:cursor-not-allowed"
           >
-            <MessageCircle className="w-4 h-4" /> Send to WhatsApp
+            <SocialIcon name="whatsapp" className="w-4 h-4" /> Send to WhatsApp
           </button>
           {canShareFiles && (
             <button

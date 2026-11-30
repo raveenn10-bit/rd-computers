@@ -2,10 +2,12 @@
 
 import Image from 'next/image';
 import Link from 'next/link';
-import { X, ShoppingCart, MessageCircle, ShieldCheck, Check } from 'lucide-react';
+import { X, ShoppingCart, ShieldCheck, Check } from 'lucide-react';
 import { Product, formatLkr, buildWhatsAppOrderUrl, priceLabel, canOrderOnline } from '@/data/catalog';
 import { StockBadge } from '@/components/StockBadge';
 import { useStore } from '@/store/useStore';
+import { SocialIcon } from '@/components/BrandLogo';
+import { BrandLogo } from '@/components/BrandLogo';
 
 interface QuickViewModalProps {
   product: Product | null;
@@ -42,7 +44,7 @@ export function QuickViewModal({ product, onClose }: QuickViewModalProps) {
         <div className="p-6 flex flex-col justify-between">
           <div>
             <span className="text-xs font-bold uppercase tracking-wider text-[#D71920]">
-              {[product.brand, product.category].filter(Boolean).join(' • ')}
+              {product.brand && <BrandLogo brand={product.brand} size={14} className="mr-2 align-middle" />}{product.category}
             </span>
             <h3 className="font-heading font-bold text-xl text-[#101114] mt-1">{product.name}</h3>
             <div className="flex items-baseline gap-2.5 mt-3">
@@ -92,7 +94,7 @@ export function QuickViewModal({ product, onClose }: QuickViewModalProps) {
                 rel="noopener noreferrer"
                 className="py-2.5 px-4 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-semibold flex items-center justify-center gap-1.5 transition"
               >
-                <MessageCircle className="w-4 h-4" /> Enquire
+                <SocialIcon name="whatsapp" className="w-4 h-4" /> Enquire
               </a>
             </div>
             <Link

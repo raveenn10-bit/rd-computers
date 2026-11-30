@@ -3,8 +3,9 @@
 import { useState } from 'react';
 import { useRouter } from 'next/navigation';
 import { stashQuoteItems } from '@/lib/quotation';
-import { Cpu, AlertTriangle, MessageCircle, RotateCcw, CheckCircle2, FileText } from 'lucide-react';
+import { Cpu, AlertTriangle, RotateCcw, CheckCircle2, FileText } from 'lucide-react';
 import { PC_BUILDER_PARTS, formatLkr, buildWhatsAppOrderUrl } from '@/data/catalog';
+import { SocialIcon } from '@/components/BrandLogo';
 
 const SLOTS = [
   { key: 'cpu', label: '1. Processor (CPU)' },
@@ -151,7 +152,7 @@ export function CustomPCBuilder() {
             rel="noopener noreferrer"
             className="mt-5 w-full py-3 px-4 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-semibold text-sm flex items-center justify-center gap-2 transition"
           >
-            <MessageCircle className="w-4 h-4" /> Request WhatsApp Quotation
+            <SocialIcon name="whatsapp" className="w-4 h-4" /> Request WhatsApp Quotation
           </a>
           <button
             type="button"

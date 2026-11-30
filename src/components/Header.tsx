@@ -5,9 +5,7 @@ import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { Suspense, useEffect, useState } from 'react';
 import { createPortal } from 'react-dom';
-import {
-  Search, Heart, ShoppingCart, User, Phone, Clock, Menu, X, ChevronDown, Tag, MessageCircle,
-} from 'lucide-react';
+import { Search, Heart, ShoppingCart, User, Phone, Clock, Menu, X, ChevronDown, Tag } from 'lucide-react';
 import { ANNOUNCEMENTS, BUSINESS_INFO, PRODUCTS, TOP_LEVEL_CATEGORIES, priceLabel } from '@/data/catalog';
 import { MegaMenu } from '@/components/nav/MegaMenu';
 import { MainNav, MobileMainNav } from '@/components/nav/MainNav';
@@ -15,6 +13,7 @@ import { MobileCategoryNav } from '@/components/nav/MobileCategoryNav';
 import { CategoryIcon } from '@/components/CategoryIcon';
 import { useStore } from '@/store/useStore';
 import { ChristmasLights } from '@/components/christmas/ChristmasLights';
+import { SocialIcon } from '@/components/BrandLogo';
 
 export function Header() {
   const router = useRouter();
@@ -153,7 +152,7 @@ export function Header() {
             rel="noopener noreferrer"
             className="hidden xl:inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-emerald-600 text-white text-xs font-semibold hover:bg-emerald-700 transition"
           >
-            <MessageCircle className="w-4 h-4" /> WhatsApp
+            <SocialIcon name="whatsapp" className="w-4 h-4" /> WhatsApp
           </a>
           <Link href="/account" className="p-2 rounded-xl hover:bg-[#F4F5F7] text-[#101114]" aria-label="Account">
             <User className="w-5 h-5" />

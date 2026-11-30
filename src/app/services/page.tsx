@@ -1,10 +1,11 @@
 import Image from 'next/image';
 import type { Metadata } from 'next';
 import { Suspense } from 'react';
-import { MessageCircle, CheckCircle2 } from 'lucide-react';
+import { CheckCircle2 } from 'lucide-react';
 import { SERVICES, buildWhatsAppOrderUrl } from '@/data/catalog';
 import { PageTabs, resolveTab, type PageTab } from '@/components/PageTabs';
 import { QuotationBuilder } from '@/components/QuotationBuilder';
+import { SocialIcon } from '@/components/BrandLogo';
 
 const TABS: PageTab[] = [
   { id: 'services', label: 'Repair & CCTV Services', icon: 'Wrench' },
@@ -61,7 +62,7 @@ function ServicesGrid() {
                   rel="noopener noreferrer"
                   className="px-3.5 py-2 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold flex items-center gap-1.5"
                 >
-                  <MessageCircle className="w-3.5 h-3.5" /> Book via WhatsApp
+                  <SocialIcon name="whatsapp" className="w-3.5 h-3.5" /> Book via WhatsApp
                 </a>
               </div>
             </div>

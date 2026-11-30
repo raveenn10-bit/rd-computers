@@ -1,10 +1,11 @@
 'use client';
 
 import { useState } from 'react';
-import { MessageCircle, Info } from 'lucide-react';
+import { Info } from 'lucide-react';
 import { useStore } from '@/store/useStore';
 import { PaymentMethodLogo } from '@/components/PaymentLogos';
 import { formatLkr, buildWhatsAppOrderUrl, calcOrderTotals, PAYMENT_METHODS } from '@/data/catalog';
+import { SocialIcon } from '@/components/BrandLogo';
 
 export default function CheckoutPage() {
   const { cart } = useStore();
@@ -123,7 +124,7 @@ export default function CheckoutPage() {
             rel="noopener noreferrer"
             className="w-full py-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-semibold text-sm flex items-center justify-center gap-2"
           >
-            <MessageCircle className="w-4 h-4" /> Send Order via WhatsApp
+            <SocialIcon name="whatsapp" className="w-4 h-4" /> Send Order via WhatsApp
           </a>
         </div>
       </div>

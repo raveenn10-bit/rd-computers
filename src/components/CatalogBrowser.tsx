@@ -19,6 +19,7 @@ import {
 import { ProductCard } from '@/components/ProductCard';
 import { QuickViewModal } from '@/components/QuickViewModal';
 import { CategoryIcon } from '@/components/CategoryIcon';
+import { BrandLogo, hasBrandLogo } from '@/components/BrandLogo';
 
 interface CatalogBrowserProps {
   title: string;
@@ -267,7 +268,7 @@ export function CatalogBrowser({
                       }
                       className="w-3.5 h-3.5 accent-[#D71920]"
                     />
-                    <span className="flex-1">{brand}</span>
+                    <span className="flex-1 flex items-center gap-2"><span className="w-12 flex items-center">{hasBrandLogo(brand) ? <BrandLogo brand={brand} size={11} /> : null}</span>{brand}</span>
                     <span className="text-gray-400">{n}</span>
                   </label>
                 ))}
