@@ -37,9 +37,9 @@ export function HeroSlider() {
                   <span className="inline-block px-3 py-1 rounded-full bg-[#D71920] text-white text-xs font-bold tracking-wider uppercase mb-3">
                     {slide.badge}
                   </span>
-                  <h1 className="font-heading font-bold text-3xl sm:text-4xl lg:text-5xl text-white leading-tight">
+                  <h2 className="font-heading font-bold text-3xl sm:text-4xl lg:text-5xl text-white leading-tight">
                     {slide.title}
-                  </h1>
+                  </h2>
                   <p className="text-sm sm:text-base text-gray-200 mt-3 leading-relaxed">
                     {slide.subtitle}
                   </p>

@@ -46,6 +46,8 @@ export function SnowFall() {
   const [enabled, setEnabled] = useState(true);
   const [ready, setReady] = useState(false);
   const [reduced, setReduced] = useState(false);
+  const enabledRef = useRef(true);
+  enabledRef.current = enabled;
 
   const tab = params.get('tab');
   const quiet =
@@ -64,9 +66,20 @@ export function SnowFall() {
   const toggle = () => {
     setEnabled((e) => {
       try { localStorage.setItem(STORAGE_KEY, e ? 'off' : 'on'); } catch {}
+      window.dispatchEvent(new CustomEvent('rd-snow-state', { detail: !e }));
       return !e;
     });
   };
+
+  // The mobile menu has its own switch; it talks to us through window events.
+  useEffect(() => {
+    const onToggle = () => toggle();
+    const onAsk = () => window.dispatchEvent(new CustomEvent('rd-snow-state', { detail: enabledRef.current }));
+    window.addEventListener('rd-snow-toggle', onToggle);
+    window.addEventListener('rd-snow-ask', onAsk);
+    return () => { window.removeEventListener('rd-snow-toggle', onToggle); window.removeEventListener('rd-snow-ask', onAsk); };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
 
   const running = ready && enabled && !quiet && !reduced;
 
@@ -161,7 +174,7 @@ export function SnowFall() {
           aria-pressed={enabled}
           aria-label={enabled ? 'Turn snowfall off' : 'Turn snowfall on'}
           title={enabled ? 'Snow: on' : 'Snow: off'}
-          className="group fixed left-3 bottom-[84px] md:bottom-24 z-[60] grid place-items-center w-10 h-10 rounded-full bg-white/90 backdrop-blur border border-gray-200 shadow-md hover:bg-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#D71920]"
+          className="group fixed left-3 bottom-24 z-[60] hidden md:grid place-items-center w-10 h-10 rounded-full bg-white/90 backdrop-blur border border-gray-200 shadow-md hover:bg-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#D71920]"
         >
           <Snowflake className={`w-5 h-5 transition ${enabled ? 'text-sky-500' : 'text-gray-400'}`} aria-hidden />
           {!enabled && <span className="absolute w-6 h-0.5 bg-gray-400 rotate-45 rounded" aria-hidden />}

@@ -10,6 +10,7 @@ import { ANNOUNCEMENTS, BUSINESS_INFO, PRODUCTS, TOP_LEVEL_CATEGORIES, priceLabe
 import { MegaMenu } from '@/components/nav/MegaMenu';
 import { MainNav, MobileMainNav } from '@/components/nav/MainNav';
 import { MobileCategoryNav } from '@/components/nav/MobileCategoryNav';
+import { SnowSwitch } from '@/components/christmas/SnowSwitch';
 import { CategoryIcon } from '@/components/CategoryIcon';
 import { useStore } from '@/store/useStore';
 import { SocialIcon } from '@/components/BrandLogo';
@@ -235,6 +236,7 @@ export function Header() {
                 </Suspense>
                 <p className="pt-3 pb-1 px-3 text-[10px] font-bold uppercase tracking-widest text-gray-400">Categories</p>
                 <MobileCategoryNav onNavigate={() => setMobileMenuOpen(false)} />
+                <SnowSwitch />
               </div>
             </div>
             <div className="pt-4 border-t border-gray-200 text-xs text-gray-500">
