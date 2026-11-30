@@ -1,0 +1,109 @@
+{
+  "pages": [
+    {
+      "wpId": 125,
+      "slug": "home",
+      "title": "Home",
+      "url": "https://rdcomputers.lk/",
+      "modified": "2026-06-17T17:08:12",
+      "builder": "Elementor 4.4.2",
+      "sections": [
+        {
+          "type": "hero-slide",
+          "title": "Hear the Game. Own the Win.",
+          "subtitle": "Sharp sound, deep bass, built for gamers.",
+          "tags": [
+            "Good Sound",
+            "Comfy",
+            "Best Material"
+          ]
+        },
+        {
+          "type": "hero-slide",
+          "title": "Print Smarter. Work Faster.",
+          "subtitle": "Reliable, sharp, and built for everyday tasks.",
+          "tags": [
+            "Fine Colour",
+            "Long Lasting Ink",
+            "Best Material"
+          ]
+        },
+        {
+          "type": "hero-slide",
+          "title": "Power Up Your Day with A7 Laptop",
+          "subtitle": "Fast, sleek, and built to perform."
+        },
+        {
+          "type": "promo-banner",
+          "title": "RD Special Deal",
+          "subtitle": "Prices Dropped Hard!"
+        },
+        {
+          "type": "promo-banner",
+          "title": "RD Limited Offer",
+          "subtitle": "Grab It Before It Vanishes!"
+        },
+        {
+          "type": "promo-banner",
+          "title": "RD Mega Saver",
+          "subtitle": "Big savings on top tech for one day."
+        },
+        {
+          "type": "flash-sale",
+          "title": "Flash sale of the day",
+          "note": "Countdown timer; end time not exposed"
+        }
+      ],
+      "note": "Content after the flash-sale section was not retrievable (page JSON exceeds fetch limit)"
+    },
+    {
+      "wpId": 757,
+      "slug": "order-summary",
+      "title": "Order Summary",
+      "url": "https://rdcomputers.lk/order-summary/",
+      "note": "Empty Elementor container"
+    },
+    {
+      "wpId": 711,
+      "slug": "loop-not-working",
+      "title": "Loop Not working",
+      "url": "https://rdcomputers.lk/loop-not-working/",
+      "note": "Internal test page (product loop); exclude from migration"
+    }
+  ],
+  "posts": [
+    {
+      "wpId": 522,
+      "slug": "essential-accessories-every-laptop-user-needs-in-2026",
+      "title": "Essential Accessories Every Laptop User Needs in 2026",
+      "date": "2025-12-02T22:39:14",
+      "url": "https://rdcomputers.lk/essential-accessories-every-laptop-user-needs-in-2026/",
+      "content": null
+    },
+    {
+      "wpId": 520,
+      "slug": "the-future-of-wireless-networking-wifi-7-and-beyond",
+      "title": "The Future of Wireless Networking: WiFi 7 and Beyond",
+      "date": "2025-12-02T22:38:38",
+      "url": "https://rdcomputers.lk/the-future-of-wireless-networking-wifi-7-and-beyond/",
+      "content": null
+    },
+    {
+      "wpId": 518,
+      "slug": "top-5-pc-components-to-upgrade-for-maximum-performance",
+      "title": "Top 5 PC Components to Upgrade for Maximum Performance",
+      "date": "2025-12-02T22:37:55",
+      "url": "https://rdcomputers.lk/top-5-pc-components-to-upgrade-for-maximum-performance/",
+      "content": null
+    },
+    {
+      "wpId": 1,
+      "slug": "hello-world",
+      "title": "How to Choose the Perfect Laptop in 2026",
+      "date": "2025-11-18T16:49:10",
+      "url": "https://rdcomputers.lk/hello-world/",
+      "content": null
+    }
+  ],
+  "note": "Blog post bodies were not migrated verbatim; export them from WP Admin (Tools → Export) to migrate full text."
+}

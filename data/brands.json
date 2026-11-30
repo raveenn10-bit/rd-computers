@@ -1,0 +1,38 @@
+[
+  {
+    "name": "ASUS",
+    "slug": "asus",
+    "productCount": 3,
+    "logo": null
+  },
+  {
+    "name": "CANON",
+    "slug": "canon",
+    "productCount": 2,
+    "logo": null
+  },
+  {
+    "name": "DELL",
+    "slug": "dell",
+    "productCount": 1,
+    "logo": null
+  },
+  {
+    "name": "EPSON",
+    "slug": "epson",
+    "productCount": 1,
+    "logo": null
+  },
+  {
+    "name": "GAMDIAS",
+    "slug": "gamdias",
+    "productCount": 1,
+    "logo": null
+  },
+  {
+    "name": "HP",
+    "slug": "hp",
+    "productCount": 2,
+    "logo": null
+  }
+]

@@ -66,7 +66,7 @@ export function QuickViewModal({ product, onClose }: QuickViewModalProps) {
 
             <div className="mt-4 p-2.5 rounded-lg bg-[#F4F5F7] text-xs flex items-center gap-2 text-gray-700">
               <ShieldCheck className="w-4 h-4 text-[#D71920] shrink-0" />
-              <span>{product.warranty}</span>
+              <span>{product.warranty ?? 'Warranty: ask us'}</span>
             </div>
           </div>
 

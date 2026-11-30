@@ -12,10 +12,10 @@ import { ChristmasScene3D } from '@/components/christmas/ChristmasScene3D';
 import { BRANDS, CATEGORIES, PRODUCTS, SERVICES, Product } from '@/data/catalog';
 
 const PROMO_BANNERS = [
-  { title: 'Gaming Laptops', tag: 'RTX 40-Series', sub: '144Hz High-Refresh', href: '/category/laptops', img: '/images/promo-gaming-laptops.webp', dark: true },
-  { title: 'Graphics Cards', tag: 'NVIDIA & AMD', sub: 'DLSS 3.5 Ray Tracing', href: '/category/graphics-cards', img: '/images/promo-gpu.webp', dark: true },
-  { title: 'Office Computers', tag: 'B2B & Retail', sub: 'Reliable Daily Towers', href: '/category/desktops', img: '/images/promo-office-pcs.webp', dark: false },
-  { title: 'EcoTank Printers', tag: 'Canon & Epson', sub: 'Ultra-Low Print Cost', href: '/category/printers', img: '/images/promo-printers.webp', dark: false },
+  { title: 'Brand New Laptops', tag: 'ASUS • Dell • HP', sub: 'From Rs. 189,000', href: '/category/brand-new-laptops', img: '/images/promo-office-pcs.webp', dark: false },
+  { title: 'Ink Tank Printers', tag: 'HP • Epson • Canon', sub: 'From Rs. 48,500', href: '/category/printers', img: '/images/promo-printers.webp', dark: false },
+  { title: 'PC Casings', tag: 'GAMDIAS', sub: 'ARGB Mid-Tower Cases', href: '/category/computer-casing', img: '/images/promo-gpu.webp', dark: true },
+  { title: 'Build Your Own PC', tag: 'Quote on WhatsApp', sub: 'Pick parts, get a price', href: '/pc-builder', img: '/images/promo-gaming-laptops.webp', dark: true },
 ];
 
 export default function HomePage() {
@@ -23,8 +23,8 @@ export default function HomePage() {
 
   const christmasOffers = PRODUCTS.filter((p) => p.sections.includes('christmas'));
   const featured = PRODUCTS.filter((p) => p.sections.includes('featured')).slice(0, 8);
-  const gaming = PRODUCTS.filter((p) => p.sections.includes('gaming')).slice(0, 4);
-  const components = PRODUCTS.filter((p) => p.sections.includes('components')).slice(0, 4);
+  const printers = PRODUCTS.filter((p) => p.categorySlugs.includes('printers')).slice(0, 4);
+  const components = PRODUCTS.filter((p) => p.categorySlugs.includes('computer-components')).slice(0, 4);
 
   return (
     <div>
@@ -34,10 +34,10 @@ export default function HomePage() {
 
       <section className="bg-[#101114] text-white border-y border-gray-800">
         <div data-fx="stagger3d" className="max-w-7xl mx-auto px-4 py-4 grid grid-cols-2 lg:grid-cols-4 gap-4 text-xs sm:text-sm">
-          <div className="flex items-center gap-2.5"><Gift className="w-5 h-5 text-[#FFB800] shrink-0" /><span>Free Laptop Backpack Included</span></div>
-          <div className="flex items-center gap-2.5"><Laptop className="w-5 h-5 text-[#FFB800] shrink-0" /><span>Genuine Windows 11 Pre-installed</span></div>
-          <div className="flex items-center gap-2.5"><ShieldCheck className="w-5 h-5 text-[#FFB800] shrink-0" /><span>Hardware & Service Warranty</span></div>
-          <div className="flex items-center gap-2.5"><Cpu className="w-5 h-5 text-[#FFB800] shrink-0" /><span>Custom PC Assembly & Testing</span></div>
+          <div className="flex items-center gap-2.5"><Gift className="w-5 h-5 text-[#FFB800] shrink-0" /><span>Free ASUS Backpack on Selected Laptops</span></div>
+          <div className="flex items-center gap-2.5"><Laptop className="w-5 h-5 text-[#FFB800] shrink-0" /><span>Cash · Card · Bank Transfer · KOKO</span></div>
+          <div className="flex items-center gap-2.5"><ShieldCheck className="w-5 h-5 text-[#FFB800] shrink-0" /><span>Company Warranty on Laptops & Printers</span></div>
+          <div className="flex items-center gap-2.5"><Cpu className="w-5 h-5 text-[#FFB800] shrink-0" /><span>Open Daily 9.30 AM – 6.30 PM</span></div>
         </div>
       </section>
 
@@ -142,22 +142,25 @@ export default function HomePage() {
       </section>
 
       <section className="max-w-7xl mx-auto px-4 py-12 space-y-12">
+        {printers.length > 0 && (
         <div>
           <div className="flex items-end justify-between mb-6">
-            <h2 className="font-heading font-bold text-2xl text-[#101114] tracking-tight">Gaming Essentials</h2>
-            <Link href="/category/gaming-pcs" className="text-sm font-semibold text-[#D71920]">View Gaming →</Link>
+            <h2 className="font-heading font-bold text-2xl text-[#101114] tracking-tight">Printers</h2>
+            <Link href="/category/printers" className="text-sm font-semibold text-[#D71920]">All Printers →</Link>
           </div>
           <div data-fx="stagger3d" className="grid grid-cols-2 md:grid-cols-4 gap-4">
-            {gaming.map((product) => (
+            {printers.map((product) => (
               <ProductCard key={product.id} product={product} onQuickView={setQuickViewProduct} />
             ))}
           </div>
         </div>
+        )}
 
+        {components.length > 0 && (
         <div>
           <div className="flex items-end justify-between mb-6">
             <h2 className="font-heading font-bold text-2xl text-[#101114] tracking-tight">Computer Components</h2>
-            <Link href="/shop?group=components" className="text-sm font-semibold text-[#D71920]">All Components →</Link>
+            <Link href="/category/computer-components" className="text-sm font-semibold text-[#D71920]">All Components →</Link>
           </div>
           <div data-fx="stagger3d" className="grid grid-cols-2 md:grid-cols-4 gap-4">
             {components.map((product) => (
@@ -165,6 +168,7 @@ export default function HomePage() {
             ))}
           </div>
         </div>
+        )}
       </section>
 
       <section className="bg-[#F4F5F7] py-14 border-y border-gray-200">

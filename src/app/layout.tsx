@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import { BUSINESS_INFO } from '@/data/catalog';
 import { Space_Grotesk, Inter } from 'next/font/google';
 import './globals.css';
 import { Header } from '@/components/Header';
@@ -24,15 +25,15 @@ const inter = Inter({
 export const metadata: Metadata = {
   metadataBase: new URL('https://rdcomputers.lk'),
   title: {
-    default: 'RD Computers Minuwangoda | Laptops, Gaming PCs & IT Solutions Sri Lanka',
+    default: 'RD Computers Minuwangoda | Laptops, Printers & Computer Accessories Sri Lanka',
     template: '%s | RD Computers Minuwangoda',
   },
   description:
-    'RD Computer Services Minuwangoda — Brand-new & certified used laptops, custom gaming PCs, PC components, monitors, printers, CCTV & networking solutions in Sri Lanka.',
+    'RD Computer Services Minuwangoda — brand new ASUS, Dell & HP laptops, HP, Epson & Canon printers and PC components. Call or WhatsApp 077 393 5750.',
   openGraph: {
     title: 'RD Computers Minuwangoda — Best Price Computer Store',
     description:
-      'Christmas Mega Laptop Offers starting from Rs. 183,000 with Free Backpack & Genuine Windows 11. Shop online or visit 21/A, Siriwardhana Road, Minuwangoda.',
+      'Christmas laptop offers from Rs. 189,000. Shop online or visit 21/A, Siriwardhana Road, Minuwangoda.',
     url: 'https://rdcomputers.lk',
     siteName: 'RD Computers',
     locale: 'en_LK',
@@ -40,10 +41,32 @@ export const metadata: Metadata = {
   },
 };
 
+const ORG_JSON_LD = {
+  '@context': 'https://schema.org',
+  '@type': 'ComputerStore',
+  name: BUSINESS_INFO.name,
+  url: `https://${BUSINESS_INFO.domain}`,
+  logo: `https://${BUSINESS_INFO.domain}/images/rd-logo.webp`,
+  telephone: '+94773935750',
+  email: BUSINESS_INFO.email,
+  address: {
+    '@type': 'PostalAddress',
+    streetAddress: '21/A, Siriwardhana Road',
+    addressLocality: 'Minuwangoda',
+    postalCode: '11550',
+    addressCountry: 'LK',
+  },
+  openingHoursSpecification: [{ '@type': 'OpeningHoursSpecification', opens: '09:30', closes: '18:30' }],
+  paymentAccepted: 'Cash, Credit Card, Bank Transfer, KOKO',
+  currenciesAccepted: 'LKR',
+  sameAs: [BUSINESS_INFO.instagram],
+};
+
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="en" className={`${spaceGrotesk.variable} ${inter.variable}`}>
       <body className="min-h-screen overflow-x-clip bg-white text-[#101114] antialiased pb-16 md:pb-0">
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(ORG_JSON_LD) }} />
         <Header />
         <main>{children}</main>
         <CompareBar />

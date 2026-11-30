@@ -88,7 +88,7 @@ export function Header() {
               onFocus={() => setShowSuggestions(true)}
               onBlur={() => setTimeout(() => setShowSuggestions(false), 180)}
               onChange={(e) => setQuery(e.target.value)}
-              placeholder="Search laptops, RTX GPUs, monitors, CCTV, printers..."
+              placeholder="Search laptops, printers, PC casings..."
               className="w-full h-10 pl-4 pr-12 rounded-xl bg-[#F4F5F7] border border-gray-200 text-sm focus:outline-none focus:border-[#D71920] focus:bg-white transition"
             />
             <button
@@ -169,29 +169,28 @@ export function Header() {
                 All Categories <ChevronDown className="w-3.5 h-3.5" />
               </button>
               {megaMenuOpen && (
-                <div className="absolute left-0 top-full w-[680px] bg-white border border-gray-200 rounded-b-2xl shadow-2xl p-5 grid grid-cols-3 gap-3 z-50">
-                  {CATEGORIES.map((cat) => (
-                    <Link
-                      key={cat.slug}
-                      href={`/category/${cat.slug}`}
-                      className="p-2.5 rounded-xl hover:bg-[#F4F5F7] transition block"
-                    >
-                      <p className="font-semibold text-[#101114] text-sm">{cat.name}</p>
-                      <p className="text-xs text-gray-500 line-clamp-1">{cat.description}</p>
-                    </Link>
+                <div className="absolute left-0 top-full w-[720px] bg-white border border-gray-200 rounded-b-2xl shadow-2xl p-5 grid grid-cols-3 gap-x-4 gap-y-3 z-50">
+                  {CATEGORIES.filter((c) => !c.parent).map((cat) => (
+                    <div key={cat.slug} className="p-2.5 rounded-xl hover:bg-[#F4F5F7] transition">
+                      <Link href={`/category/${cat.slug}`} className="flex items-center justify-between gap-2">
+                        <span className="font-semibold text-[#101114] text-sm">{cat.name}</span>
+                        {cat.count > 0 && <span className="text-[10px] font-bold text-[#D71920]">{cat.count}</span>}
+                      </Link>
+                      {CATEGORIES.filter((sub) => sub.parent === cat.slug).map((sub) => (
+                        <Link key={sub.slug} href={`/category/${sub.slug}`} className="mt-1 block text-xs text-gray-500 hover:text-[#D71920]">
+                          {sub.name}
+                        </Link>
+                      ))}
+                    </div>
                   ))}
                 </div>
               )}
             </div>
-            <Link href="/category/laptops" className="hover:text-[#D71920] transition">Laptops</Link>
-            <Link href="/category/desktops" className="hover:text-[#D71920] transition">Desktops</Link>
-            <Link href="/category/gaming-pcs" className="hover:text-[#D71920] transition">Gaming PCs</Link>
-            <Link href="/shop?group=components" className="hover:text-[#D71920] transition">PC Components</Link>
-            <Link href="/category/accessories" className="hover:text-[#D71920] transition">Accessories</Link>
-            <Link href="/category/monitors" className="hover:text-[#D71920] transition">Monitors</Link>
-            <Link href="/category/printers" className="hover:text-[#D71920] transition">Printers</Link>
-            <Link href="/category/networking" className="hover:text-[#D71920] transition">Networking</Link>
-            <Link href="/category/cctv" className="hover:text-[#D71920] transition">CCTV</Link>
+            {CATEGORIES.filter((c) => !c.parent).map((c) => (
+              <Link key={c.slug} href={`/category/${c.slug}`} className="hover:text-[#D71920] transition whitespace-nowrap">
+                {c.name}
+              </Link>
+            ))}
             <Link href="/special-offers" className="text-[#D71920] font-bold">Special Offers</Link>
           </div>
           <Link

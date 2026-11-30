@@ -1,0 +1,38 @@
+{
+  "name": "RD Computer Services Minuwangoda",
+  "brand": "RD COMPUTERS",
+  "domain": "rdcomputers.lk",
+  "phone": "077 393 5750",
+  "whatsapp": "+94 77 393 5750",
+  "emails": {
+    "primary": "rdcomputerservices31@gmail.com",
+    "liveSiteFooter": "info@rdcomputers.lk"
+  },
+  "address": {
+    "liveSite": "Siriwardhana Rd, Minuwangoda",
+    "full": "21/A, Siriwardhana Road, Minuwangoda, Sri Lanka, 11550"
+  },
+  "openingHours": "9.30 AM – 6.30 PM",
+  "paymentMethods": [
+    "Cash",
+    "Card",
+    "Bank Transfer",
+    "KOKO"
+  ],
+  "onlineOrderFeePercent": 3,
+  "social": {
+    "instagram": "https://instagram.com/rd_computer1",
+    "facebook": null,
+    "youtube": null
+  },
+  "sources": {
+    "emails.primary, openingHours, paymentMethods, onlineOrderFeePercent": "Client (WhatsApp, 2026-11-30)",
+    "phone, emails.liveSiteFooter, address.liveSite": "Live site footer",
+    "address.full, social.instagram": "Existing Next.js project data (not on live site)"
+  },
+  "notes": [
+    "Live site footer lists Facebook and YouTube icons but with no URLs",
+    "No Google Maps link on live site",
+    "No About Us page content on live site (menu link is \"#\")"
+  ]
+}

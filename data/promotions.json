@@ -1,0 +1,101 @@
+{
+  "onSale": [
+    {
+      "productId": "963",
+      "regularPriceLkr": 16000,
+      "salePriceLkr": 14900,
+      "discountPercent": 7
+    },
+    {
+      "productId": "959",
+      "regularPriceLkr": 235000,
+      "salePriceLkr": 225000,
+      "discountPercent": 4
+    },
+    {
+      "productId": "956",
+      "regularPriceLkr": 199000,
+      "salePriceLkr": 189000,
+      "discountPercent": 5
+    },
+    {
+      "productId": "678",
+      "regularPriceLkr": 249000,
+      "salePriceLkr": 239000,
+      "discountPercent": 4
+    },
+    {
+      "productId": "677",
+      "regularPriceLkr": 231000,
+      "salePriceLkr": 221000,
+      "discountPercent": 4
+    },
+    {
+      "productId": "651",
+      "regularPriceLkr": 250000,
+      "salePriceLkr": 239500,
+      "discountPercent": 4
+    },
+    {
+      "productId": "584",
+      "regularPriceLkr": 49500,
+      "salePriceLkr": 48500,
+      "discountPercent": 2
+    },
+    {
+      "productId": "582",
+      "regularPriceLkr": 69000,
+      "salePriceLkr": 65000,
+      "discountPercent": 6
+    },
+    {
+      "productId": "581",
+      "regularPriceLkr": 60500,
+      "salePriceLkr": 59000,
+      "discountPercent": 2
+    },
+    {
+      "productId": "578",
+      "regularPriceLkr": 53500,
+      "salePriceLkr": 51000,
+      "discountPercent": 5
+    }
+  ],
+  "bundles": [
+    {
+      "productId": "956",
+      "offer": "Free ASUS backpack"
+    },
+    {
+      "productId": "677",
+      "offer": "ASUS Backpack (long description)"
+    },
+    {
+      "productId": "651",
+      "offer": "FREE Backpack & Mouse"
+    }
+  ],
+  "homepageBanners": [
+    {
+      "type": "promo-banner",
+      "title": "RD Special Deal",
+      "subtitle": "Prices Dropped Hard!"
+    },
+    {
+      "type": "promo-banner",
+      "title": "RD Limited Offer",
+      "subtitle": "Grab It Before It Vanishes!"
+    },
+    {
+      "type": "promo-banner",
+      "title": "RD Mega Saver",
+      "subtitle": "Big savings on top tech for one day."
+    },
+    {
+      "type": "flash-sale",
+      "title": "Flash sale of the day",
+      "note": "Countdown timer; end time not exposed"
+    }
+  ],
+  "note": "All 10 published products are on sale. No sale schedule (date_on_sale_from/to) is exposed by the public API."
+}

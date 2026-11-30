@@ -44,11 +44,6 @@ export function ProductCard({ product, onQuickView }: ProductCardProps) {
               XMAS OFFER
             </span>
           )}
-          {product.isDemo && (
-            <span className="px-2 py-0.5 rounded bg-gray-800 text-white text-[10px] font-semibold">
-              DEMO ITEM
-            </span>
-          )}
         </div>
 
         <div className="absolute top-2.5 right-2.5 flex flex-col gap-1.5">

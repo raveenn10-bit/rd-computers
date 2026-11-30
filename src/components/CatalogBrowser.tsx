@@ -24,7 +24,7 @@ export function CatalogBrowser({
   const [selectedCategory, setSelectedCategory] = useState(initialCategory);
   const [selectedBrand, setSelectedBrand] = useState('all');
   const [maxPrice, setMaxPrice] = useState(700000);
-  const [sortBy, setSortBy] = useState<'featured' | 'price-asc' | 'price-desc' | 'rating'>('featured');
+  const [sortBy, setSortBy] = useState<'featured' | 'price-asc' | 'price-desc'>('featured');
   const [searchText, setSearchText] = useState(initialQuery);
   const [quickView, setQuickView] = useState<Product | null>(null);
 
@@ -34,7 +34,7 @@ export function CatalogBrowser({
       list = list.filter((p) => p.isChristmasOffer);
     }
     if (selectedCategory !== 'all') {
-      list = list.filter((p) => p.categorySlug === selectedCategory);
+      list = list.filter((p) => p.categorySlugs.includes(selectedCategory));
     }
     if (selectedBrand !== 'all') {
       list = list.filter((p) => p.brand.toLowerCase() === selectedBrand.toLowerCase());
@@ -49,7 +49,6 @@ export function CatalogBrowser({
 
     if (sortBy === 'price-asc') list.sort((a, b) => a.priceLkr - b.priceLkr);
     else if (sortBy === 'price-desc') list.sort((a, b) => b.priceLkr - a.priceLkr);
-    else if (sortBy === 'rating') list.sort((a, b) => b.rating - a.rating);
     return list;
   }, [onlyChristmas, selectedCategory, selectedBrand, maxPrice, sortBy, searchText]);
 
@@ -135,13 +134,16 @@ export function CatalogBrowser({
               <option value="featured">Sort: Featured</option>
               <option value="price-asc">Price: Low to High</option>
               <option value="price-desc">Price: High to Low</option>
-              <option value="rating">Top Rated</option>
             </select>
           </div>
 
           {filtered.length === 0 ? (
             <div className="bg-[#F4F5F7] rounded-2xl p-10 text-center text-sm text-gray-600">
-              No products matched your current filters. Try expanding the price range or clearing filters.
+              <p>No products to show here right now.</p>
+              <p className="mt-1">Looking for something specific? Ask us — we can source it for you.</p>
+              <a href={`https://wa.me/94773935750?text=${encodeURIComponent(`Hi RD Computers, do you have ${title}?`)}`} target="_blank" rel="noopener noreferrer" className="mt-4 inline-flex px-5 py-2.5 rounded-xl bg-emerald-600 text-white font-semibold">
+                Ask on WhatsApp
+              </a>
             </div>
           ) : (
             <div className="grid grid-cols-2 md:grid-cols-3 gap-4">

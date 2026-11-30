@@ -14,14 +14,14 @@ const CAPTIONS = [
     body: 'Scroll to unwrap this season’s biggest laptop, gaming PC and component deals at RD Computers Minuwangoda.',
   },
   {
-    kicker: 'Free with every laptop',
-    title: 'Backpack + Genuine Windows 11',
-    body: 'Selected ASUS, HP & Dell laptops ship with a free backpack, genuine Windows 11 and official warranty.',
+    kicker: 'Free on selected ASUS laptops',
+    title: 'Free ASUS Backpack',
+    body: 'Selected ASUS Vivobook models include a free backpack. Check each product for its warranty and inclusions.',
   },
   {
     kicker: 'Unwrap the savings',
     title: 'Christmas Mega Sale 2026',
-    body: 'Laptops from Rs. 183,000, custom RTX gaming rigs and island-wide delivery — while stocks last.',
+    body: 'Brand new laptops from Rs. 189,000 and ink tank printers from Rs. 48,500 — while stocks last.',
   },
 ];
 

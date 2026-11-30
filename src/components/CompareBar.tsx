@@ -77,7 +77,7 @@ export function CompareBar() {
                   <tr>
                     <td className="py-2.5 pr-4 font-medium text-gray-500">Warranty</td>
                     {items.map((item) => (
-                      <td key={item.id} className="py-2.5 px-3 text-xs">{item.warranty}</td>
+                      <td key={item.id} className="py-2.5 px-3 text-xs">{item.warranty ?? '—'}</td>
                     ))}
                   </tr>
                 </tbody>

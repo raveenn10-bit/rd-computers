@@ -3,14 +3,14 @@ import { CatalogBrowser } from '@/components/CatalogBrowser';
 
 export const metadata: Metadata = {
   title: 'Christmas Special Offers',
-  description: 'Shop Christmas Mega Laptop Offers at RD Computers Minuwangoda starting from Rs. 183,000.',
+  description: 'Christmas laptop offers at RD Computers Minuwangoda — brand new ASUS, Dell & HP laptops from Rs. 189,000.',
 };
 
 export default function SpecialOffersPage() {
   return (
     <CatalogBrowser
       title="Christmas Special Offers"
-      subtitle="Includes Free Laptop Backpack, Genuine Windows 11, attractive seasonal discounts, and Hardware & Service Warranty."
+      subtitle="Brand new laptops at sale prices. Free ASUS backpack on selected models — see each product for warranty and inclusions."
       onlyChristmas
     />
   );

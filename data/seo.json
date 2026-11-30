@@ -1,0 +1,63 @@
+{
+  "siteTitleSuffix": " – RD Computers",
+  "metaGenerator": "Elementor 4.4.2 (WordPress + WooCommerce)",
+  "products": [
+    {
+      "slug": "gamdias-aura-gc5-elite-with-digital-display-argb-mid-tower-case-white",
+      "title": "Gamdias Aura GC5 Elite With Digital Display ARGB Mid-Tower Case White – RD Computers",
+      "description": "Brand – GAMDIAS; Case type – ATX – Mid Tower; Lighting – ARGB"
+    },
+    {
+      "slug": "dell-15-dc15250-i5-1355u-ddr5-8gb-512gb-nvme-ssd-15-6-fhd-display-windows-11",
+      "title": "DELL 15 DC15250 i5-1355U | DDR5 8GB | 512GB NVME SSD | 15.6” FHD DISPLAY | WINDOWS 11 – RD Computers",
+      "description": "Intel Core i5-1355U processor; DDR5 8GB RAM; 512GB NVMe SSD; 15.6-inch Full HD display; 120Hz refresh rate; Intel UHD Graphics; Pre-installed Windows 11; 3-year"
+    },
+    {
+      "slug": "asus-vivobook-go-15-e1504fa-amd-ryzen-3-30-ddr5-8gb-ram-256gb-nvme-ssd-15-6-fhd-display-windows-11",
+      "title": "ASUS VIVOBOOK GO 15 E1504FA AMD RYZEN 3 30 | DDR5 8GB RAM | 256GB NVME SSD | 15.6” FHD DISPLAY | WINDOWS 11 – RD Computers",
+      "description": "AMD Ryzen 3 30 processor; DDR5 8GB RAM; 256GB NVMe SSD; Windows 11; 15.6\" display; 02 Years warranty; Free ASUS backpack"
+    },
+    {
+      "slug": "hp-15-fd0689tucore-5-120u-14th-genddr4-8gb-ram512gb-nvme-ssd15-6-fhd-displaywindows-11-home03-years-company-warranty",
+      "title": "HP NOTEBOOK 250 G10 | Core 5 120U 14th Gen | DDR5 16GB Ram | 512GB NVME SSD | 15.6” FHD Display | Windows 11 | 01 Year Warranty – RD Computers",
+      "description": "Intel Core 5 120U (up to 5.0 GHz, 12 MB L3 cache, 10 cores, 12 threads); 8GB DDR5 RAM (max 64GB); Intel Integrated Graphics; 512GB PCIe 4.0 NVMe SSD; 15.6-inch "
+    },
+    {
+      "slug": "asus-vivobook-x1504vcore-5-120u-14thddr4-8gb-ram512gb-nvme15-6-fhd-displaybacklight-keyboardwindows-11-home02-years-company-warranty",
+      "title": "Asus Vivobook X1504V | Core 5 120U 14th | DDR5 8GB Ram | 512GB Nvme | 15.6” FHD Display | DOS – RD Computers",
+      "description": "ASUS Vivobook 15 X1504VA Core 5 14th Gen; Intel Core 5-120U (12M cache, up to 5GHz); 8GB DDR5 (8GB x 1); 512GB NVMe M.2 SSD; 15.6\" FHD (1920x1080) IPS-level; In"
+    },
+    {
+      "slug": "asus-vivobook-x1504vcore-i7-1355u-13thddr4-16gb-ram512gb-nvme15-6-fhd-display-shared-intel-iris-xe-graphics-windows-11-home01-year-warranty",
+      "title": "Asus Vivobook X1504V | Core 7 150U | DDR4 8GB Ram | 512GB Nvme | 15.6” FHD Display | Shared Intel Iris Xe Graphics | 01 Year Warranty – RD Computers",
+      "description": "Intel Core i7-1355U (12MB cache, up to 5.0 GHz, 10 cores, 12 threads); 16GB DDR4-3200 (1 x 8GB), max 40GB; 512GB PCIe 3.0 NVMe SSD (upgradable); Genuine Windows"
+    },
+    {
+      "slug": "hp-smart-tank-520-photo-copy-scan-print-out-3in1-printer",
+      "title": "HP SMART TANK 520 (PHOTO COPY / SCAN / PRINT OUT) 3IN1 PRINTER – RD Computers",
+      "description": "Brand: HP; Model: Smart Tank 520; Weight: 7.05KG; Warranty: 01 Year Company"
+    },
+    {
+      "slug": "epson-eco-tank-l3210-3in1-printer",
+      "title": "EPSON ECO TANK L3210 3IN1 PRINTER (PHOTO COPY / PRINTOUT / SCAN) – RD Computers",
+      "description": "Brand – EPSON; Model – L3210; Function – Photo copy / Scan / Print out; Warranty – 01 Year Company"
+    },
+    {
+      "slug": "canon-pixma-g3010-wifi-photo-copy-scan-print-all-in-one-printer",
+      "title": "CANON PIXMA G3010 (WIFI / PHOTO COPY / SCAN / PRINT) ALL IN ONE PRINTER – RD Computers",
+      "description": "Brand – CANON; Model – G3010; Function – Wireless print / Photocopy / Scan / Printout; Warranty – 01 Year Company"
+    },
+    {
+      "slug": "canon-pixma-g2010-print-copy-scan-refillable-ink-tank-printer",
+      "title": "CANON PIXMA G2010 (Print | Copy | Scan) – Refillable Ink Tank PRINTER – RD Computers",
+      "description": "Brand – CANON; Model – G2010; Function – Print / Photocopy / Scan; Warranty – 01 Year Company Warranty"
+    }
+  ],
+  "liveSiteFindings": [
+    "No canonical tags found on sampled product page",
+    "No Open Graph tags",
+    "No JSON-LD structured data",
+    "No Yoast/RankMath SEO plugin output detected",
+    "sitemap_index.xml not reachable"
+  ]
+}

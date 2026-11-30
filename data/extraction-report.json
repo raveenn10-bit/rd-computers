@@ -1,0 +1,98 @@
+{
+  "extractedAt": "2026-11-30",
+  "source": "https://rdcomputers.lk",
+  "platform": "WordPress + WooCommerce, pages built with Elementor 4.4.2",
+  "methods": [
+    "WooCommerce Store API /wp-json/wc/store/v1/products (per_page=100)",
+    "Store API /products/categories",
+    "WP REST /wp/v2/pages, /wp/v2/posts",
+    "Rendered homepage and product page"
+  ],
+  "totals": {
+    "products": 10,
+    "categoriesWithProducts": 5,
+    "categoriesInMenu": 11,
+    "brands": 6,
+    "uniqueImages": 17,
+    "imagesDownloaded": 0,
+    "pages": 3,
+    "posts": 4,
+    "testimonials": 0
+  },
+  "notExtracted": [
+    "Product images were not downloaded: the build environment cannot reach rdcomputers.lk directly. The site loads them from the original wp-content URLs via Next.js Image optimisation. Run `npm run images:download` (needs internet) before moving the domain off WordPress.",
+    "SKUs: none set on any product.",
+    "Stock quantities: not exposed (all products report in stock).",
+    "Long descriptions were captured as structured spec lists, not raw HTML. Export from WP Admin for verbatim HTML.",
+    "Blog post bodies (4 posts): metadata only. Requires WP Admin export.",
+    "Orders, customers, coupons, shipping zones, tax and payment-gateway settings: require WooCommerce admin access.",
+    "Facebook/YouTube URLs, Google Maps link, About page, policies (warranty/privacy/returns/refunds), delivery information: not present on live site.",
+    "ACF fields, custom post types and taxonomies beyond product_cat/product_brand/product_tag: none exposed publicly; requires admin access to confirm."
+  ],
+  "featureInventory": {
+    "present": [
+      "WooCommerce shop, product pages, cart, my-account",
+      "Product categories and brand taxonomy",
+      "Sale prices on all products",
+      "Homepage hero slider, promo banners, flash-sale countdown (Elementor)",
+      "Blog (4 posts)"
+    ],
+    "menuLinksWithoutTarget": [
+      "Build PC",
+      "About",
+      "Contact",
+      "Blog",
+      "Track Order",
+      "Log In"
+    ],
+    "notFound": [
+      "Build Your Own PC tool",
+      "Technical consultation form",
+      "Customer testimonials",
+      "WhatsApp ordering",
+      "Structured data / SEO plugin"
+    ]
+  },
+  "dataQualityIssues": {
+    "963": [
+      "Warranty not stated on live site"
+    ],
+    "959": [
+      "Name/short description say DDR5 8GB but spec table says 8GB DDR4"
+    ],
+    "956": [
+      "No long description on live site (specs taken from product name/short description)",
+      "Image file name X1504ZA does not match model E1504FA"
+    ],
+    "678": [
+      "Name says DDR5 16GB RAM, description says 8GB DDR5",
+      "Name says 01 Year Warranty, description says 03 years",
+      "Slug references model 15-fd0689tu, name says 250 G10"
+    ],
+    "677": [
+      "Short description says 03 years warranty, long description says 01 Year",
+      "Slug says DDR4 / Windows 11 Home, name says DDR5 / DOS",
+      "Gallery includes victus-2.jpg (HP Victus image) and an i7 image"
+    ],
+    "651": [
+      "Processor listed as both Core 7 150U and Core i7-1355U",
+      "RAM listed as 8GB and 16GB",
+      "Name says 01 Year Warranty, descriptions say 3 years",
+      "Gallery includes victus-2.jpg (HP Victus image)"
+    ],
+    "584": [
+      "Short description weight 7.05KG vs spec 5.03 kg",
+      "Image file is HP Smart Tank 7305, not 520"
+    ],
+    "582": [
+      "WooCommerce brand taxonomy set to CANON; product is EPSON (brand corrected from product name)"
+    ],
+    "581": [
+      "Same images as Canon G2010 listing",
+      "Homepage card labels this product \"CANON G2010\""
+    ],
+    "578": [
+      "Same images as Canon G3010 listing"
+    ]
+  }
+}

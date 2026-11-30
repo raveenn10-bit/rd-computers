@@ -1,11 +1,25 @@
 import Image from 'next/image';
 import Link from 'next/link';
+import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
-import { PRODUCTS, formatLkr, buildWhatsAppOrderUrl } from '@/data/catalog';
+import { PRODUCTS, BUSINESS_INFO, formatLkr, buildWhatsAppOrderUrl } from '@/data/catalog';
 import { ProductDetailActions } from '@/components/ProductDetailActions';
 
 export function generateStaticParams() {
   return PRODUCTS.map((p) => ({ slug: p.slug }));
+}
+
+export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
+  const { slug } = await params;
+  const product = PRODUCTS.find((p) => p.slug === slug);
+  if (!product) return {};
+  const description = product.highlights.join(' • ').slice(0, 160);
+  return {
+    title: product.name,
+    description,
+    alternates: { canonical: `/product/${product.slug}` },
+    openGraph: { title: product.name, description, images: [{ url: product.image }], type: 'website' },
+  };
 }
 
 export default async function ProductDetailPage({ params }: { params: Promise<{ slug: string }> }) {
@@ -18,12 +32,15 @@ export default async function ProductDetailPage({ params }: { params: Promise<{ 
     '@type': 'Product',
     name: product.name,
     brand: { '@type': 'Brand', name: product.brand },
-    description: product.shortSpecs,
+    description: product.highlights.join('. '),
+    image: product.gallery,
+    url: `https://${BUSINESS_INFO.domain}/product/${product.slug}`,
     offers: {
       '@type': 'Offer',
       priceCurrency: 'LKR',
       price: product.priceLkr,
       availability: 'https://schema.org/InStock',
+      seller: { '@type': 'Organization', name: BUSINESS_INFO.brand },
     },
   };
 
@@ -43,13 +60,24 @@ export default async function ProductDetailPage({ params }: { params: Promise<{ 
       </div>
 
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-10">
-        <div className="bg-white border border-gray-200 rounded-2xl p-6 relative aspect-square">
-          <Image src={product.image} alt={product.name} fill className="object-contain p-6" priority />
+        <div>
+          <div className="bg-white border border-gray-200 rounded-2xl p-6 relative aspect-square">
+            <Image src={product.image} alt={product.name} fill sizes="(max-width: 1024px) 100vw, 50vw" className="object-contain p-6" priority />
+          </div>
+          {product.gallery.length > 1 && (
+            <div className="mt-3 grid grid-cols-4 sm:grid-cols-6 gap-2">
+              {product.gallery.map((src, i) => (
+                <a key={src} href={src} target="_blank" rel="noopener noreferrer" className="relative aspect-square rounded-lg border border-gray-200 bg-white hover:border-[#D71920]">
+                  <Image src={src} alt={`${product.name} image ${i + 1}`} fill sizes="96px" className="object-contain p-1.5" />
+                </a>
+              ))}
+            </div>
+          )}
         </div>
 
         <div>
           <span className="text-xs font-bold uppercase tracking-wider text-[#D71920]">
-            {product.brand} • {product.condition}
+            {product.brand}{product.condition ? ` • ${product.condition}` : ''}
           </span>
           <h1 className="font-heading font-bold text-3xl text-[#101114] mt-1">{product.name}</h1>
           <p className="text-sm text-gray-600 mt-2">{product.shortSpecs}</p>
@@ -84,7 +112,7 @@ export default async function ProductDetailPage({ params }: { params: Promise<{ 
               ))}
               <div className="grid grid-cols-3 px-4 py-2.5 gap-4">
                 <dt className="font-medium text-gray-500">Warranty</dt>
-                <dd className="col-span-2 text-[#101114] font-medium">{product.warranty}</dd>
+                <dd className="col-span-2 text-[#101114] font-medium">{product.warranty ?? 'Please ask us on WhatsApp'}</dd>
               </div>
             </dl>
           </div>

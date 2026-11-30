@@ -1,0 +1,166 @@
+[
+  {
+    "from": "/product/gamdias-aura-gc5-elite-with-digital-display-argb-mid-tower-case-white/",
+    "to": "/product/gamdias-aura-gc5-elite-with-digital-display-argb-mid-tower-case-white",
+    "status": 301,
+    "note": "Slug preserved"
+  },
+  {
+    "from": "/product/dell-15-dc15250-i5-1355u-ddr5-8gb-512gb-nvme-ssd-15-6-fhd-display-windows-11/",
+    "to": "/product/dell-15-dc15250-i5-1355u-ddr5-8gb-512gb-nvme-ssd-15-6-fhd-display-windows-11",
+    "status": 301,
+    "note": "Slug preserved"
+  },
+  {
+    "from": "/product/asus-vivobook-go-15-e1504fa-amd-ryzen-3-30-ddr5-8gb-ram-256gb-nvme-ssd-15-6-fhd-display-windows-11/",
+    "to": "/product/asus-vivobook-go-15-e1504fa-amd-ryzen-3-30-ddr5-8gb-ram-256gb-nvme-ssd-15-6-fhd-display-windows-11",
+    "status": 301,
+    "note": "Slug preserved"
+  },
+  {
+    "from": "/product/hp-15-fd0689tucore-5-120u-14th-genddr4-8gb-ram512gb-nvme-ssd15-6-fhd-displaywindows-11-home03-years-company-warranty/",
+    "to": "/product/hp-15-fd0689tucore-5-120u-14th-genddr4-8gb-ram512gb-nvme-ssd15-6-fhd-displaywindows-11-home03-years-company-warranty",
+    "status": 301,
+    "note": "Slug preserved"
+  },
+  {
+    "from": "/product/asus-vivobook-x1504vcore-5-120u-14thddr4-8gb-ram512gb-nvme15-6-fhd-displaybacklight-keyboardwindows-11-home02-years-company-warranty/",
+    "to": "/product/asus-vivobook-x1504vcore-5-120u-14thddr4-8gb-ram512gb-nvme15-6-fhd-displaybacklight-keyboardwindows-11-home02-years-company-warranty",
+    "status": 301,
+    "note": "Slug preserved"
+  },
+  {
+    "from": "/product/asus-vivobook-x1504vcore-i7-1355u-13thddr4-16gb-ram512gb-nvme15-6-fhd-display-shared-intel-iris-xe-graphics-windows-11-home01-year-warranty/",
+    "to": "/product/asus-vivobook-x1504vcore-i7-1355u-13thddr4-16gb-ram512gb-nvme15-6-fhd-display-shared-intel-iris-xe-graphics-windows-11-home01-year-warranty",
+    "status": 301,
+    "note": "Slug preserved"
+  },
+  {
+    "from": "/product/hp-smart-tank-520-photo-copy-scan-print-out-3in1-printer/",
+    "to": "/product/hp-smart-tank-520-photo-copy-scan-print-out-3in1-printer",
+    "status": 301,
+    "note": "Slug preserved"
+  },
+  {
+    "from": "/product/epson-eco-tank-l3210-3in1-printer/",
+    "to": "/product/epson-eco-tank-l3210-3in1-printer",
+    "status": 301,
+    "note": "Slug preserved"
+  },
+  {
+    "from": "/product/canon-pixma-g3010-wifi-photo-copy-scan-print-all-in-one-printer/",
+    "to": "/product/canon-pixma-g3010-wifi-photo-copy-scan-print-all-in-one-printer",
+    "status": 301,
+    "note": "Slug preserved"
+  },
+  {
+    "from": "/product/canon-pixma-g2010-print-copy-scan-refillable-ink-tank-printer/",
+    "to": "/product/canon-pixma-g2010-print-copy-scan-refillable-ink-tank-printer",
+    "status": 301,
+    "note": "Slug preserved"
+  },
+  {
+    "from": "/product-category/laptops/",
+    "to": "/category/laptops",
+    "status": 301
+  },
+  {
+    "from": "/product-category/laptops/brand-new-laptops/",
+    "to": "/category/brand-new-laptops",
+    "status": 301
+  },
+  {
+    "from": "/product-category/laptops/gaming-laptops/",
+    "to": "/category/gaming-laptops",
+    "status": 301
+  },
+  {
+    "from": "/product-category/laptops/used-laptops/",
+    "to": "/category/used-laptops",
+    "status": 301
+  },
+  {
+    "from": "/product-category/desktops/",
+    "to": "/category/desktops",
+    "status": 301
+  },
+  {
+    "from": "/product-category/accessories-cables/",
+    "to": "/category/accessories-cables",
+    "status": 301
+  },
+  {
+    "from": "/product-category/computer-components/",
+    "to": "/category/computer-components",
+    "status": 301
+  },
+  {
+    "from": "/product-category/computer-components/computer-casing/",
+    "to": "/category/computer-casing",
+    "status": 301
+  },
+  {
+    "from": "/product-category/gaming-gear/",
+    "to": "/category/gaming-gear",
+    "status": 301
+  },
+  {
+    "from": "/product-category/monitors-displays/",
+    "to": "/category/monitors-displays",
+    "status": 301
+  },
+  {
+    "from": "/product-category/printers/",
+    "to": "/category/printers",
+    "status": 301
+  },
+  {
+    "from": "/shop/",
+    "to": "/shop",
+    "status": 301
+  },
+  {
+    "from": "/cart/",
+    "to": "/cart",
+    "status": 301
+  },
+  {
+    "from": "/my-account/",
+    "to": "/account",
+    "status": 301
+  },
+  {
+    "from": "/checkout/",
+    "to": "/checkout",
+    "status": 301
+  },
+  {
+    "from": "/order-summary/",
+    "to": "/cart",
+    "status": 301
+  },
+  {
+    "from": "/essential-accessories-every-laptop-user-needs-in-2026/",
+    "to": null,
+    "status": null,
+    "note": "Blog post — needs content export before a target page exists"
+  },
+  {
+    "from": "/the-future-of-wireless-networking-wifi-7-and-beyond/",
+    "to": null,
+    "status": null,
+    "note": "Blog post — needs content export before a target page exists"
+  },
+  {
+    "from": "/top-5-pc-components-to-upgrade-for-maximum-performance/",
+    "to": null,
+    "status": null,
+    "note": "Blog post — needs content export before a target page exists"
+  },
+  {
+    "from": "/hello-world/",
+    "to": null,
+    "status": null,
+    "note": "Blog post — needs content export before a target page exists"
+  }
+]

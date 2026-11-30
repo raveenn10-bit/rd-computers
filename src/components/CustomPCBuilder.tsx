@@ -32,7 +32,8 @@ export function CustomPCBuilder() {
     return { slot: slot.label, key: slot.key, part };
   });
 
-  const totalLkr = chosenParts.reduce((sum, item) => sum + (item.part?.priceLkr || 0), 0);
+  const pricedTotal = chosenParts.reduce((sum, item) => sum + (item.part?.priceLkr || 0), 0);
+  const unpricedCount = chosenParts.filter((c) => !c.part?.priceLkr).length;
 
   const cpuPart = chosenParts.find((c) => c.key === 'cpu')?.part;
   const moboPart = chosenParts.find((c) => c.key === 'motherboard')?.part;
@@ -43,8 +44,8 @@ export function CustomPCBuilder() {
 
   const waQuoteUrl = buildWhatsAppOrderUrl(
     `Hello RD Computers, I'd like an official quotation for this Custom PC Build:\n` +
-      chosenParts.map((c) => `• ${c.slot}: ${c.part?.name} (${formatLkr(c.part?.priceLkr || 0)})`).join('\n') +
-      `\n\nEstimated Total: ${formatLkr(totalLkr)}\nPlease confirm component compatibility & availability.`
+      chosenParts.map((c) => `• ${c.slot}: ${c.part?.name}${c.part?.priceLkr ? ` (${formatLkr(c.part.priceLkr)})` : ''}`).join('\n') +
+      `\n\nPlease send me prices and confirm compatibility & availability.`
   );
 
   return (
@@ -64,7 +65,7 @@ export function CustomPCBuilder() {
               >
                 {options.map((opt) => (
                   <option key={opt.id} value={opt.id}>
-                    {opt.name} — {formatLkr(opt.priceLkr)} ({opt.note})
+                    {opt.name}{opt.priceLkr ? ` — ${formatLkr(opt.priceLkr)}` : ''} ({opt.note})
                   </option>
                 ))}
               </select>
@@ -104,7 +105,7 @@ export function CustomPCBuilder() {
             {chosenParts.map((c) => (
               <div key={c.key} className="flex items-start justify-between gap-3">
                 <span className="text-gray-400">{c.part?.name}</span>
-                <span className="font-semibold text-white shrink-0">{formatLkr(c.part?.priceLkr || 0)}</span>
+                <span className="font-semibold text-white shrink-0">{c.part?.priceLkr ? formatLkr(c.part.priceLkr) : 'On request'}</span>
               </div>
             ))}
           </div>
@@ -126,8 +127,10 @@ export function CustomPCBuilder() {
           )}
 
           <div className="mt-5 flex items-baseline justify-between">
-            <span className="text-sm text-gray-400">Estimated Total</span>
-            <span className="font-heading font-bold text-2xl text-[#FFB800]">{formatLkr(totalLkr)}</span>
+            <span className="text-sm text-gray-400">Price</span>
+            <span className="font-heading font-bold text-lg text-[#FFB800] text-right">
+              {unpricedCount === 0 ? formatLkr(pricedTotal) : 'Quotation on WhatsApp'}
+            </span>
           </div>
 
           <a
@@ -139,7 +142,7 @@ export function CustomPCBuilder() {
             <MessageCircle className="w-4 h-4" /> Request WhatsApp Quotation
           </a>
           <p className="text-[11px] text-gray-400 text-center mt-2">
-            Component compatibility & final bundle discount confirmed by RD Computers Minuwangoda.
+            Part prices and availability are confirmed by RD Computers on WhatsApp.
           </p>
         </div>
       </div>
