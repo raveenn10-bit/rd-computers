@@ -221,12 +221,48 @@ for m in CLIENT_MANIFEST:
 assert len({p['slug'] for p in PRODUCTS}) == len(PRODUCTS), 'duplicate product slug'
 assert len({p['name'].lower() for p in PRODUCTS}) == len(PRODUCTS), 'duplicate product name'
 
+# ── Clean display names + key spec chips (2026-11-30) ──
+# The original listing title is kept as `fullName`. Chips only use values present in the product's own data;
+# values the live listing contradicts itself on (e.g. RAM on 678/651) are left out.
+DISPLAY = {
+  963: ('Gamdias Aura GC5 Elite ARGB Mid-Tower Case (White)', ['ATX Mid Tower', 'ARGB', 'Tempered Glass', '3 ARGB Fans']),
+  959: ('Dell 15 DC15250 Core i5-1355U', ['Core i5-1355U', '8GB RAM', '512GB NVMe SSD', '15.6" FHD 120Hz']),
+  956: ('ASUS Vivobook Go 15 E1504FA Ryzen 3', ['Ryzen 3', '8GB DDR5', '256GB NVMe SSD', '15.6" FHD']),
+  678: ('HP 250 G10 Core 5 120U', ['Core 5 120U', '512GB NVMe SSD', '15.6" FHD', 'Wi-Fi 6E']),
+  677: ('ASUS Vivobook X1504V Core 5 120U', ['Core 5 120U', '8GB DDR5', '512GB NVMe SSD', '15.6" FHD']),
+  651: ('ASUS Vivobook X1504V Core 7 150U', ['Core 7 150U', '512GB NVMe SSD', '15.6" FHD', 'Iris Xe Graphics']),
+  584: ('HP Smart Tank 520 All-in-One Printer', ['Print · Copy · Scan', 'Ink Tank', 'USB']),
+  582: ('Epson EcoTank L3210 All-in-One Printer', ['Print · Copy · Scan', 'Ink Tank', 'USB']),
+  581: ('Canon PIXMA G3010 Wi-Fi All-in-One Printer', ['Print · Copy · Scan', 'Wi-Fi', 'Ink Tank']),
+  578: ('Canon PIXMA G2010 All-in-One Printer', ['Print · Copy · Scan', 'Ink Tank', 'USB']),
+}
+NAME_FIXES = [('Elitebook', 'EliteBook'), ('Thinkpad', 'ThinkPad'), ('EZVIZ H8c Pro 4G', 'EZVIZ H8c Pro 4G Camera')]
+import re as _re2
+_CPU = _re2.compile(r'(Core i\d-\w+|Core i\d \d+th Gen|Core i\d|Core [3579] \d+U|Core [3579]|Ryzen \d-\w+|Ryzen \d|H Processor)')
+def derived_chips(name):
+    chips = []
+    m = _CPU.search(name)
+    if m: chips.append(m.group(1))
+    for pat, label in [(r'(\d+VA)', None), (r'(\d+GB)', None), (r'Touchscreen', 'Touchscreen'), (r'\b4G\b', '4G'),
+                       (r'Mechanical', 'Mechanical'), (r'\bRGB\b', 'RGB'), (r'Wired', 'Wired'), (r'Combo', 'Keyboard + Mouse')]:
+        mm = _re2.search(pat, name)
+        if mm: chips.append(label or mm.group(1))
+    return chips[:4]
+for p in PRODUCTS:
+    p['fullName'] = p['name']
+    if p['id'] in DISPLAY:
+        p['name'], p['keySpecs'] = DISPLAY[p['id']]
+    else:
+        for a, b in NAME_FIXES:
+            p['name'] = p['name'].replace(a, b)
+        p['keySpecs'] = derived_chips(p['name'])
+
 products = []
 for p in PRODUCTS:
     primary = p['cats'][0]
     products.append({
         'id': str(p['id']), 'wpId': p['id'] if isinstance(p['id'], int) else None, 'clientListNo': p.get('clientListNo'),
-        'slug': p['slug'], 'sku': None, 'name': p['name'], 'brand': p['brand'],
+        'slug': p['slug'], 'sku': None, 'name': p['name'], 'fullName': p['fullName'], 'keySpecs': p['keySpecs'], 'brand': p['brand'],
         'categories': p['cats'], 'primaryCategory': primary, 'tags': p['tags'],
         'regularPriceLkr': p['regular'], 'salePriceLkr': p['sale'],
         'discountPercent': round((p['regular'] - p['sale']) / p['regular'] * 100) if p['regular'] else 0,

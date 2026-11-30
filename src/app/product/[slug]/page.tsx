@@ -84,7 +84,13 @@ export default async function ProductDetailPage({ params }: { params: Promise<{ 
             {product.brand}{product.condition ? ` • ${product.condition}` : ''}
           </span>
           <h1 className="font-heading font-bold text-3xl text-[#101114] mt-1">{product.name}</h1>
-          <p className="text-sm text-gray-600 mt-2">{product.shortSpecs}</p>
+          {product.keySpecs.length > 0 && (
+            <ul className="mt-3 flex flex-wrap gap-2" aria-label="Key specifications">
+              {product.keySpecs.map((k) => (
+                <li key={k} className="px-3 py-1.5 rounded-lg bg-[#101114] text-white text-xs font-semibold">{k}</li>
+              ))}
+            </ul>
+          )}
 
           <div className="mt-5 flex items-baseline gap-3">
             <span className={`font-heading font-bold text-[#D71920] ${product.priceLkr === null ? 'text-2xl' : 'text-3xl'}`}>{priceLabel(product)}</span>
@@ -115,6 +121,10 @@ export default async function ProductDetailPage({ params }: { params: Promise<{ 
                   <dd className="col-span-2 text-[#101114]">{v}</dd>
                 </div>
               ))}
+              <div className="grid grid-cols-3 px-4 py-2.5 gap-4">
+                <dt className="font-medium text-gray-500">Model</dt>
+                <dd className="col-span-2 text-[#101114]">{product.fullName}</dd>
+              </div>
               <div className="grid grid-cols-3 px-4 py-2.5 gap-4">
                 <dt className="font-medium text-gray-500">Availability</dt>
                 <dd className="col-span-2"><StockBadge status={product.stockStatus} withNote /></dd>

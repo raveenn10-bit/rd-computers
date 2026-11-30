@@ -41,6 +41,10 @@ export interface Product {
   /** Null when the live site does not state a warranty. */
   warranty: string | null;
   shortSpecs: string;
+  /** Original listing title (live site / client list). */
+  fullName: string;
+  /** Up to 4 short spec chips (CPU, RAM, storage, display…). */
+  keySpecs: string[];
   specs: Record<string, string>;
   highlights: string[];
   image: string;
@@ -261,10 +265,14 @@ export function getCategoryPath(slug: string): { slug: string; name: string }[] 
   return path;
 }
 
-export function getSubcategories(slug: string): Category[] {
+/**
+ * Sub-categories for navigation. Empty ones (no products yet) are hidden unless includeEmpty is set;
+ * their pages still exist, so URLs keep working and they appear automatically once stocked.
+ */
+export function getSubcategories(slug: string, { includeEmpty = false } = {}): Category[] {
   return childrenOf(slug)
     .map((s) => CATEGORIES.find((c) => c.slug === s))
-    .filter((c): c is Category => Boolean(c));
+    .filter((c): c is Category => Boolean(c) && (includeEmpty || c!.count > 0));
 }
 
 /** Top-level order for the nav bar, mega menu and footer. */
@@ -305,6 +313,8 @@ export const PRODUCTS: Product[] = productsData.map((p) => {
     condition: (p.condition ?? undefined) as Product['condition'],
     warranty: p.warranty,
     shortSpecs: p.shortDescription.slice(0, 4).join(' • '),
+    fullName: p.fullName,
+    keySpecs: p.keySpecs,
     specs: p.specs as unknown as Record<string, string>,
     highlights: p.shortDescription,
     image: images[0],
@@ -332,10 +342,14 @@ export const CATEGORIES: Category[] = categoriesData.map((c) => {
   };
 });
 
-export const TOP_LEVEL_CATEGORIES: Category[] = [
+/** Every top-level category, including empty ones. */
+export const ALL_TOP_LEVEL_CATEGORIES: Category[] = [
   ...TOP_LEVEL_ORDER.map((s) => CATEGORIES.find((c) => c.slug === s)).filter((c): c is Category => Boolean(c)),
   ...CATEGORIES.filter((c) => !c.parent && !TOP_LEVEL_ORDER.includes(c.slug)),
 ];
+
+/** Top-level categories shown in navigation: only those with products. */
+export const TOP_LEVEL_CATEGORIES: Category[] = ALL_TOP_LEVEL_CATEGORIES.filter((c) => c.count > 0);
 
 /** Products currently on sale (regular price above selling price). */
 export const isOnSale = (p: Product) => p.priceLkr !== null && !!p.originalPriceLkr && p.originalPriceLkr > p.priceLkr;

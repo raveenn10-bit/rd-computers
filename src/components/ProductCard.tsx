@@ -88,12 +88,20 @@ export function ProductCard({ product, onQuickView }: ProductCardProps) {
               {product.brand}
               {product.condition === 'Used' && <span className="ml-1.5 px-1.5 py-px rounded bg-amber-100 text-amber-700 normal-case tracking-normal">Used</span>}
             </span>
-            <StockBadge status={product.stockStatus} />
+            <StockBadge status={product.stockStatus} compact />
           </div>
           <Link href={`/product/${product.slug}`} className="font-heading font-bold text-sm text-[#101114] hover:text-[#D71920] line-clamp-2">
             {product.name}
           </Link>
-          <p className="text-xs text-gray-500 mt-1 line-clamp-2">{product.shortSpecs}</p>
+          {product.keySpecs.length > 0 && (
+            <ul className="mt-2 flex flex-wrap gap-1" aria-label="Key specifications">
+              {product.keySpecs.slice(0, 3).map((k) => (
+                <li key={k} className="px-1.5 py-0.5 rounded-md bg-[#F4F5F7] border border-gray-100 text-[10px] font-semibold text-gray-600 leading-tight">
+                  {k}
+                </li>
+              ))}
+            </ul>
+          )}
         </div>
 
         <div className="mt-3 pt-3 border-t border-gray-100">

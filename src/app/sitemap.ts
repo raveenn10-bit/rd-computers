@@ -26,7 +26,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
     priority: route === '' ? 1 : 0.8,
   }));
 
-  const categoryRoutes = CATEGORIES.map((cat) => ({
+  // Empty categories are left out until they have products (thin pages)
+  const categoryRoutes = CATEGORIES.filter((cat) => cat.count > 0).map((cat) => ({
     url: `${baseUrl}/category/${cat.slug}`,
     lastModified: new Date(),
     changeFrequency: 'weekly' as const,

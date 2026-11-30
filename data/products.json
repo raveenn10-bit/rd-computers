@@ -5,7 +5,14 @@
     "clientListNo": null,
     "slug": "gamdias-aura-gc5-elite-with-digital-display-argb-mid-tower-case-white",
     "sku": null,
-    "name": "Gamdias Aura GC5 Elite With Digital Display ARGB Mid-Tower Case White",
+    "name": "Gamdias Aura GC5 Elite ARGB Mid-Tower Case (White)",
+    "fullName": "Gamdias Aura GC5 Elite With Digital Display ARGB Mid-Tower Case White",
+    "keySpecs": [
+      "ATX Mid Tower",
+      "ARGB",
+      "Tempered Glass",
+      "3 ARGB Fans"
+    ],
     "brand": "GAMDIAS",
     "categories": [
       "computer-casing",
@@ -62,7 +69,14 @@
     "clientListNo": 17,
     "slug": "dell-15-dc15250-i5-1355u-ddr5-8gb-512gb-nvme-ssd-15-6-fhd-display-windows-11",
     "sku": null,
-    "name": "DELL 15 DC15250 i5-1355U | DDR5 8GB | 512GB NVME SSD | 15.6” FHD DISPLAY | WINDOWS 11",
+    "name": "Dell 15 DC15250 Core i5-1355U",
+    "fullName": "DELL 15 DC15250 i5-1355U | DDR5 8GB | 512GB NVME SSD | 15.6” FHD DISPLAY | WINDOWS 11",
+    "keySpecs": [
+      "Core i5-1355U",
+      "8GB RAM",
+      "512GB NVMe SSD",
+      "15.6\" FHD 120Hz"
+    ],
     "brand": "DELL",
     "categories": [
       "brand-new-laptops",
@@ -120,7 +134,14 @@
     "clientListNo": 10,
     "slug": "asus-vivobook-go-15-e1504fa-amd-ryzen-3-30-ddr5-8gb-ram-256gb-nvme-ssd-15-6-fhd-display-windows-11",
     "sku": null,
-    "name": "ASUS VIVOBOOK GO 15 E1504FA AMD RYZEN 3 30 | DDR5 8GB RAM | 256GB NVME SSD | 15.6” FHD DISPLAY | WINDOWS 11",
+    "name": "ASUS Vivobook Go 15 E1504FA Ryzen 3",
+    "fullName": "ASUS VIVOBOOK GO 15 E1504FA AMD RYZEN 3 30 | DDR5 8GB RAM | 256GB NVME SSD | 15.6” FHD DISPLAY | WINDOWS 11",
+    "keySpecs": [
+      "Ryzen 3",
+      "8GB DDR5",
+      "256GB NVMe SSD",
+      "15.6\" FHD"
+    ],
     "brand": "ASUS",
     "categories": [
       "brand-new-laptops",
@@ -171,7 +192,14 @@
     "clientListNo": 12,
     "slug": "hp-15-fd0689tucore-5-120u-14th-genddr4-8gb-ram512gb-nvme-ssd15-6-fhd-displaywindows-11-home03-years-company-warranty",
     "sku": null,
-    "name": "HP NOTEBOOK 250 G10 | Core 5 120U 14th Gen | DDR5 16GB Ram | 512GB NVME SSD | 15.6” FHD Display | Windows 11 | 01 Year Warranty",
+    "name": "HP 250 G10 Core 5 120U",
+    "fullName": "HP NOTEBOOK 250 G10 | Core 5 120U 14th Gen | DDR5 16GB Ram | 512GB NVME SSD | 15.6” FHD Display | Windows 11 | 01 Year Warranty",
+    "keySpecs": [
+      "Core 5 120U",
+      "512GB NVMe SSD",
+      "15.6\" FHD",
+      "Wi-Fi 6E"
+    ],
     "brand": "HP",
     "categories": [
       "brand-new-laptops",
@@ -234,7 +262,14 @@
     "clientListNo": 3,
     "slug": "asus-vivobook-x1504vcore-5-120u-14thddr4-8gb-ram512gb-nvme15-6-fhd-displaybacklight-keyboardwindows-11-home02-years-company-warranty",
     "sku": null,
-    "name": "Asus Vivobook X1504V | Core 5 120U 14th | DDR5 8GB Ram | 512GB Nvme | 15.6” FHD Display | DOS",
+    "name": "ASUS Vivobook X1504V Core 5 120U",
+    "fullName": "Asus Vivobook X1504V | Core 5 120U 14th | DDR5 8GB Ram | 512GB Nvme | 15.6” FHD Display | DOS",
+    "keySpecs": [
+      "Core 5 120U",
+      "8GB DDR5",
+      "512GB NVMe SSD",
+      "15.6\" FHD"
+    ],
     "brand": "ASUS",
     "categories": [
       "brand-new-laptops",
@@ -298,7 +333,14 @@
     "clientListNo": 2,
     "slug": "asus-vivobook-x1504vcore-i7-1355u-13thddr4-16gb-ram512gb-nvme15-6-fhd-display-shared-intel-iris-xe-graphics-windows-11-home01-year-warranty",
     "sku": null,
-    "name": "Asus Vivobook X1504V | Core 7 150U | DDR4 8GB Ram | 512GB Nvme | 15.6” FHD Display | Shared Intel Iris Xe Graphics | 01 Year Warranty",
+    "name": "ASUS Vivobook X1504V Core 7 150U",
+    "fullName": "Asus Vivobook X1504V | Core 7 150U | DDR4 8GB Ram | 512GB Nvme | 15.6” FHD Display | Shared Intel Iris Xe Graphics | 01 Year Warranty",
+    "keySpecs": [
+      "Core 7 150U",
+      "512GB NVMe SSD",
+      "15.6\" FHD",
+      "Iris Xe Graphics"
+    ],
     "brand": "ASUS",
     "categories": [
       "brand-new-laptops",
@@ -367,7 +409,13 @@
     "clientListNo": 45,
     "slug": "hp-smart-tank-520-photo-copy-scan-print-out-3in1-printer",
     "sku": null,
-    "name": "HP SMART TANK 520 (PHOTO COPY / SCAN / PRINT OUT) 3IN1 PRINTER",
+    "name": "HP Smart Tank 520 All-in-One Printer",
+    "fullName": "HP SMART TANK 520 (PHOTO COPY / SCAN / PRINT OUT) 3IN1 PRINTER",
+    "keySpecs": [
+      "Print · Copy · Scan",
+      "Ink Tank",
+      "USB"
+    ],
     "brand": "HP",
     "categories": [
       "printers"
@@ -430,7 +478,13 @@
     "clientListNo": 46,
     "slug": "epson-eco-tank-l3210-3in1-printer",
     "sku": null,
-    "name": "EPSON ECO TANK L3210 3IN1 PRINTER (PHOTO COPY / PRINTOUT / SCAN)",
+    "name": "Epson EcoTank L3210 All-in-One Printer",
+    "fullName": "EPSON ECO TANK L3210 3IN1 PRINTER (PHOTO COPY / PRINTOUT / SCAN)",
+    "keySpecs": [
+      "Print · Copy · Scan",
+      "Ink Tank",
+      "USB"
+    ],
     "brand": "EPSON",
     "categories": [
       "printers"
@@ -486,7 +540,13 @@
     "clientListNo": 44,
     "slug": "canon-pixma-g3010-wifi-photo-copy-scan-print-all-in-one-printer",
     "sku": null,
-    "name": "CANON PIXMA G3010 (WIFI / PHOTO COPY / SCAN / PRINT) ALL IN ONE PRINTER",
+    "name": "Canon PIXMA G3010 Wi-Fi All-in-One Printer",
+    "fullName": "CANON PIXMA G3010 (WIFI / PHOTO COPY / SCAN / PRINT) ALL IN ONE PRINTER",
+    "keySpecs": [
+      "Print · Copy · Scan",
+      "Wi-Fi",
+      "Ink Tank"
+    ],
     "brand": "CANON",
     "categories": [
       "printers"
@@ -538,7 +598,13 @@
     "clientListNo": 43,
     "slug": "canon-pixma-g2010-print-copy-scan-refillable-ink-tank-printer",
     "sku": null,
-    "name": "CANON PIXMA G2010 (Print | Copy | Scan) – Refillable Ink Tank PRINTER",
+    "name": "Canon PIXMA G2010 All-in-One Printer",
+    "fullName": "CANON PIXMA G2010 (Print | Copy | Scan) – Refillable Ink Tank PRINTER",
+    "keySpecs": [
+      "Print · Copy · Scan",
+      "Ink Tank",
+      "USB"
+    ],
     "brand": "CANON",
     "categories": [
       "printers"
@@ -594,6 +660,8 @@
     "slug": "asus-expertbook-b1503cva",
     "sku": null,
     "name": "ASUS ExpertBook B1503CVA",
+    "fullName": "ASUS ExpertBook B1503CVA",
+    "keySpecs": [],
     "brand": "ASUS",
     "categories": [
       "brand-new-laptops",
@@ -628,6 +696,10 @@
     "slug": "asus-vivobook-x1504v-core-i7-1355u",
     "sku": null,
     "name": "ASUS Vivobook X1504V Core i7-1355U 13th Gen",
+    "fullName": "ASUS Vivobook X1504V Core i7-1355U 13th Gen",
+    "keySpecs": [
+      "Core i7-1355U"
+    ],
     "brand": "ASUS",
     "categories": [
       "brand-new-laptops",
@@ -662,6 +734,11 @@
     "slug": "asus-vivobook-x1504va-core-i5-14th-gen",
     "sku": null,
     "name": "ASUS Vivobook X1504VA Core i5 14th Gen",
+    "fullName": "ASUS Vivobook X1504VA Core i5 14th Gen",
+    "keySpecs": [
+      "Core i5 14th Gen",
+      "1504VA"
+    ],
     "brand": "ASUS",
     "categories": [
       "brand-new-laptops",
@@ -696,6 +773,11 @@
     "slug": "asus-vivobook-x1404va-core-5-120u",
     "sku": null,
     "name": "ASUS Vivobook X1404VA Core 5 120U",
+    "fullName": "ASUS Vivobook X1404VA Core 5 120U",
+    "keySpecs": [
+      "Core 5 120U",
+      "1404VA"
+    ],
     "brand": "ASUS",
     "categories": [
       "brand-new-laptops",
@@ -730,6 +812,11 @@
     "slug": "asus-vivobook-x1404va-core-i3-13th-gen",
     "sku": null,
     "name": "ASUS Vivobook X1404VA Core i3 13th Gen",
+    "fullName": "ASUS Vivobook X1404VA Core i3 13th Gen",
+    "keySpecs": [
+      "Core i3 13th Gen",
+      "1404VA"
+    ],
     "brand": "ASUS",
     "categories": [
       "brand-new-laptops",
@@ -764,6 +851,10 @@
     "slug": "asus-vivobook-f1504va",
     "sku": null,
     "name": "ASUS Vivobook F1504VA",
+    "fullName": "ASUS Vivobook F1504VA",
+    "keySpecs": [
+      "1504VA"
+    ],
     "brand": "ASUS",
     "categories": [
       "brand-new-laptops",
@@ -798,6 +889,10 @@
     "slug": "asus-vivobook-f1605v-core-i7-1355u",
     "sku": null,
     "name": "ASUS Vivobook F1605V Core i7-1355U",
+    "fullName": "ASUS Vivobook F1605V Core i7-1355U",
+    "keySpecs": [
+      "Core i7-1355U"
+    ],
     "brand": "ASUS",
     "categories": [
       "brand-new-laptops",
@@ -832,6 +927,10 @@
     "slug": "hp-250r-g10-core-5",
     "sku": null,
     "name": "HP 250R G10 Core 5",
+    "fullName": "HP 250R G10 Core 5",
+    "keySpecs": [
+      "Core 5"
+    ],
     "brand": "HP",
     "categories": [
       "brand-new-laptops",
@@ -866,6 +965,8 @@
     "slug": "hp-omnibook-3",
     "sku": null,
     "name": "HP OmniBook 3",
+    "fullName": "HP OmniBook 3",
+    "keySpecs": [],
     "brand": "HP",
     "categories": [
       "brand-new-laptops",
@@ -900,6 +1001,8 @@
     "slug": "hp-15-fc0196n",
     "sku": null,
     "name": "HP 15-fc0196n",
+    "fullName": "HP 15-fc0196n",
+    "keySpecs": [],
     "brand": "HP",
     "categories": [
       "brand-new-laptops",
@@ -934,6 +1037,10 @@
     "slug": "hp-15-fc0534au-ryzen-3-7320u",
     "sku": null,
     "name": "HP 15-fc0534AU Ryzen 3-7320U",
+    "fullName": "HP 15-fc0534AU Ryzen 3-7320U",
+    "keySpecs": [
+      "Ryzen 3-7320U"
+    ],
     "brand": "HP",
     "categories": [
       "brand-new-laptops",
@@ -968,6 +1075,10 @@
     "slug": "hp-15-fd0689tu-core-5-120u",
     "sku": null,
     "name": "HP 15-fd0689TU Core 5 120U",
+    "fullName": "HP 15-fd0689TU Core 5 120U",
+    "keySpecs": [
+      "Core 5 120U"
+    ],
     "brand": "HP",
     "categories": [
       "brand-new-laptops",
@@ -1002,6 +1113,10 @@
     "slug": "dell-16-dc16251-touchscreen",
     "sku": null,
     "name": "Dell 16 DC16251-5506SLV-PUS Touchscreen",
+    "fullName": "Dell 16 DC16251-5506SLV-PUS Touchscreen",
+    "keySpecs": [
+      "Touchscreen"
+    ],
     "brand": "DELL",
     "categories": [
       "brand-new-laptops",
@@ -1036,6 +1151,10 @@
     "slug": "lenovo-v15-g5irl",
     "sku": null,
     "name": "Lenovo V15 G5IRL (H Processor)",
+    "fullName": "Lenovo V15 G5IRL (H Processor)",
+    "keySpecs": [
+      "H Processor"
+    ],
     "brand": "LENOVO",
     "categories": [
       "brand-new-laptops",
@@ -1070,6 +1189,10 @@
     "slug": "lenovo-v15-g4-core-i3-1315u",
     "sku": null,
     "name": "Lenovo V15 G4 Core i3-1315U",
+    "fullName": "Lenovo V15 G4 Core i3-1315U",
+    "keySpecs": [
+      "Core i3-1315U"
+    ],
     "brand": "LENOVO",
     "categories": [
       "brand-new-laptops",
@@ -1104,6 +1227,10 @@
     "slug": "lenovo-v15-g4-core-i5-13420h",
     "sku": null,
     "name": "Lenovo V15 G4 Core i5-13420H",
+    "fullName": "Lenovo V15 G4 Core i5-13420H",
+    "keySpecs": [
+      "Core i5-13420H"
+    ],
     "brand": "LENOVO",
     "categories": [
       "brand-new-laptops",
@@ -1138,6 +1265,10 @@
     "slug": "msi-modern-15-f13mg-core-i5-1334u",
     "sku": null,
     "name": "MSI Modern 15 F13MG Core i5-1334U",
+    "fullName": "MSI Modern 15 F13MG Core i5-1334U",
+    "keySpecs": [
+      "Core i5-1334U"
+    ],
     "brand": "MSI",
     "categories": [
       "brand-new-laptops",
@@ -1172,6 +1303,10 @@
     "slug": "acer-aspire-a15-51p-core-3",
     "sku": null,
     "name": "Acer Aspire A15-51P Core 3",
+    "fullName": "Acer Aspire A15-51P Core 3",
+    "keySpecs": [
+      "Core 3"
+    ],
     "brand": "ACER",
     "categories": [
       "brand-new-laptops",
@@ -1206,6 +1341,10 @@
     "slug": "dell-latitude-3410-i5-10th",
     "sku": null,
     "name": "Dell Latitude 3410 Core i5 10th Gen",
+    "fullName": "Dell Latitude 3410 Core i5 10th Gen",
+    "keySpecs": [
+      "Core i5 10th Gen"
+    ],
     "brand": "DELL",
     "categories": [
       "used-laptops",
@@ -1240,6 +1379,10 @@
     "slug": "dell-latitude-5400-i5-8th",
     "sku": null,
     "name": "Dell Latitude 5400 Core i5 8th Gen",
+    "fullName": "Dell Latitude 5400 Core i5 8th Gen",
+    "keySpecs": [
+      "Core i5 8th Gen"
+    ],
     "brand": "DELL",
     "categories": [
       "used-laptops",
@@ -1274,6 +1417,10 @@
     "slug": "dell-latitude-5410-i5-10th",
     "sku": null,
     "name": "Dell Latitude 5410 Core i5 10th Gen",
+    "fullName": "Dell Latitude 5410 Core i5 10th Gen",
+    "keySpecs": [
+      "Core i5 10th Gen"
+    ],
     "brand": "DELL",
     "categories": [
       "used-laptops",
@@ -1308,6 +1455,10 @@
     "slug": "dell-latitude-5420-i5-11th",
     "sku": null,
     "name": "Dell Latitude 5420 Core i5 11th Gen",
+    "fullName": "Dell Latitude 5420 Core i5 11th Gen",
+    "keySpecs": [
+      "Core i5 11th Gen"
+    ],
     "brand": "DELL",
     "categories": [
       "used-laptops",
@@ -1342,6 +1493,10 @@
     "slug": "dell-latitude-5420-i7-11th",
     "sku": null,
     "name": "Dell Latitude 5420 Core i7 11th Gen",
+    "fullName": "Dell Latitude 5420 Core i7 11th Gen",
+    "keySpecs": [
+      "Core i7 11th Gen"
+    ],
     "brand": "DELL",
     "categories": [
       "used-laptops",
@@ -1376,6 +1531,10 @@
     "slug": "dell-latitude-5430-i5-12th",
     "sku": null,
     "name": "Dell Latitude 5430 Core i5 12th Gen",
+    "fullName": "Dell Latitude 5430 Core i5 12th Gen",
+    "keySpecs": [
+      "Core i5 12th Gen"
+    ],
     "brand": "DELL",
     "categories": [
       "used-laptops",
@@ -1410,6 +1569,10 @@
     "slug": "dell-latitude-5480-i5-6th",
     "sku": null,
     "name": "Dell Latitude 5480 Core i5 6th Gen",
+    "fullName": "Dell Latitude 5480 Core i5 6th Gen",
+    "keySpecs": [
+      "Core i5 6th Gen"
+    ],
     "brand": "DELL",
     "categories": [
       "used-laptops",
@@ -1444,6 +1607,10 @@
     "slug": "dell-latitude-5480-i5-7th",
     "sku": null,
     "name": "Dell Latitude 5480 Core i5 7th Gen",
+    "fullName": "Dell Latitude 5480 Core i5 7th Gen",
+    "keySpecs": [
+      "Core i5 7th Gen"
+    ],
     "brand": "DELL",
     "categories": [
       "used-laptops",
@@ -1478,6 +1645,10 @@
     "slug": "dell-latitude-5490-i5-8th",
     "sku": null,
     "name": "Dell Latitude 5490 Core i5 8th Gen",
+    "fullName": "Dell Latitude 5490 Core i5 8th Gen",
+    "keySpecs": [
+      "Core i5 8th Gen"
+    ],
     "brand": "DELL",
     "categories": [
       "used-laptops",
@@ -1512,6 +1683,10 @@
     "slug": "dell-latitude-5580-i5-6th",
     "sku": null,
     "name": "Dell Latitude 5580 Core i5 6th Gen",
+    "fullName": "Dell Latitude 5580 Core i5 6th Gen",
+    "keySpecs": [
+      "Core i5 6th Gen"
+    ],
     "brand": "DELL",
     "categories": [
       "used-laptops",
@@ -1546,6 +1721,10 @@
     "slug": "dell-latitude-7470-i5-6th",
     "sku": null,
     "name": "Dell Latitude 7470 Core i5 6th Gen",
+    "fullName": "Dell Latitude 7470 Core i5 6th Gen",
+    "keySpecs": [
+      "Core i5 6th Gen"
+    ],
     "brand": "DELL",
     "categories": [
       "used-laptops",
@@ -1580,6 +1759,10 @@
     "slug": "dell-latitude-7480-i5-6th",
     "sku": null,
     "name": "Dell Latitude 7480 Core i5 6th Gen",
+    "fullName": "Dell Latitude 7480 Core i5 6th Gen",
+    "keySpecs": [
+      "Core i5 6th Gen"
+    ],
     "brand": "DELL",
     "categories": [
       "used-laptops",
@@ -1614,6 +1797,10 @@
     "slug": "dell-latitude-7480-i7-6th",
     "sku": null,
     "name": "Dell Latitude 7480 Core i7 6th Gen",
+    "fullName": "Dell Latitude 7480 Core i7 6th Gen",
+    "keySpecs": [
+      "Core i7 6th Gen"
+    ],
     "brand": "DELL",
     "categories": [
       "used-laptops",
@@ -1648,6 +1835,10 @@
     "slug": "dell-latitude-7490-i5-8th",
     "sku": null,
     "name": "Dell Latitude 7490 Core i5 8th Gen",
+    "fullName": "Dell Latitude 7490 Core i5 8th Gen",
+    "keySpecs": [
+      "Core i5 8th Gen"
+    ],
     "brand": "DELL",
     "categories": [
       "used-laptops",
@@ -1681,7 +1872,11 @@
     "clientListNo": 38,
     "slug": "hp-elitebook-840-g5-i5-8th",
     "sku": null,
-    "name": "HP Elitebook 840 G5 Core i5 8th Gen",
+    "name": "HP EliteBook 840 G5 Core i5 8th Gen",
+    "fullName": "HP Elitebook 840 G5 Core i5 8th Gen",
+    "keySpecs": [
+      "Core i5 8th Gen"
+    ],
     "brand": "HP",
     "categories": [
       "used-laptops",
@@ -1715,7 +1910,11 @@
     "clientListNo": 39,
     "slug": "hp-elitebook-840-g7-i5-10th",
     "sku": null,
-    "name": "HP Elitebook 840 G7 Core i5 10th Gen",
+    "name": "HP EliteBook 840 G7 Core i5 10th Gen",
+    "fullName": "HP Elitebook 840 G7 Core i5 10th Gen",
+    "keySpecs": [
+      "Core i5 10th Gen"
+    ],
     "brand": "HP",
     "categories": [
       "used-laptops",
@@ -1749,7 +1948,11 @@
     "clientListNo": 40,
     "slug": "hp-elitebook-840-g8-i5-11th",
     "sku": null,
-    "name": "HP Elitebook 840 G8 Core i5 11th Gen",
+    "name": "HP EliteBook 840 G8 Core i5 11th Gen",
+    "fullName": "HP Elitebook 840 G8 Core i5 11th Gen",
+    "keySpecs": [
+      "Core i5 11th Gen"
+    ],
     "brand": "HP",
     "categories": [
       "used-laptops",
@@ -1783,7 +1986,11 @@
     "clientListNo": 41,
     "slug": "lenovo-thinkpad-t14-i7-10th",
     "sku": null,
-    "name": "Lenovo Thinkpad T14 Core i7 10th Gen",
+    "name": "Lenovo ThinkPad T14 Core i7 10th Gen",
+    "fullName": "Lenovo Thinkpad T14 Core i7 10th Gen",
+    "keySpecs": [
+      "Core i7 10th Gen"
+    ],
     "brand": "LENOVO",
     "categories": [
       "used-laptops",
@@ -1817,7 +2024,11 @@
     "clientListNo": 42,
     "slug": "lenovo-thinkpad-l13-i5-11th",
     "sku": null,
-    "name": "Lenovo Thinkpad L13 Core i5 11th Gen",
+    "name": "Lenovo ThinkPad L13 Core i5 11th Gen",
+    "fullName": "Lenovo Thinkpad L13 Core i5 11th Gen",
+    "keySpecs": [
+      "Core i5 11th Gen"
+    ],
     "brand": "LENOVO",
     "categories": [
       "used-laptops",
@@ -1852,6 +2063,10 @@
     "slug": "dcp-650va-ups",
     "sku": null,
     "name": "DCP 650VA UPS",
+    "fullName": "DCP 650VA UPS",
+    "keySpecs": [
+      "650VA"
+    ],
     "brand": "DCP",
     "categories": [
       "ups"
@@ -1885,6 +2100,10 @@
     "slug": "dcp-1200va-ups",
     "sku": null,
     "name": "DCP 1200VA UPS",
+    "fullName": "DCP 1200VA UPS",
+    "keySpecs": [
+      "1200VA"
+    ],
     "brand": "DCP",
     "categories": [
       "ups"
@@ -1918,6 +2137,8 @@
     "slug": "kstar-ups",
     "sku": null,
     "name": "KSTAR UPS",
+    "fullName": "KSTAR UPS",
+    "keySpecs": [],
     "brand": "KSTAR",
     "categories": [
       "ups"
@@ -1951,6 +2172,10 @@
     "slug": "logitech-m90-wired-mouse",
     "sku": null,
     "name": "Logitech M90 Wired Mouse",
+    "fullName": "Logitech M90 Wired Mouse",
+    "keySpecs": [
+      "Wired"
+    ],
     "brand": "LOGITECH",
     "categories": [
       "mice",
@@ -1985,6 +2210,10 @@
     "slug": "t-wolf-v1-rgb-gaming-mouse",
     "sku": null,
     "name": "T Wolf V1 RGB Basic Gaming Mouse",
+    "fullName": "T Wolf V1 RGB Basic Gaming Mouse",
+    "keySpecs": [
+      "RGB"
+    ],
     "brand": "T-WOLF",
     "categories": [
       "mice",
@@ -2019,6 +2248,10 @@
     "slug": "t-volf-t60-mechanical-keyboard",
     "sku": null,
     "name": "T-VOLF T60 Mechanical Keyboard",
+    "fullName": "T-VOLF T60 Mechanical Keyboard",
+    "keySpecs": [
+      "Mechanical"
+    ],
     "brand": "T-VOLF",
     "categories": [
       "keyboards",
@@ -2053,6 +2286,11 @@
     "slug": "turbogear-tc809-keyboard-mouse-combo",
     "sku": null,
     "name": "Turbogear TC809 Wired Keyboard & Mouse Combo",
+    "fullName": "Turbogear TC809 Wired Keyboard & Mouse Combo",
+    "keySpecs": [
+      "Wired",
+      "Keyboard + Mouse"
+    ],
     "brand": "TURBOGEAR",
     "categories": [
       "keyboards",
@@ -2088,6 +2326,8 @@
     "slug": "microlab-m890bt-subwoofer",
     "sku": null,
     "name": "Microlab M890BT Subwoofer",
+    "fullName": "Microlab M890BT Subwoofer",
+    "keySpecs": [],
     "brand": "MICROLAB",
     "categories": [
       "speakers",
@@ -2122,6 +2362,10 @@
     "slug": "msi-gtx-1660-super-6gb",
     "sku": null,
     "name": "MSI GTX 1660 Super 6GB Graphics Card",
+    "fullName": "MSI GTX 1660 Super 6GB Graphics Card",
+    "keySpecs": [
+      "6GB"
+    ],
     "brand": "MSI",
     "categories": [
       "graphics-cards",
@@ -2155,7 +2399,11 @@
     "clientListNo": 56,
     "slug": "ezviz-h8c-pro-4g",
     "sku": null,
-    "name": "EZVIZ H8c Pro 4G",
+    "name": "EZVIZ H8c Pro 4G Camera",
+    "fullName": "EZVIZ H8c Pro 4G",
+    "keySpecs": [
+      "4G"
+    ],
     "brand": "EZVIZ",
     "categories": [
       "cctv"

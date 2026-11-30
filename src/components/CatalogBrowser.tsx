@@ -74,7 +74,7 @@ export function CatalogBrowser({
     }
     if (searchText.trim()) {
       const q = searchText.toLowerCase();
-      list = list.filter((p) => `${p.name} ${p.brand} ${p.category} ${p.shortSpecs}`.toLowerCase().includes(q));
+      list = list.filter((p) => `${p.name} ${p.fullName} ${p.brand} ${p.category} ${p.shortSpecs} ${p.keySpecs.join(' ')}`.toLowerCase().includes(q));
     }
     return list;
   }, [onlyOnSale, selectedCategory, searchText]);
@@ -118,7 +118,7 @@ export function CatalogBrowser({
   const matchingCategories = useMemo(() => {
     const q = searchText.trim().toLowerCase();
     if (!q || currentCat) return [];
-    return CATEGORIES.filter((c) => [c.name, ...c.aliases].some((n) => n.toLowerCase().includes(q))).slice(0, 8);
+    return CATEGORIES.filter((c) => c.count > 0 && [c.name, ...c.aliases].some((n) => n.toLowerCase().includes(q))).slice(0, 8);
   }, [searchText, currentCat]);
 
   const activeFilterCount = selectedBrands.length + (availability !== 'all' ? 1 : 0) + (maxPrice < priceCeiling ? 1 : 0) + (condition !== 'all' ? 1 : 0);

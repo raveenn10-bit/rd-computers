@@ -53,7 +53,7 @@ export function Header() {
   }, []);
   const suggestions = query.trim().length > 1
     ? PRODUCTS.filter((p) =>
-        `${p.name} ${p.brand} ${p.category} ${p.shortSpecs}`.toLowerCase().includes(query.toLowerCase())
+        `${p.name} ${p.fullName} ${p.brand} ${p.category} ${p.shortSpecs} ${p.keySpecs.join(' ')}`.toLowerCase().includes(query.toLowerCase())
       ).slice(0, 5)
     : [];
 
