@@ -13,8 +13,13 @@ export const contentType = 'image/png';
 export default async function Image({ params }: { params: Promise<{ data: string }> }) {
   const { data } = await params;
   const q = decodeQuote(data);
-  const logo = await readFile(path.join(process.cwd(), 'public/images/rd-logo-quote.png'));
-  const logoSrc = `data:image/png;base64,${logo.toString('base64')}`;
+  let logoSrc: string | null = null;
+  try {
+    const logo = await readFile(path.join(process.cwd(), 'public/images/rd-logo-quote.png'));
+    logoSrc = `data:image/png;base64,${logo.toString('base64')}`;
+  } catch {
+    logoSrc = null; // fall back to a text wordmark
+  }
   const t = q ? quoteTotals(q.items, q.includeOnlineFee) : null;
   const shown = q?.items.slice(0, 4) ?? [];
   const more = (q?.items.length ?? 0) - shown.length;
@@ -26,8 +31,12 @@ export default async function Image({ params }: { params: Promise<{ data: string
         <div style={{ height: 14, background: '#D71920', display: 'flex' }} />
         <div style={{ display: 'flex', flexDirection: 'column', padding: '36px 56px 0', flex: 1 }}>
           <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start' }}>
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src={logoSrc} alt="" height={64} style={{ height: 64 }} />
+            {logoSrc ? (
+              // eslint-disable-next-line @next/next/no-img-element
+              <img src={logoSrc} alt="" height={64} style={{ height: 64 }} />
+            ) : (
+              <div style={{ display: 'flex', fontSize: 52, fontWeight: 800, color: '#D71920' }}>RD COMPUTERS</div>
+            )}
             <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'flex-end' }}>
               <div style={{ fontSize: 46, fontWeight: 800, color: '#101114', letterSpacing: -1 }}>QUOTATION</div>
               <div style={{ fontSize: 22, color: '#6E727A', marginTop: 4 }}>{q ? q.number : 'Quotation'}</div>
