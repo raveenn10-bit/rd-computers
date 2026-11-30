@@ -3530,5 +3530,169 @@
     "dataIssues": [
       "Stock status not supplied"
     ]
+  },
+  {
+    "id": "rd-v01",
+    "wpId": null,
+    "clientListNo": null,
+    "slug": "hdmi-to-vga-converter",
+    "sku": null,
+    "name": "HDMI to VGA Converter",
+    "fullName": "HDMI to VGA Converter",
+    "keySpecs": [
+      "HDMI to VGA",
+      "1080p HD",
+      "Plug & Play"
+    ],
+    "brand": "",
+    "categories": [
+      "cables-adapters",
+      "accessories-cables"
+    ],
+    "primaryCategory": "cables-adapters",
+    "tags": [],
+    "regularPriceLkr": 850,
+    "salePriceLkr": 850,
+    "discountPercent": 0,
+    "currency": "LKR",
+    "inStock": null,
+    "stockQuantity": null,
+    "condition": null,
+    "warranty": null,
+    "shortDescription": [],
+    "specs": {
+      "Type": "HDMI to VGA"
+    },
+    "images": [
+      "/images/products/converters/hdmi-to-vga-converter.webp"
+    ],
+    "sourceUrl": null,
+    "newPath": "/product/hdmi-to-vga-converter",
+    "dataIssues": [
+      "Stock status not supplied"
+    ]
+  },
+  {
+    "id": "rd-v02",
+    "wpId": null,
+    "clientListNo": null,
+    "slug": "vga-to-hdmi-converter",
+    "sku": null,
+    "name": "VGA to HDMI Converter",
+    "fullName": "VGA to HDMI Converter",
+    "keySpecs": [
+      "VGA to HDMI",
+      "Audio Sync",
+      "USB Powered"
+    ],
+    "brand": "",
+    "categories": [
+      "cables-adapters",
+      "accessories-cables"
+    ],
+    "primaryCategory": "cables-adapters",
+    "tags": [],
+    "regularPriceLkr": 1350,
+    "salePriceLkr": 1350,
+    "discountPercent": 0,
+    "currency": "LKR",
+    "inStock": null,
+    "stockQuantity": null,
+    "condition": null,
+    "warranty": null,
+    "shortDescription": [],
+    "specs": {
+      "Type": "VGA to HDMI"
+    },
+    "images": [
+      "/images/products/converters/vga-to-hdmi-converter.webp"
+    ],
+    "sourceUrl": null,
+    "newPath": "/product/vga-to-hdmi-converter",
+    "dataIssues": [
+      "Stock status not supplied"
+    ]
+  },
+  {
+    "id": "rd-v03",
+    "wpId": null,
+    "clientListNo": null,
+    "slug": "type-c-to-hdmi-converter",
+    "sku": null,
+    "name": "Type-C to HDMI Converter",
+    "fullName": "Type-C to HDMI Converter",
+    "keySpecs": [
+      "USB-C to HDMI",
+      "4K UHD",
+      "Aluminium"
+    ],
+    "brand": "",
+    "categories": [
+      "cables-adapters",
+      "accessories-cables"
+    ],
+    "primaryCategory": "cables-adapters",
+    "tags": [],
+    "regularPriceLkr": 1200,
+    "salePriceLkr": 1200,
+    "discountPercent": 0,
+    "currency": "LKR",
+    "inStock": null,
+    "stockQuantity": null,
+    "condition": null,
+    "warranty": null,
+    "shortDescription": [],
+    "specs": {
+      "Type": "USB-C to HDMI"
+    },
+    "images": [
+      "/images/products/converters/type-c-to-hdmi-converter.webp"
+    ],
+    "sourceUrl": null,
+    "newPath": "/product/type-c-to-hdmi-converter",
+    "dataIssues": [
+      "Stock status not supplied"
+    ]
+  },
+  {
+    "id": "rd-v04",
+    "wpId": null,
+    "clientListNo": null,
+    "slug": "dvi-to-hdmi-converter",
+    "sku": null,
+    "name": "DVI to HDMI Converter",
+    "fullName": "DVI to HDMI Converter",
+    "keySpecs": [
+      "DVI to HDMI",
+      "1080p HD",
+      "Gold Plated"
+    ],
+    "brand": "",
+    "categories": [
+      "cables-adapters",
+      "accessories-cables"
+    ],
+    "primaryCategory": "cables-adapters",
+    "tags": [],
+    "regularPriceLkr": 950,
+    "salePriceLkr": 950,
+    "discountPercent": 0,
+    "currency": "LKR",
+    "inStock": null,
+    "stockQuantity": null,
+    "condition": null,
+    "warranty": null,
+    "shortDescription": [],
+    "specs": {
+      "Type": "DVI to HDMI"
+    },
+    "images": [
+      "/images/products/converters/dvi-to-hdmi-converter.webp"
+    ],
+    "sourceUrl": null,
+    "newPath": "/product/dvi-to-hdmi-converter",
+    "dataIssues": [
+      "Stock status not supplied"
+    ]
   }
 ]

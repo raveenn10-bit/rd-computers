@@ -421,6 +421,26 @@
       "slug": "dp-to-dp-cable-1-5m",
       "title": "DisplayPort to DisplayPort Cable 1.5m – RD Computers",
       "description": "DisplayPort to DisplayPort Cable 1.5m"
+    },
+    {
+      "slug": "hdmi-to-vga-converter",
+      "title": "HDMI to VGA Converter – RD Computers",
+      "description": "HDMI to VGA Converter"
+    },
+    {
+      "slug": "vga-to-hdmi-converter",
+      "title": "VGA to HDMI Converter – RD Computers",
+      "description": "VGA to HDMI Converter"
+    },
+    {
+      "slug": "type-c-to-hdmi-converter",
+      "title": "Type-C to HDMI Converter – RD Computers",
+      "description": "Type-C to HDMI Converter"
+    },
+    {
+      "slug": "dvi-to-hdmi-converter",
+      "title": "DVI to HDMI Converter – RD Computers",
+      "description": "DVI to HDMI Converter"
     }
   ],
   "liveSiteFindings": [

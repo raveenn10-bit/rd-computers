@@ -244,6 +244,15 @@ for i, c in enumerate(CABLES, 1):
         issues=['Stock status not supplied'], _chips=[length] + chips, _stockUnknown=True,
     ))
 
+# ── Converters price list (WhatsApp, 2026-11-30) with client promo images (data/converters-manifest.json) ──
+for i, c in enumerate(json.load(open(os.path.join(ROOT, 'data', 'converters-manifest.json'))), 1):
+    PRODUCTS.append(dict(
+        id=f'rd-v{i:02d}', slug=c['slug'], name=c['name'], regular=c['price'], sale=c['price'],
+        cats=['cables-adapters', 'accessories-cables'], brand='', tags=[], images=[c['image']], short=[],
+        specs={'Type': c['keySpecs'][0]}, warranty=None, condition=None,
+        issues=['Stock status not supplied'], _chips=c['keySpecs'], _stockUnknown=True,
+    ))
+
 assert len({p['slug'] for p in PRODUCTS}) == len(PRODUCTS), 'duplicate product slug'
 assert len({p['name'].lower() for p in PRODUCTS}) == len(PRODUCTS), 'duplicate product name'
 

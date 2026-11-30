@@ -1,0 +1,46 @@
+[
+  {
+    "slug": "hdmi-to-vga-converter",
+    "name": "HDMI to VGA Converter",
+    "price": 850,
+    "image": "/images/products/converters/hdmi-to-vga-converter.webp",
+    "keySpecs": [
+      "HDMI to VGA",
+      "1080p HD",
+      "Plug & Play"
+    ]
+  },
+  {
+    "slug": "vga-to-hdmi-converter",
+    "name": "VGA to HDMI Converter",
+    "price": 1350,
+    "image": "/images/products/converters/vga-to-hdmi-converter.webp",
+    "keySpecs": [
+      "VGA to HDMI",
+      "Audio Sync",
+      "USB Powered"
+    ]
+  },
+  {
+    "slug": "type-c-to-hdmi-converter",
+    "name": "Type-C to HDMI Converter",
+    "price": 1200,
+    "image": "/images/products/converters/type-c-to-hdmi-converter.webp",
+    "keySpecs": [
+      "USB-C to HDMI",
+      "4K UHD",
+      "Aluminium"
+    ]
+  },
+  {
+    "slug": "dvi-to-hdmi-converter",
+    "name": "DVI to HDMI Converter",
+    "price": 950,
+    "image": "/images/products/converters/dvi-to-hdmi-converter.webp",
+    "keySpecs": [
+      "DVI to HDMI",
+      "1080p HD",
+      "Gold Plated"
+    ]
+  }
+]
