@@ -21,7 +21,7 @@ const CAPTIONS = [
   {
     kicker: 'Unwrap the savings',
     title: 'Christmas Mega Sale 2026',
-    body: 'Brand new laptops from Rs. 189,000 and ink tank printers from Rs. 48,500 — while stocks last.',
+    body: 'Brand new laptops from Rs. 189,000 and ink tank printers from Rs. 47,500 — while stocks last.',
   },
 ];
 

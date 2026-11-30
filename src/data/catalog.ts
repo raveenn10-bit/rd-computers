@@ -127,7 +127,7 @@ export function calcOrderTotals(subtotal: number) {
 
 export const ANNOUNCEMENTS = [
   '🎄 Christmas Offers — Brand new laptops from Rs. 189,000 · Free ASUS backpack on selected models',
-  '🖨️ HP, Epson & Canon ink tank printers from Rs. 48,500',
+  '🖨️ HP, Epson & Canon ink tank printers from Rs. 47,500',
   '📞 Call or WhatsApp 077 393 5750 | Open 9.30 AM – 6.30 PM',
   '💳 Cash · Card · Bank Transfer · KOKO accepted',
 ];
@@ -148,7 +148,7 @@ export const HERO_SLIDES: HeroSlide[] = [
     id: 'printers',
     badge: 'INK TANK PRINTERS',
     title: 'Print Smarter. Work Faster.',
-    subtitle: 'Reliable, sharp and built for everyday tasks — HP Smart Tank, Epson EcoTank and Canon PIXMA from Rs. 48,500.',
+    subtitle: 'Reliable, sharp and built for everyday tasks — HP Smart Tank, Epson EcoTank and Canon PIXMA from Rs. 47,500.',
     ctaLabel: 'Shop Printers',
     ctaHref: '/category/printers',
     secondaryLabel: 'All Products',

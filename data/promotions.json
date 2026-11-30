@@ -38,27 +38,33 @@
     },
     {
       "productId": "584",
-      "regularPriceLkr": 49500,
-      "salePriceLkr": 48500,
-      "discountPercent": 2
+      "regularPriceLkr": 53000,
+      "salePriceLkr": 47500,
+      "discountPercent": 10
     },
     {
       "productId": "582",
-      "regularPriceLkr": 69000,
-      "salePriceLkr": 65000,
-      "discountPercent": 6
+      "regularPriceLkr": 68000,
+      "salePriceLkr": 63500,
+      "discountPercent": 7
     },
     {
       "productId": "581",
-      "regularPriceLkr": 60500,
-      "salePriceLkr": 59000,
-      "discountPercent": 2
+      "regularPriceLkr": 65000,
+      "salePriceLkr": 57500,
+      "discountPercent": 12
     },
     {
       "productId": "578",
-      "regularPriceLkr": 53500,
-      "salePriceLkr": 51000,
-      "discountPercent": 5
+      "regularPriceLkr": 57000,
+      "salePriceLkr": 50000,
+      "discountPercent": 12
+    },
+    {
+      "productId": "rd-p01",
+      "regularPriceLkr": 52000,
+      "salePriceLkr": 48000,
+      "discountPercent": 8
     }
   ],
   "bundles": [

@@ -253,6 +253,23 @@ for i, c in enumerate(json.load(open(os.path.join(ROOT, 'data', 'converters-mani
         issues=['Stock status not supplied'], _chips=c['keySpecs'], _stockUnknown=True,
     ))
 
+# ── Christmas printer offers (client promo posters, WhatsApp 2026-11-30): normal → discount price ──
+PROMO = '/images/products/promos/'
+PRINTER_OFFERS = {578: (57000, 50000, 'canon-pixma-g2010'), 581: (65000, 57500, 'canon-pixma-g3010'),
+                  582: (68000, 63500, 'epson-ecotank-l3210'), 584: (53000, 47500, 'hp-smart-tank-520')}
+for p in PRODUCTS:
+    if p['id'] in PRINTER_OFFERS:
+        p['regular'], p['sale'], img = PRINTER_OFFERS[p['id']]
+        p['images'] = p['images'][:1] + [PROMO + img + '-christmas.webp'] + p['images'][1:]
+PRODUCTS.append(dict(
+    id='rd-p01', slug='canon-lbp6030-laser-printer', name='Canon LBP6030 Laser Printer', regular=52000, sale=48000,
+    cats=['printers'], brand='CANON', tags=['CANON', 'LASER', 'PRINTERS'], images=[PROMO + 'canon-lbp6030-christmas.webp'],
+    short=['Mono laser print', '18 ppm print speed', 'Compact design', '01 Year Warranty'],
+    specs={'Model': 'Canon LBP6030', 'Type': 'Mono Laser Printer', 'Print Speed': '18 ppm'},
+    warranty='01 Year Warranty', condition='Brand New', issues=[],
+    _chips=['Mono Laser', '18 ppm', 'Compact'], _stockUnknown=True,
+))
+
 assert len({p['slug'] for p in PRODUCTS}) == len(PRODUCTS), 'duplicate product slug'
 assert len({p['name'].lower() for p in PRODUCTS}) == len(PRODUCTS), 'duplicate product name'
 

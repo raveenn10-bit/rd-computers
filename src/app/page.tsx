@@ -14,7 +14,7 @@ import { BRANDS, TOP_LEVEL_CATEGORIES, PRODUCTS, SERVICES, Product } from '@/dat
 
 const PROMO_BANNERS = [
   { title: 'Brand New Laptops', tag: 'ASUS • Dell • HP', sub: 'From Rs. 189,000', href: '/category/brand-new-laptops', img: '/images/promo-office-pcs.webp', dark: false },
-  { title: 'Ink Tank Printers', tag: 'HP • Epson • Canon', sub: 'From Rs. 48,500', href: '/category/printers', img: '/images/promo-printers.webp', dark: false },
+  { title: 'Ink Tank Printers', tag: 'HP • Epson • Canon', sub: 'From Rs. 47,500', href: '/category/printers', img: '/images/promo-printers.webp', dark: false },
   { title: 'PC Casings', tag: 'GAMDIAS', sub: 'ARGB Mid-Tower Cases', href: '/category/computer-casing', img: '/images/promo-gpu.webp', dark: true },
   { title: 'Build Your Own PC', tag: 'Quote on WhatsApp', sub: 'Pick parts, get a price', href: '/pc-builder', img: '/images/promo-gaming-laptops.webp', dark: true },
 ];
