@@ -9,6 +9,7 @@ import { ProductCard } from '@/components/ProductCard';
 import { QuickViewModal } from '@/components/QuickViewModal';
 import { CustomPCBuilder } from '@/components/CustomPCBuilder';
 import { ChristmasScene3D } from '@/components/christmas/ChristmasScene3D';
+import { PromoVideoHero } from '@/components/PromoVideoHero';
 import { BRANDS, CATEGORIES, PRODUCTS, SERVICES, Product } from '@/data/catalog';
 
 const PROMO_BANNERS = [
@@ -28,6 +29,8 @@ export default function HomePage() {
 
   return (
     <div>
+      <PromoVideoHero />
+
       <div data-fx="hero-out" className="overflow-hidden">
         <HeroSlider />
       </div>
