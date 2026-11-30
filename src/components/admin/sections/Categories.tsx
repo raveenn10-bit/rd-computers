@@ -55,7 +55,7 @@ export function CategoriesSection({ ctx }: { ctx: AdminCtx }) {
 
   return (
     <div>
-      <SectionHeader title="Categories" sub="කාණ්ඩ නම් වෙනස් කිරීම / මෙනුවෙන් සැඟවීම. Empty name box = keep the current name. Categories with no products are hidden automatically." onBack={ctx.back} />
+      <SectionHeader title="Categories" sub="Rename categories or hide them from the menu. Leave the name empty to keep the current value. Empty categories are hidden automatically." onBack={ctx.back} />
       <Card className="mb-4">
         <h2 className="font-semibold">Add a new category</h2>
         <div className="mt-3 flex flex-col sm:flex-row gap-2">

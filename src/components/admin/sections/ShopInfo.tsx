@@ -36,7 +36,7 @@ export function ShopInfoSection({ ctx }: { ctx: AdminCtx }) {
   };
   return (
     <div>
-      <SectionHeader title="Shop details" sub="ආයතනයේ දුරකථන, WhatsApp, ලිපිනය, විවෘත වේලාවන් සහ social links. Empty = keep current value (grey)." onBack={ctx.back} />
+      <SectionHeader title="Shop Details" sub="Manage phone, WhatsApp, address, opening hours and social links. Leave a field empty to keep the current value shown in grey." onBack={ctx.back} />
       <Card className="grid sm:grid-cols-2 gap-4">
         {FIELDS.map((f) => (
           <Field key={f.key} label={f.label} hint={f.hint}>

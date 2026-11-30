@@ -13,13 +13,7 @@ import { Bells, Bokeh, ChristmasTree, FairyLights, GiftStack } from '@/component
 import { PromoVideoHero } from '@/components/PromoVideoHero';
 import { TOP_LEVEL_CATEGORIES, PRODUCTS, SERVICES, Product } from '@/data/catalog';
 import { BrandShowcase } from '@/components/BrandShowcase';
-
-const PROMO_BANNERS = [
-  { title: 'Brand New Laptops', tag: 'ASUS • Dell • HP', sub: 'From Rs. 189,000', href: '/category/brand-new-laptops', img: '/images/promo-office-pcs.webp', dark: false },
-  { title: 'Ink Tank Printers', tag: 'HP • Epson • Canon', sub: 'From Rs. 47,500', href: '/category/printers', img: '/images/promo-printers.webp', dark: false },
-  { title: 'PC Casings', tag: 'GAMDIAS', sub: 'ARGB Mid-Tower Cases', href: '/category/computer-casing', img: '/images/promo-gpu.webp', dark: true },
-  { title: 'Build Your Own PC', tag: 'Quote on WhatsApp', sub: 'Pick parts, get a price', href: '/shop?tab=pc-builder', img: '/images/promo-gaming-laptops.webp', dark: true },
-];
+import { ChristmasCampaignBanners } from '@/components/ChristmasCampaignBanners';
 
 export default function HomePage() {
   const [quickViewProduct, setQuickViewProduct] = useState<Product | null>(null);
@@ -103,27 +97,7 @@ export default function HomePage() {
         <Bells className="absolute top-8 right-3 sm:right-6 w-11 sm:w-14 z-10" delay={0.6} />
       </section>
 
-      {/* Promotional Banners Bento Grid */}
-      <section className="max-w-7xl mx-auto px-4 py-12 [perspective:1400px]">
-        <div data-fx="stagger3d" className="m-rail rail-wide grid grid-cols-1 md:grid-cols-2 gap-4">
-          {PROMO_BANNERS.map((b) => (
-            <Link
-              key={b.title}
-              href={b.href}
-              data-fx="parallax"
-              className="group relative h-56 rounded-2xl overflow-hidden border border-gray-200 shadow-sm flex items-end p-6"
-            >
-              <Image src={b.img} alt={b.title} fill className="object-cover group-hover:scale-105 transition-transform duration-500" />
-              <div className={`absolute inset-0 ${b.dark ? 'bg-gradient-to-t from-[#101114]/90 via-[#101114]/35 to-transparent' : 'bg-gradient-to-t from-[#101114]/80 via-[#101114]/20 to-transparent'}`} />
-              <div className="relative z-10 text-white">
-                <span className="px-2.5 py-0.5 rounded bg-[#D71920] text-[10px] font-bold uppercase tracking-wider">{b.tag}</span>
-                <h3 className="font-heading font-bold text-xl mt-2">{b.title}</h3>
-                <p className="text-xs text-gray-200">{b.sub} →</p>
-              </div>
-            </Link>
-          ))}
-        </div>
-      </section>
+      <ChristmasCampaignBanners />
 
       <section className="bg-[#F4F5F7] py-12">
         <div className="max-w-7xl mx-auto px-4">

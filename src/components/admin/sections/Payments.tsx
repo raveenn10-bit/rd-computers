@@ -23,7 +23,7 @@ export function PaymentsSection({ ctx }: { ctx: AdminCtx }) {
   };
   return (
     <div>
-      <SectionHeader title="Payments" sub="ගෙවීම් ක්‍රම on/off සහ online order ගාස්තුව." onBack={ctx.back} />
+      <SectionHeader title="Payments" sub="Manage accepted payment methods and the online order fee." onBack={ctx.back} />
       <div className="space-y-6">
         <Card className="space-y-3">
           <h2 className="font-heading font-bold text-lg">Payment methods shown on the website</h2>

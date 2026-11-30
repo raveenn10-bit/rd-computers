@@ -20,7 +20,7 @@ export function HomepageSection({ ctx }: { ctx: AdminCtx }) {
 
   return (
     <div>
-      <SectionHeader title="Homepage text" sub="මුල් පිටුවේ අකුරු. Leave a box empty to keep the original text (shown in grey)." onBack={ctx.back} />
+      <SectionHeader title="Homepage Content" sub="Edit the homepage text. Leave a field empty to keep the original value shown in grey." onBack={ctx.back} />
       <div className="space-y-6">
         <Card className="space-y-4">
           <h2 className="font-heading font-bold text-lg">Big headline on the video</h2>

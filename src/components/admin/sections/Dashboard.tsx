@@ -1,6 +1,7 @@
 'use client';
 
 import { useMemo } from 'react';
+import { Boxes, CircleDollarSign, FolderTree, PackageCheck, Sparkles, Tags } from 'lucide-react';
 import type { AdminCtx } from '@/components/admin/AdminApp';
 import { STOCK_FROM_LABEL } from '@/components/admin/ui';
 
@@ -63,28 +64,38 @@ export function Dashboard({ ctx }: { ctx: AdminCtx }) {
     { label: 'Christmas decor', sub: 'Snow, lights, trees on/off', view: 'christmas', tone: 'bg-violet-50' },
   ];
 
-  const stat = (label: string, value: number | string, note: string, view?: string) => (
-    <button type="button" onClick={() => view && ctx.go(view)} className="text-left rounded-2xl bg-white border border-gray-100 p-5 hover:border-gray-300 transition">
-      <p className="text-sm font-semibold text-gray-700">{label}</p>
-      <p className="mt-3 font-heading text-4xl font-semibold tracking-tight">{value}</p>
+  const statIcons = [Boxes, Tags, PackageCheck, CircleDollarSign, FolderTree, Sparkles];
+  let statIndex = 0;
+  const stat = (label: string, value: number | string, note: string, view?: string) => {
+    const Icon = statIcons[statIndex++ % statIcons.length];
+    return (
+    <button type="button" onClick={() => view && ctx.go(view)} className="group text-left rounded-2xl bg-white border border-gray-200 p-5 hover:border-[#D71920]/40 hover:shadow-[0_18px_40px_-28px_rgba(215,25,32,0.55)] transition">
+      <span className="flex items-center justify-between gap-3">
+        <span className="text-sm font-semibold text-gray-600">{label}</span>
+        <span className="w-9 h-9 rounded-xl bg-[#D71920]/8 text-[#D71920] grid place-items-center group-hover:bg-[#D71920] group-hover:text-white transition"><Icon className="w-4 h-4" /></span>
+      </span>
+      <p className="mt-4 font-heading text-4xl font-bold tracking-tight text-[#101114]">{value}</p>
       <p className="mt-2 text-xs text-gray-500">{note}</p>
     </button>
-  );
+    );
+  };
 
   return (
-    <div>
-      <div className="flex flex-wrap items-end justify-between gap-4">
+    <div className="max-w-[1180px]">
+      <div className="flex flex-wrap items-center justify-between gap-4">
         <div>
-          <h1 className="font-heading font-bold text-3xl">Dashboard</h1>
-          <p className="mt-1 text-gray-500">Welcome back! Here’s what’s on your website today. · ආයුබෝවන්!</p>
+          <span className="inline-flex items-center gap-2 text-[11px] font-bold uppercase tracking-[0.18em] text-[#D71920]"><span className="w-1.5 h-1.5 rounded-full bg-[#D71920]" />Store overview</span>
+          <h1 className="mt-2 font-heading font-bold text-3xl sm:text-4xl tracking-tight">Dashboard</h1>
+          <p className="mt-1 text-sm sm:text-base text-gray-500">Welcome back. Here is what is happening across your website today.</p>
         </div>
-        <button type="button" onClick={() => ctx.go('products', '__new__')} className="h-11 px-5 rounded-full bg-[#101114] text-white text-sm font-semibold hover:bg-[#D71920]">+ New product</button>
+        <button type="button" onClick={() => ctx.go('products', '__new__')} className="h-11 px-5 rounded-xl bg-[#101114] text-white text-sm font-semibold hover:bg-[#D71920] transition shadow-lg shadow-black/10">+ New Product</button>
       </div>
 
-      <div className="mt-6 grid grid-cols-2 lg:grid-cols-4 gap-3">
+      <div className="mt-7 grid sm:grid-cols-2 xl:grid-cols-4 gap-3">
         {quick.map((q) => (
-          <button key={q.label} type="button" onClick={() => ctx.go(q.view, q.q)} className={`${q.tone} text-left rounded-xl px-4 py-3 hover:brightness-95 transition`}>
-            <span className="flex items-center justify-between text-sm font-semibold">{q.label} <span aria-hidden>↗</span></span>
+          <button key={q.label} type="button" onClick={() => ctx.go(q.view, q.q)} className={`${q.tone} relative overflow-hidden text-left rounded-2xl border border-black/5 px-4 py-4 hover:-translate-y-0.5 hover:shadow-md transition`}>
+            <span className="absolute inset-y-0 left-0 w-1 bg-[#D71920]" />
+            <span className="flex items-center justify-between text-sm font-semibold text-[#101114]">{q.label}</span>
             <span className="block text-xs text-gray-500 mt-0.5">{q.sub}</span>
           </button>
         ))}
@@ -101,7 +112,7 @@ export function Dashboard({ ctx }: { ctx: AdminCtx }) {
             {stat('Christmas decor', `${decorOn}/6`, 'Decorations switched on', 'christmas')}
           </div>
 
-          <div className="rounded-2xl bg-white border border-gray-100 p-5">
+          <div className="rounded-2xl bg-white border border-gray-200 p-5 sm:p-6">
             <div className="flex items-center justify-between">
               <h2 className="font-semibold">Products by category</h2>
               <span className="text-xs text-gray-500">{live.length} total</span>
@@ -110,7 +121,7 @@ export function Dashboard({ ctx }: { ctx: AdminCtx }) {
               {perCat.map((c) => (
                 <div key={c.name} className="flex-1 min-w-0 h-full flex flex-col justify-end items-center gap-2">
                   <span className="text-xs font-semibold text-gray-600">{c.n}</span>
-                  <div className="w-full max-w-[44px] rounded-t-lg bg-gradient-to-t from-[#ffe6a8]/40 to-[#FFC94D]" style={{ height: `${(c.n / maxN) * 100}%`, minHeight: 6 }} />
+                  <div className="w-full max-w-[44px] rounded-t-lg bg-gradient-to-t from-[#101114] to-[#D71920] shadow-[0_8px_20px_-12px_rgba(215,25,32,0.8)]" style={{ height: `${(c.n / maxN) * 100}%`, minHeight: 6 }} />
                   <span className="w-full truncate text-center text-[10px] sm:text-xs text-gray-500" title={c.name}>{c.name.split(' ')[0]}</span>
                 </div>
               ))}
@@ -119,7 +130,7 @@ export function Dashboard({ ctx }: { ctx: AdminCtx }) {
         </div>
 
         <div className="space-y-4">
-          <div className="rounded-2xl bg-white border border-gray-100 p-5">
+          <div className="rounded-2xl bg-white border border-gray-200 p-5">
             <h2 className="font-semibold">Stock overview</h2>
             <ul className="mt-4 space-y-3">
               {([
@@ -136,7 +147,7 @@ export function Dashboard({ ctx }: { ctx: AdminCtx }) {
             </ul>
           </div>
 
-          <div className="rounded-2xl bg-white border border-gray-100 p-5">
+          <div className="rounded-2xl bg-white border border-gray-200 p-5">
             <h2 className="font-semibold">Active offers</h2>
             <ul className="mt-3 divide-y divide-gray-100">
               {onSale.slice(0, 5).map((p) => (

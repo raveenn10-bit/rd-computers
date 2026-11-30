@@ -23,7 +23,7 @@ export function ChristmasSection({ ctx }: { ctx: AdminCtx }) {
   const save = async () => { setSaving(true); await ctx.save('site', draft, 'Update Christmas decorations'); setSaving(false); };
   return (
     <div>
-      <SectionHeader title="Christmas decorations" sub="නත්තල් සැරසිලි on/off. After the season, tap “Turn everything off”." onBack={ctx.back} />
+      <SectionHeader title="Christmas Decorations" sub="Control seasonal decorations. After the season, select Turn everything off." onBack={ctx.back} />
       <Card className="space-y-3">
         <button type="button" onClick={() => setAll(allOff)} className="h-11 px-4 rounded-lg border border-gray-300 text-sm font-semibold">
           {allOff ? 'Turn everything on' : 'Turn everything off'}

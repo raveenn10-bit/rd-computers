@@ -37,14 +37,14 @@ export type AdminCtx = {
 type Status = { authed: boolean; configured: { password: boolean; github: boolean }; deploy: { state: string } | null };
 
 const TILES = [
-  { id: 'dashboard', icon: 'LayoutGrid', title: 'Dashboard', si: 'මුල් තිරය', desc: 'Overview of your website' },
-  { id: 'products', icon: 'Package', title: 'Products', si: 'භාණ්ඩ', desc: 'Add, edit or delete products and photos' },
-  { id: 'prices', icon: 'Tag', title: 'Prices & Stock', si: 'මිල සහ තොග', desc: 'Change prices, discounts, stock and hide items' },
-  { id: 'categories', icon: 'FolderTree', title: 'Categories', si: 'කාණ්ඩ', desc: 'Add, rename, hide or delete categories' },
-  { id: 'home', icon: 'House', title: 'Homepage', si: 'මුල් පිටුව', desc: 'Headline, top bar messages, Christmas sale' },
-  { id: 'info', icon: 'Store', title: 'Shop details', si: 'ආයතන විස්තර', desc: 'Phone, WhatsApp, email, address, hours, social links' },
-  { id: 'payments', icon: 'CreditCard', title: 'Payments', si: 'ගෙවීම් ක්‍රම', desc: 'Payment methods on/off and the online fee' },
-  { id: 'christmas', icon: 'TreePine', title: 'Christmas decor', si: 'නත්තල් සැරසිලි', desc: 'Snow, lights, trees, bells and gifts on/off' },
+  { id: 'dashboard', icon: 'LayoutGrid', title: 'Dashboard', desc: 'Overview of your website' },
+  { id: 'products', icon: 'Package', title: 'Products', desc: 'Add, edit or delete products and photos' },
+  { id: 'prices', icon: 'Tag', title: 'Prices & Stock', desc: 'Change prices, discounts, stock and hide items' },
+  { id: 'categories', icon: 'FolderTree', title: 'Categories', desc: 'Add, rename, hide or delete categories' },
+  { id: 'home', icon: 'House', title: 'Homepage', desc: 'Headline, top bar messages and Christmas sale' },
+  { id: 'info', icon: 'Store', title: 'Shop Details', desc: 'Phone, WhatsApp, address, hours and social links' },
+  { id: 'payments', icon: 'CreditCard', title: 'Payments', desc: 'Payment methods and online fee' },
+  { id: 'christmas', icon: 'TreePine', title: 'Christmas Decor', desc: 'Snow, lights, trees, bells and gifts' },
 ] as const;
 type TileId = (typeof TILES)[number]['id'];
 
@@ -156,22 +156,23 @@ export function AdminApp() {
   const authedReady = Boolean(status?.authed && ctx);
 
   return (
-    <div className="fixed inset-0 z-[100] overflow-y-auto text-[#101114] bg-[linear-gradient(135deg,#fdf1f1_0%,#f5f6f8_40%,#eef3fa_100%)]">
-      <div className="mx-auto max-w-[1400px] p-0 lg:p-6">
-        <div className="min-h-screen lg:min-h-[calc(100vh-48px)] lg:rounded-[28px] lg:bg-white/70 lg:backdrop-blur-xl lg:border lg:border-white lg:shadow-[0_30px_80px_-40px_rgba(16,17,20,0.35)] lg:grid lg:grid-cols-[250px_1fr]">
+    <div className="fixed inset-0 z-[100] overflow-y-auto text-[#101114] bg-[#f3f4f6]">
+      <div className="mx-auto max-w-[1500px] p-0 lg:p-5">
+        <div className="min-h-screen lg:min-h-[calc(100vh-40px)] lg:rounded-[26px] lg:bg-white lg:border lg:border-gray-200 lg:shadow-[0_24px_70px_-38px_rgba(16,17,20,0.45)] lg:grid lg:grid-cols-[270px_1fr] overflow-hidden">
           {/* Sidebar */}
           <aside className={`${authedReady ? '' : 'lg:hidden'} ${navOpen ? 'fixed inset-0 z-[140] bg-black/40 lg:static lg:bg-transparent' : 'hidden lg:block'}`} onClick={(e) => e.target === e.currentTarget && setNavOpen(false)}>
-            <div className="h-full w-[260px] lg:w-auto bg-white lg:bg-transparent p-5 flex flex-col">
-              <div className="flex items-center gap-2 px-2">
+            <div className="h-full w-[270px] lg:w-auto bg-white border-r border-gray-100 p-5 flex flex-col">
+              <div className="flex items-center gap-3 px-2 py-1">
                 <Image src="/images/rd-logo-stacked.webp" alt="RD Computers" width={640} height={317} className="h-10 w-auto" />
-                <span className="text-xs font-bold text-gray-400 uppercase tracking-wider">Admin</span>
+                <span className="rounded-full bg-[#D71920]/10 px-2.5 py-1 text-[10px] font-bold text-[#D71920] uppercase tracking-[0.16em]">Admin</span>
               </div>
-              <nav className="mt-8 space-y-1" aria-label="Admin sections">
+              <p className="mt-8 px-3 text-[10px] font-bold uppercase tracking-[0.18em] text-gray-400">Workspace</p>
+              <nav className="mt-3 space-y-1.5" aria-label="Admin sections">
                 {TILES.map((t) => {
                   const active = view === t.id;
                   return (
                     <button key={t.id} type="button" onClick={() => { ctx?.go(t.id); setNavOpen(false); }}
-                      className={`w-full flex items-center gap-3 h-11 px-3 rounded-xl text-sm font-semibold transition ${active ? 'bg-[#101114] text-white' : 'text-gray-600 hover:bg-white hover:text-[#101114]'}`}>
+                      className={`w-full flex items-center gap-3 h-11 px-3.5 rounded-xl text-sm font-semibold transition ${active ? 'bg-[#101114] text-white shadow-lg shadow-black/10' : 'text-gray-600 hover:bg-gray-100 hover:text-[#101114]'}`}>
                       <CategoryIcon name={t.icon} className="w-[18px] h-[18px]" /> {t.title}
                       {t.id === 'products' && ctx && <span className={`ml-auto text-xs ${active ? 'text-white/70' : 'text-gray-400'}`}>{ctx.catalog.length}</span>}
                     </button>
@@ -179,7 +180,7 @@ export function AdminApp() {
                 })}
               </nav>
               <div className="mt-auto pt-6 space-y-2">
-                <button type="button" onClick={() => { ctx?.go('products', '__new__'); setNavOpen(false); }} className="w-full h-11 rounded-full bg-[#101114] text-white text-sm font-semibold hover:bg-[#D71920] transition">+ Add Product</button>
+                <button type="button" onClick={() => { ctx?.go('products', '__new__'); setNavOpen(false); }} className="w-full h-11 rounded-xl bg-[#D71920] text-white text-sm font-semibold hover:bg-[#B01218] transition shadow-lg shadow-red-900/10">+ Add Product</button>
                 <a href="/" target="_blank" rel="noopener noreferrer" className="block text-center text-sm font-semibold text-gray-500 hover:text-[#101114] py-2">View website ↗</a>
                 <button type="button" onClick={logout} className="w-full text-sm font-semibold text-gray-500 hover:text-red-600 py-2">Log out</button>
               </div>
@@ -188,7 +189,7 @@ export function AdminApp() {
 
           <div className="min-w-0">
             {/* Top bar */}
-            <header className="sticky top-0 z-20 bg-white/80 lg:bg-transparent backdrop-blur border-b border-gray-200 lg:border-0">
+            <header className="sticky top-0 z-20 bg-white/90 backdrop-blur-xl border-b border-gray-100">
               <div className="px-4 sm:px-6 lg:px-8 h-16 lg:h-20 flex items-center gap-3">
                 {authedReady && (
                   <button type="button" onClick={() => setNavOpen(true)} className="lg:hidden w-10 h-10 rounded-lg border border-gray-200 grid place-items-center" aria-label="Open menu">☰</button>
@@ -222,7 +223,7 @@ export function AdminApp() {
               {status && status.configured.password && !status.authed && (
                 <form onSubmit={login} className="max-w-sm mx-auto mt-10 rounded-2xl bg-white border border-gray-200 p-6 shadow-sm">
                   <h1 className="font-heading font-bold text-2xl">Admin login</h1>
-                  <p className="text-sm text-gray-500 mt-1">පරිපාලක මුරපදය ඇතුළත් කරන්න</p>
+                  <p className="text-sm text-gray-500 mt-1">Enter your administrator password to continue.</p>
                   <label className="block mt-6 text-sm font-semibold" htmlFor="pw">Password</label>
                   <input id="pw" type="password" autoComplete="current-password" value={password} onChange={(e) => setPassword(e.target.value)}
                     className="mt-1.5 w-full h-12 px-3 rounded-lg border border-gray-300 text-base focus:outline-none focus:ring-2 focus:ring-[#D71920]/40" autoFocus />

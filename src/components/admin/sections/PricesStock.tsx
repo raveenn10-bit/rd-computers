@@ -54,7 +54,7 @@ export function PricesStock({ ctx }: { ctx: AdminCtx }) {
 
   return (
     <div>
-      <SectionHeader title="Prices & Stock" sub="මිල, පරණ මිල (කපා හරින), තොග තත්ත්වය සහ වෙබ් අඩවියේ පෙන්වීම. Leave “Price” empty to show “Call / WhatsApp for price”." onBack={ctx.back} />
+      <SectionHeader title="Prices & Stock" sub="Manage prices, previous prices, stock status and product visibility. Leave Price empty to show Call / WhatsApp for price." onBack={ctx.back} />
       <div className="flex flex-col sm:flex-row gap-3 mb-4">
         <input className={inputCls} placeholder="Search products…" value={q} onChange={(e) => setQ(e.target.value)} aria-label="Search products" />
         <select className={`${inputCls} sm:max-w-[240px]`} value={cat} onChange={(e) => setCat(e.target.value)} aria-label="Filter by category">

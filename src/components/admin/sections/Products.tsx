@@ -141,7 +141,7 @@ export function ProductsSection({ ctx }: { ctx: AdminCtx }) {
     const set = (patch: Partial<Form>) => setEditing({ ...f, ...patch });
     return (
       <div>
-        <SectionHeader title={isNew ? 'Add a new product' : 'Edit product'} sub={isNew ? 'නව භාණ්ඩයක් එක් කරන්න' : 'භාණ්ඩ විස්තර වෙනස් කරන්න'} onBack={() => setEditing(null)} />
+        <SectionHeader title={isNew ? 'Add a New Product' : 'Edit Product'} sub={isNew ? 'Create a product with images, pricing and specifications.' : 'Update product details, images, pricing and availability.'} onBack={() => setEditing(null)} />
         <Card className="space-y-5">
           <Field label="Product name" hint="e.g. HP 250 G10 Core i5 Laptop">
             <input className={inputCls} value={f.name} onChange={(e) => set({ name: e.target.value })} />
@@ -217,7 +217,7 @@ export function ProductsSection({ ctx }: { ctx: AdminCtx }) {
 
   return (
     <div>
-      <SectionHeader title="Products" sub="භාණ්ඩ එක් කිරීම / වෙනස් කිරීම. Tap a product to edit it." onBack={ctx.back} />
+      <SectionHeader title="Products" sub="Add or update products. Select a product to edit its details." onBack={ctx.back} />
       <div className="flex flex-col sm:flex-row gap-3 mb-4">
         <input className={inputCls} placeholder="Search products…" value={q} onChange={(e) => setQ(e.target.value)} aria-label="Search products" />
         <button type="button" onClick={startNew} className="h-11 px-5 shrink-0 rounded-lg bg-[#D71920] text-white text-sm font-bold">+ Add new product</button>
