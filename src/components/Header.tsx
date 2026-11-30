@@ -11,6 +11,7 @@ import {
 import { ANNOUNCEMENTS, BUSINESS_INFO, PRODUCTS, TOP_LEVEL_CATEGORIES, priceLabel } from '@/data/catalog';
 import { MegaMenu } from '@/components/nav/MegaMenu';
 import { MobileCategoryNav } from '@/components/nav/MobileCategoryNav';
+import { CategoryIcon } from '@/components/CategoryIcon';
 import { useStore } from '@/store/useStore';
 import { ChristmasLights } from '@/components/christmas/ChristmasLights';
 
@@ -176,6 +177,24 @@ export function Header() {
           </Link>
         </div>
       </div>
+
+      <nav aria-label="Categories" className="lg:hidden border-t border-gray-200/80 bg-white">
+        <div className="flex gap-2 overflow-x-auto no-scrollbar snap-x snap-mandatory scroll-px-4 px-4 py-2">
+          <Link href="/special-offers" className="snap-start shrink-0 inline-flex items-center gap-1.5 h-8 px-3 rounded-full bg-[#D71920] text-white text-xs font-semibold">
+            Special Offers
+          </Link>
+          {TOP_LEVEL_CATEGORIES.map((c) => (
+            <Link
+              key={c.slug}
+              href={`/category/${c.slug}`}
+              className="snap-start shrink-0 inline-flex items-center gap-1.5 h-8 px-3 rounded-full border border-gray-200 bg-[#F4F5F7] text-xs font-medium text-[#101114] active:scale-95 transition"
+            >
+              <CategoryIcon name={c.icon} className="w-3.5 h-3.5 text-gray-500" />
+              {c.navLabel}
+            </Link>
+          ))}
+        </div>
+      </nav>
 
       <nav className="hidden lg:block bg-[#F4F5F7]/80 border-t border-gray-200/80 relative">
         <div className="max-w-7xl mx-auto px-4 flex items-center justify-between h-11 text-sm font-medium">

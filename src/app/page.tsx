@@ -36,7 +36,7 @@ export default function HomePage() {
       </div>
 
       <section className="bg-[#101114] text-white border-y border-gray-800">
-        <div data-fx="stagger3d" className="max-w-7xl mx-auto px-4 py-4 grid grid-cols-2 lg:grid-cols-4 gap-4 text-xs sm:text-sm">
+        <div data-fx="stagger3d" className="m-rail rail-auto max-w-7xl md:mx-auto px-4 py-4 grid grid-cols-2 lg:grid-cols-4 gap-4 text-xs sm:text-sm [&>*]:whitespace-nowrap md:[&>*]:whitespace-normal">
           <div className="flex items-center gap-2.5"><Gift className="w-5 h-5 text-[#FFB800] shrink-0" /><span>Free ASUS Backpack on Selected Laptops</span></div>
           <div className="flex items-center gap-2.5"><Laptop className="w-5 h-5 text-[#FFB800] shrink-0" /><span>Cash · Card · Bank Transfer · KOKO</span></div>
           <div className="flex items-center gap-2.5"><ShieldCheck className="w-5 h-5 text-[#FFB800] shrink-0" /><span>Company Warranty on Laptops & Printers</span></div>
@@ -54,7 +54,7 @@ export default function HomePage() {
             View All <ArrowRight className="w-4 h-4" />
           </Link>
         </div>
-        <div data-fx="stagger3d" className="flex gap-4 overflow-x-auto no-scrollbar pb-2 pt-2">
+        <div data-fx="stagger3d" className="m-rail rail-cat flex gap-4 overflow-x-auto no-scrollbar pb-2 pt-2">
           {TOP_LEVEL_CATEGORIES.map((cat) => (
             <Link
               key={cat.slug}
@@ -95,7 +95,7 @@ export default function HomePage() {
             All Special Offers <ArrowRight className="w-4 h-4" />
           </Link>
         </div>
-        <div data-fx="stagger3d" className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-4">
+        <div data-fx="stagger3d" className="m-rail grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-4">
           {christmasOffers.map((product) => (
             <ProductCard key={product.id} product={product} onQuickView={setQuickViewProduct} />
           ))}
@@ -105,7 +105,7 @@ export default function HomePage() {
 
       {/* Promotional Banners Bento Grid */}
       <section className="max-w-7xl mx-auto px-4 py-12 [perspective:1400px]">
-        <div data-fx="stagger3d" className="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <div data-fx="stagger3d" className="m-rail rail-wide grid grid-cols-1 md:grid-cols-2 gap-4">
           {PROMO_BANNERS.map((b) => (
             <Link
               key={b.title}
@@ -136,7 +136,7 @@ export default function HomePage() {
               Browse Shop <ArrowRight className="w-4 h-4" />
             </Link>
           </div>
-          <div data-fx="stagger3d" className="grid grid-cols-2 md:grid-cols-4 gap-4">
+          <div data-fx="stagger3d" className="m-rail grid grid-cols-2 md:grid-cols-4 gap-4">
             {featured.map((product) => (
               <ProductCard key={product.id} product={product} onQuickView={setQuickViewProduct} />
             ))}
@@ -151,7 +151,7 @@ export default function HomePage() {
             <h2 className="font-heading font-bold text-2xl text-[#101114] tracking-tight">Printers</h2>
             <Link href="/category/printers" className="text-sm font-semibold text-[#D71920]">All Printers →</Link>
           </div>
-          <div data-fx="stagger3d" className="grid grid-cols-2 md:grid-cols-4 gap-4">
+          <div data-fx="stagger3d" className="m-rail grid grid-cols-2 md:grid-cols-4 gap-4">
             {printers.map((product) => (
               <ProductCard key={product.id} product={product} onQuickView={setQuickViewProduct} />
             ))}
@@ -165,7 +165,7 @@ export default function HomePage() {
             <h2 className="font-heading font-bold text-2xl text-[#101114] tracking-tight">Computer Components</h2>
             <Link href="/category/computer-components" className="text-sm font-semibold text-[#D71920]">All Components →</Link>
           </div>
-          <div data-fx="stagger3d" className="grid grid-cols-2 md:grid-cols-4 gap-4">
+          <div data-fx="stagger3d" className="m-rail grid grid-cols-2 md:grid-cols-4 gap-4">
             {components.map((product) => (
               <ProductCard key={product.id} product={product} onQuickView={setQuickViewProduct} />
             ))}
@@ -194,7 +194,7 @@ export default function HomePage() {
           </div>
           <Link href="/services" className="text-sm font-semibold text-[#D71920]">All Services →</Link>
         </div>
-        <div data-fx="stagger3d" className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        <div data-fx="stagger3d" className="m-rail rail-wide grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
           {SERVICES.slice(0, 6).map((svc) => (
             <div key={svc.id} className="bg-white border border-gray-200 rounded-2xl overflow-hidden shadow-sm flex flex-col">
               <div className="relative h-44 bg-gray-100">

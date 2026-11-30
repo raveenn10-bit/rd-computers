@@ -214,3 +214,32 @@ html.lenis, html.lenis body { height: auto; }
   #quote-sheet { position: absolute; inset: 0 auto auto 0; width: 100%; }
   * { -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; }
 }
+
+/* ───────────── Mobile horizontal rails ─────────────
+   On phones, grids marked .m-rail become swipeable rows: edge-to-edge, snap to cards,
+   next card peeks in, hidden scrollbar. Tablet/desktop keep their grid layout. */
+@media (max-width: 767px) {
+  .m-rail {
+    display: flex !important;
+    flex-wrap: nowrap;
+    gap: 12px !important;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scroll-snap-type: x mandatory;
+    scroll-padding-inline: 16px;
+    margin-inline: -16px;
+    padding-inline: 16px;
+    padding-bottom: 6px;
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+  }
+  .m-rail::-webkit-scrollbar { display: none; }
+  .m-rail > * {
+    flex: 0 0 var(--rail-item, 46%);
+    min-width: 0;
+    scroll-snap-align: start;
+  }
+  .m-rail.rail-wide > * { --rail-item: 84%; }
+  .m-rail.rail-auto > * { --rail-item: auto; }
+  .m-rail.rail-cat > * { --rail-item: 30%; }
+}
