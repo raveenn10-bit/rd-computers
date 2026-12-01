@@ -34,12 +34,22 @@ export const SALE_DEFAULTS = {
 
 export const CHRISTMAS_DEFAULTS = { snow: true, lights: true, trees: true, bells: true, gifts: true, bokeh: true };
 export const PAYMENT_DEFAULTS = { cash: true, card: true, bank: true, koko: true };
+export const PAYMENT_SETTINGS_DEFAULTS = {
+  cashAdvancePercent: 20,
+  bankName: '',
+  bankBranch: '',
+  bankAccountName: '',
+  bankAccountNumber: '',
+  cardPaymentUrl: '',
+  kokoPaymentUrl: '',
+};
 
 export const SITE = {
   hero: pick(HERO_DEFAULTS, raw.hero),
   christmasSale: pick(SALE_DEFAULTS, raw.christmasSale),
   christmas: pick(CHRISTMAS_DEFAULTS, raw.christmas),
   payments: pick(PAYMENT_DEFAULTS, raw.payments),
+  paymentSettings: pick(PAYMENT_SETTINGS_DEFAULTS, raw.paymentSettings),
   announcements: (raw.announcements ?? []).map((a) => a.trim()).filter(Boolean),
   onlineFeePercent: typeof raw.onlineFeePercent === 'number' && raw.onlineFeePercent >= 0 && raw.onlineFeePercent <= 20 ? raw.onlineFeePercent : 3,
   business: raw.business ?? {},
