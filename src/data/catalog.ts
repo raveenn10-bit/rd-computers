@@ -55,6 +55,7 @@ export interface Product {
   /** Optional per-product payment prices configured in admin. */
   cardPriceLkr?: number | null;
   bankPriceLkr?: number | null;
+  kokoMonthlyPrice?: number | null;
   kokoFeePercent?: number | null;
   originalPriceLkr?: number;
   discountPercent?: number;
@@ -361,6 +362,7 @@ const BASE_PRODUCTS: Product[] = productsData.map((p) => {
     priceLkr: p.salePriceLkr,
     cardPriceLkr: null,
     bankPriceLkr: null,
+    kokoMonthlyPrice: null,
     kokoFeePercent: null,
     originalPriceLkr: p.regularPriceLkr && p.salePriceLkr && p.regularPriceLkr > p.salePriceLkr ? p.regularPriceLkr : undefined,
     discountPercent: p.discountPercent > 0 ? p.discountPercent : undefined,
@@ -402,6 +404,7 @@ function applyEdit(p: Product): Product {
   if (e.price !== undefined) out.priceLkr = e.price && e.price > 0 ? Math.round(e.price) : null;
   if (e.cardPrice !== undefined) out.cardPriceLkr = e.cardPrice && e.cardPrice > 0 ? Math.round(e.cardPrice) : null;
   if (e.bankPrice !== undefined) out.bankPriceLkr = e.bankPrice && e.bankPrice > 0 ? Math.round(e.bankPrice) : null;
+  if (e.kokoMonthlyPrice !== undefined) out.kokoMonthlyPrice = e.kokoMonthlyPrice !== null && e.kokoMonthlyPrice > 0 ? Math.round(e.kokoMonthlyPrice) : null;
   if (e.kokoFeePercent !== undefined) out.kokoFeePercent = e.kokoFeePercent !== null && e.kokoFeePercent >= 0 ? Number(e.kokoFeePercent) : null;
   if (e.oldPrice !== undefined || e.price !== undefined) {
     const old = e.oldPrice !== undefined ? e.oldPrice : p.originalPriceLkr ?? null;
@@ -427,6 +430,7 @@ const ADDED_PRODUCTS: Product[] = ADMIN_PRODUCTS.added
       priceLkr: a.price && a.price > 0 ? a.price : null,
       cardPriceLkr: a.cardPrice && a.cardPrice > 0 ? a.cardPrice : null,
       bankPriceLkr: a.bankPrice && a.bankPrice > 0 ? a.bankPrice : null,
+      kokoMonthlyPrice: a.kokoMonthlyPrice && a.kokoMonthlyPrice > 0 ? Math.round(a.kokoMonthlyPrice) : null,
       kokoFeePercent: a.kokoFeePercent !== null && a.kokoFeePercent !== undefined ? a.kokoFeePercent : null,
       stockStatus: 'Ask for Availability',
       warranty: a.warranty ?? null, shortSpecs: (a.highlights ?? []).slice(0, 4).join(' • '), fullName: a.name,
