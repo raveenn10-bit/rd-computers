@@ -92,7 +92,7 @@ export default function HomePage() {
         </div>
         <div className="mt-8 flex justify-center">
           <Link href="/shop?tab=offers" className="inline-flex items-center gap-2 rounded-full border-2 border-[#D71920] px-6 py-2.5 text-sm font-bold text-[#D71920] hover:bg-[#D71920] hover:text-white transition">
-            සියල්ල බලන්න <ArrowRight className="w-4 h-4" />
+            View All <ArrowRight className="w-4 h-4" />
           </Link>
         </div>
         </div>
@@ -123,7 +123,7 @@ export default function HomePage() {
           </div>
         <div className="mt-8 flex justify-center">
           <Link href="/shop" className="inline-flex items-center gap-2 rounded-full border-2 border-[#D71920] px-6 py-2.5 text-sm font-bold text-[#D71920] hover:bg-[#D71920] hover:text-white transition">
-            සියල්ල බලන්න <ArrowRight className="w-4 h-4" />
+            View All <ArrowRight className="w-4 h-4" />
           </Link>
         </div>
         </div>
@@ -143,7 +143,7 @@ export default function HomePage() {
           </div>
         <div className="mt-8 flex justify-center">
           <Link href="/category/printers" className="inline-flex items-center gap-2 rounded-full border-2 border-[#D71920] px-6 py-2.5 text-sm font-bold text-[#D71920] hover:bg-[#D71920] hover:text-white transition">
-            සියල්ල බලන්න <ArrowRight className="w-4 h-4" />
+            View All <ArrowRight className="w-4 h-4" />
           </Link>
         </div>
         </div>
@@ -162,7 +162,7 @@ export default function HomePage() {
           </div>
         <div className="mt-8 flex justify-center">
           <Link href="/category/computer-components" className="inline-flex items-center gap-2 rounded-full border-2 border-[#D71920] px-6 py-2.5 text-sm font-bold text-[#D71920] hover:bg-[#D71920] hover:text-white transition">
-            සියල්ල බලන්න <ArrowRight className="w-4 h-4" />
+            View All <ArrowRight className="w-4 h-4" />
           </Link>
         </div>
         </div>
