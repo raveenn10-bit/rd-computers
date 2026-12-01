@@ -6,9 +6,28 @@ import { SITE } from '@/data/site';
 
 const QUIET_PATHS = ['/admin', '/cart', '/checkout', '/product/', '/q/'];
 
+function ReindeerLeg({ x, phase, coat, rear }: { x: number; phase: string; coat: string; rear: boolean }) {
+  const knee = rear ? -5 : 4;
+  return (
+    <g transform={`translate(${x} 43)`}>
+      <g stroke={coat} strokeLinecap="round">
+        <animateTransform attributeName="transform" type="rotate" values="-24;12;28;4;-24" dur=".84s" begin={phase} repeatCount="indefinite" />
+        <path d={`M0 0 Q0 6 ${knee} 12`} strokeWidth="5" />
+        <g transform={`translate(${knee} 12)`}>
+          <g>
+            <animateTransform attributeName="transform" type="rotate" values="8;40;23;-6;8" dur=".84s" begin={phase} repeatCount="indefinite" />
+            <path d="M0 0 Q-2 6 1 12" strokeWidth="3.5" />
+            <path d="M1 12 l3 1" stroke="#463128" strokeWidth="3" />
+          </g>
+        </g>
+      </g>
+    </g>
+  );
+}
+
 function SleighScene() {
   return (
-    <svg viewBox="0 0 540 175" role="presentation" className="santa-sleigh-svg block h-auto w-full overflow-visible">
+    <svg viewBox="0 0 540 175" fill="none" role="presentation" className="santa-sleigh-svg block h-auto w-full overflow-visible">
       <defs>
         <linearGradient id="rd-sleigh-red" x1="0" y1="0" x2="0" y2="1">
           <stop stopColor="#ef4444" />
@@ -23,12 +42,13 @@ function SleighScene() {
         <linearGradient id="rd-trail" x1="0" y1="0" x2="1" y2="0"><stop stopColor="#fde047" stopOpacity="0" /><stop offset="1" stopColor="#fef08a" stopOpacity=".8" /></linearGradient>
       </defs>
 
-      <path d="M6 122 Q55 118 108 109" stroke="url(#rd-trail)" strokeWidth="4" strokeLinecap="round" opacity=".75" />
-      <path d="M18 134 Q68 130 118 120" stroke="url(#rd-trail)" strokeWidth="2.5" strokeLinecap="round" opacity=".55" />
-      <g className="santa-magic-dust">
-        <circle cx="16" cy="116" r="2.6" fill="#fef08a" /><circle cx="32" cy="128" r="2" fill="#fde047" />
-        <circle cx="46" cy="112" r="3.1" fill="#fff" /><circle cx="62" cy="126" r="2.2" fill="#fef08a" />
-        <circle cx="76" cy="108" r="2.8" fill="#fde047" /><circle cx="90" cy="124" r="1.9" fill="#fff" />
+      <g fill="#f5faff">
+        {Array.from({ length: 11 }, (_, i) => (
+          <circle key={i} cx={112} cy={120 + (i % 4) * 2} r={1 + (i % 3) * .45}>
+            <animateTransform attributeName="transform" type="translate" from="0 0" to={`${-72 - (i % 4) * 9} ${12 + (i % 5) * 5}`} dur="1.7s" begin={`-${i * .155}s`} repeatCount="indefinite" />
+            <animate attributeName="opacity" values="0;.8;.48;0" dur="1.7s" begin={`-${i * .155}s`} repeatCount="indefinite" />
+          </circle>
+        ))}
       </g>
 
       <path d="M214 82 Q270 99 320 82 Q378 98 437 77" stroke="#fde047" strokeWidth="1.8" strokeLinecap="round" opacity=".9" />
@@ -55,16 +75,16 @@ function SleighScene() {
       </g>
 
       <g transform="translate(278 50)">
-        <path className="santa-leg-back-b" d="M22 44L12 68" stroke="#78350f" strokeWidth="4.5" strokeLinecap="round" /><path className="santa-leg-back-a" d="M28 44l6 23" stroke="#92400e" strokeWidth="4.5" strokeLinecap="round" />
-        <path className="santa-leg-front-b" d="M54 44l12 22" stroke="#78350f" strokeWidth="4.5" strokeLinecap="round" /><path className="santa-leg-front-a" d="M60 44l16 18" stroke="#92400e" strokeWidth="4.5" strokeLinecap="round" />
+        <ReindeerLeg x={22} phase="-.41s" coat="#78350f" rear={true} /><ReindeerLeg x={28} phase="-.07s" coat="#92400e" rear={true} />
+        <ReindeerLeg x={54} phase="-.62s" coat="#78350f" rear={false} /><ReindeerLeg x={60} phase="-.24s" coat="#92400e" rear={false} />
         <ellipse cx="40" cy="37" rx="25" ry="12" fill="#92400e" /><path d="M54 27q6 10 0 20" stroke="#dc2626" strokeWidth="4" /><circle cx="57" cy="45" r="2.6" fill="#fde047" />
         <path d="M56 32l12-14" stroke="#92400e" strokeWidth="9" strokeLinecap="round" /><ellipse cx="73" cy="17" rx="10" ry="6.5" fill="#92400e" transform="rotate(10 73 17)" /><circle cx="76" cy="15" r="1.4" fill="#0f172a" /><circle cx="83" cy="18" r="2.2" fill="#451a03" />
         <path d="M68 12L64 2m2 5l5-3m-6 7l-5-4M72 11l3-10m-1 5l5-2" stroke="#d97706" strokeWidth="2" strokeLinecap="round" />
       </g>
 
       <g transform="translate(392 42)">
-        <path className="santa-leg-back-a" d="M22 44L10 68" stroke="#78350f" strokeWidth="4.5" strokeLinecap="round" /><path className="santa-leg-back-b" d="M28 44l8 23" stroke="#a16207" strokeWidth="4.5" strokeLinecap="round" />
-        <path className="santa-leg-front-a" d="M54 44l12 22" stroke="#78350f" strokeWidth="4.5" strokeLinecap="round" /><path className="santa-leg-front-b" d="M60 44l18 16" stroke="#a16207" strokeWidth="4.5" strokeLinecap="round" />
+        <ReindeerLeg x={22} phase="-.16s" coat="#78350f" rear={true} /><ReindeerLeg x={28} phase="-.56s" coat="#a16207" rear={true} />
+        <ReindeerLeg x={54} phase="-.30s" coat="#78350f" rear={false} /><ReindeerLeg x={60} phase="-.71s" coat="#a16207" rear={false} />
         <ellipse cx="40" cy="37" rx="25" ry="12" fill="#a16207" /><path d="M54 27q6 10 0 20" stroke="#dc2626" strokeWidth="4.2" /><circle cx="57" cy="45" r="2.8" fill="#fde047" />
         <path d="M56 32l13-15" stroke="#a16207" strokeWidth="9" strokeLinecap="round" /><ellipse cx="74" cy="16" rx="10.5" ry="6.8" fill="#a16207" transform="rotate(8 74 16)" /><circle cx="77" cy="14" r="1.5" fill="#0f172a" />
         <circle className="rudolph-glow" cx="86" cy="17" r="11" fill="url(#rd-nose-light)" /><circle className="rudolph-glow" cx="85" cy="17" r="3.4" fill="#ff2a2a" />
