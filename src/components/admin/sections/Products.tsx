@@ -7,7 +7,8 @@ import type { AddedProduct, ProductEdit, ProductsFile, StockCode } from '@/data/
 import { Card, Field, SaveBar, SectionHeader, STOCK_FROM_LABEL, STOCK_OPTIONS, Toggle, fmtRs, inputCls, parseRs, textareaCls, useDraft } from '@/components/admin/ui';
 
 type Form = {
-  slug: string; name: string; brand: string; category: string; price: string; oldPrice: string; stock: StockCode;
+  slug: string; name: string; brand: string; category: string; price: string; oldPrice: string;
+  cardPrice: string; bankPrice: string; kokoFeePercent: string; stock: StockCode;
   warranty: string; keySpecs: string; highlights: string; images: string[]; hidden: boolean;
 };
 
@@ -19,7 +20,7 @@ export function ProductsSection({ ctx }: { ctx: AdminCtx }) {
   const startsNew = ctx.search === '__new__';
   const [q, setQ] = useState(startsNew ? '' : ctx.search);
   const [showDeleted, setShowDeleted] = useState(false);
-  const blankForm = (): Form => ({ slug: '', name: '', brand: '', category: ctx.categories.find((c) => c.parent)?.slug ?? 'cables-adapters', price: '', oldPrice: '', stock: 'in-stock', warranty: '', keySpecs: '', highlights: '', images: [], hidden: false });
+  const blankForm = (): Form => ({ slug: '', name: '', brand: '', category: ctx.categories.find((c) => c.parent)?.slug ?? 'cables-adapters', price: '', oldPrice: '', cardPrice: '', bankPrice: '', kokoFeePercent: '', stock: 'in-stock', warranty: '', keySpecs: '', highlights: '', images: [], hidden: false });
   const [editing, setEditing] = useState<Form | null>(startsNew ? blankForm() : null);
   const [isNew, setIsNew] = useState(startsNew);
   const [saving, setSaving] = useState(false);
@@ -32,7 +33,7 @@ export function ProductsSection({ ctx }: { ctx: AdminCtx }) {
   const list: CatalogItem[] = useMemo(() => {
     const extra = draft.added
       .filter((a) => !ctx.catalog.some((c) => c.slug === a.slug))
-      .map((a) => ({ slug: a.slug, name: a.name, brand: a.brand, category: a.category, price: a.price, oldPrice: a.oldPrice ?? null, stock: 'Ask for Availability',
+      .map((a) => ({ slug: a.slug, name: a.name, brand: a.brand, category: a.category, price: a.price, oldPrice: a.oldPrice ?? null, cardPrice: a.cardPrice ?? null, bankPrice: a.bankPrice ?? null, kokoFeePercent: a.kokoFeePercent ?? null, stock: 'Ask for Availability',
         image: a.images[0] ?? '', images: a.images, warranty: a.warranty ?? null, keySpecs: a.keySpecs ?? [], highlights: a.highlights ?? [], added: true }));
     const n = q.trim().toLowerCase();
     return [...extra, ...ctx.catalog]
@@ -51,6 +52,9 @@ export function ProductsSection({ ctx }: { ctx: AdminCtx }) {
       category: e.category ?? p.category,
       price: fmtRs(e.price !== undefined ? e.price : p.price),
       oldPrice: fmtRs(e.oldPrice !== undefined ? e.oldPrice : p.oldPrice),
+      cardPrice: fmtRs(e.cardPrice !== undefined ? e.cardPrice : p.cardPrice),
+      bankPrice: fmtRs(e.bankPrice !== undefined ? e.bankPrice : p.bankPrice),
+      kokoFeePercent: e.kokoFeePercent !== undefined && e.kokoFeePercent !== null ? String(e.kokoFeePercent) : (p.kokoFeePercent !== null ? String(p.kokoFeePercent) : ''),
       stock: (e.stock ?? STOCK_FROM_LABEL[p.stock] ?? 'ask') as StockCode,
       warranty: (e.warranty !== undefined ? e.warranty : p.warranty) ?? '',
       keySpecs: (e.keySpecs ?? p.keySpecs).join(', '),
@@ -74,6 +78,9 @@ export function ProductsSection({ ctx }: { ctx: AdminCtx }) {
       category: editing.category,
       price: parseRs(editing.price),
       oldPrice: parseRs(editing.oldPrice),
+      cardPrice: parseRs(editing.cardPrice),
+      bankPrice: parseRs(editing.bankPrice),
+      kokoFeePercent: editing.kokoFeePercent.trim() === '' ? null : Math.max(0, Math.min(100, Number(editing.kokoFeePercent) || 0)),
       stock: editing.stock,
       warranty: editing.warranty.trim() || null,
       keySpecs: editing.keySpecs.split(',').map((s) => s.trim()).filter(Boolean),
@@ -159,14 +166,32 @@ export function ProductsSection({ ctx }: { ctx: AdminCtx }) {
               </select>
             </Field>
           </div>
-          <div className="grid sm:grid-cols-3 gap-4">
-            <Field label="Price (Rs.)" hint="Empty = “Call for price”"><input inputMode="numeric" className={inputCls} value={f.price} onChange={(e) => set({ price: e.target.value })} /></Field>
-            <Field label="Old price (Rs.)" hint="Optional, shows a discount"><input inputMode="numeric" className={inputCls} value={f.oldPrice} onChange={(e) => set({ oldPrice: e.target.value })} /></Field>
-            <Field label="Stock">
-              <select className={inputCls} value={f.stock} onChange={(e) => set({ stock: e.target.value as StockCode })}>
-                {STOCK_OPTIONS.map((o) => <option key={o.value} value={o.value}>{o.label}</option>)}
-              </select>
-            </Field>
+          <div className="rounded-2xl border border-gray-200 bg-gray-50/70 p-4">
+            <div className="mb-3">
+              <p className="text-sm font-bold text-[#101114]">Payment pricing</p>
+              <p className="text-xs text-gray-500">Cash is the main price. Leave Card, Bank or KOKO fee empty to use the store default.</p>
+            </div>
+            <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
+              <Field label="Cash price (Rs.)" hint="Empty = “Call for price”"><input inputMode="numeric" className={inputCls} value={f.price} onChange={(e) => set({ price: e.target.value })} /></Field>
+              <Field label="Card price (Rs.)" hint="Optional exact price"><input inputMode="numeric" className={inputCls} value={f.cardPrice} onChange={(e) => set({ cardPrice: e.target.value })} /></Field>
+              <Field label="Bank transfer price (Rs.)" hint="Optional exact price"><input inputMode="numeric" className={inputCls} value={f.bankPrice} onChange={(e) => set({ bankPrice: e.target.value })} /></Field>
+              <Field label="KOKO fee (%)" hint="Added before dividing by 3"><input inputMode="decimal" className={inputCls} value={f.kokoFeePercent} onChange={(e) => set({ kokoFeePercent: e.target.value })} placeholder="e.g. 10" /></Field>
+              <Field label="Old price (Rs.)" hint="Optional, shows a discount"><input inputMode="numeric" className={inputCls} value={f.oldPrice} onChange={(e) => set({ oldPrice: e.target.value })} /></Field>
+              <Field label="Stock">
+                <select className={inputCls} value={f.stock} onChange={(e) => set({ stock: e.target.value as StockCode })}>
+                  {STOCK_OPTIONS.map((o) => <option key={o.value} value={o.value}>{o.label}</option>)}
+                </select>
+              </Field>
+            </div>
+            {parseRs(f.price) && f.kokoFeePercent.trim() !== '' && (
+              <div className="mt-4 flex flex-wrap items-center justify-between gap-2 rounded-xl border border-[#F5C542]/40 bg-white px-4 py-3 text-sm">
+                <span className="font-semibold text-gray-600">KOKO: total after fee</span>
+                <span className="font-bold text-[#101114]">
+                  {fmtRs(Math.ceil((parseRs(f.price)! * (1 + (Number(f.kokoFeePercent) || 0) / 100)) / 10) * 10)}
+                  <span className="ml-2 text-[#D71920]">· 3 × {fmtRs(Math.ceil((Math.ceil((parseRs(f.price)! * (1 + (Number(f.kokoFeePercent) || 0) / 100)) / 10) * 10) / 3))}</span>
+                </span>
+              </div>
+            )}
           </div>
           <Field label="Warranty" hint="e.g. 01 Year Company Warranty"><input className={inputCls} value={f.warranty} onChange={(e) => set({ warranty: e.target.value })} /></Field>
           <Field label="Key specs (short, separated by commas)" hint="Shown as small chips: Core i5, 8GB RAM, 512GB SSD">
