@@ -1,5 +1,92 @@
 {
   "_readme": "Edited from /admin. 'edits' change existing products by slug; 'added' are products created in the admin panel.",
-  "edits": {},
+  "edits": {
+    "asus-vivobook-x1504v-core-i7-1355u": {
+      "deleted": true
+    },
+    "asus-vivobook-f1605v-core-i7-1355u": {
+      "deleted": true
+    },
+    "hp-15-fc0196n": {
+      "deleted": true
+    },
+    "hp-15-fc0534au-ryzen-3-7320u": {
+      "deleted": true
+    },
+    "hp-15-fd0689tu-core-5-120u": {
+      "deleted": true
+    },
+    "dell-16-dc16251-touchscreen": {
+      "deleted": true
+    },
+    "hp-omnibook-3": {
+      "deleted": true
+    },
+    "lenovo-thinkpad-l13-i5-11th": {
+      "deleted": true
+    },
+    "lenovo-thinkpad-t14-i7-10th": {
+      "deleted": true
+    },
+    "hp-elitebook-840-g8-i5-11th": {
+      "deleted": true
+    },
+    "acer-aspire-a15-51p-core-3": {
+      "deleted": true
+    },
+    "msi-modern-15-f13mg-core-i5-1334u": {
+      "deleted": true
+    },
+    "dell-latitude-3410-i5-10th": {
+      "deleted": true
+    },
+    "hp-elitebook-840-g7-i5-10th": {
+      "deleted": true
+    },
+    "hp-elitebook-840-g5-i5-8th": {
+      "deleted": true
+    },
+    "dell-latitude-7480-i7-6th": {
+      "deleted": true
+    },
+    "dell-latitude-7470-i5-6th": {
+      "deleted": true
+    },
+    "dell-latitude-7490-i5-8th": {
+      "deleted": true
+    },
+    "dell-latitude-5420-i7-11th": {
+      "deleted": true
+    },
+    "dell-latitude-5400-i5-8th": {
+      "deleted": true
+    },
+    "dell-latitude-5430-i5-12th": {
+      "deleted": true
+    },
+    "dell-latitude-5480-i5-7th": {
+      "deleted": true
+    },
+    "dell-latitude-7480-i5-6th": {
+      "deleted": true
+    },
+    "dell-latitude-5490-i5-8th": {
+      "deleted": true
+    },
+    "dell-latitude-5580-i5-6th": {
+      "deleted": true
+    },
+    "dell-latitude-5480-i5-6th": {
+      "deleted": true
+    },
+    "dell-latitude-5410-i5-10th": {
+      "images": [
+        "https://jolly-king-ba5erd-computers-api.rdcomputerservicesinfo.workers.dev/images/uploads/20261201201358-dell-latitude-5410-core-i5-10th-gen-5ad8262a.png",
+        "https://jolly-king-ba5erd-computers-api.rdcomputerservicesinfo.workers.dev/images/uploads/20261201201401-dell-latitude-5410-core-i5-10th-gen-62bc5e66.png",
+        "https://jolly-king-ba5erd-computers-api.rdcomputerservicesinfo.workers.dev/images/uploads/20261201201407-dell-latitude-5410-core-i5-10th-gen-7c330994.png"
+      ],
+      "hidden": false
+    }
+  },
   "added": []
 }
