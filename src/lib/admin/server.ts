@@ -23,7 +23,7 @@ export const cloudflareConfigured = () => {
   return env.url.startsWith('https://') && env.secret.length >= 32;
 };
 
-const cloudflare = async (path: string, init?: RequestInit) => {
+export const cloudflareAdminRequest = async (path: string, init?: RequestInit) => {
   const env = cloudflareEnv();
   if (!cloudflareConfigured()) throw new Error('Cloudflare backend is not configured');
   const res = await fetch(`${env.url}${path}`, {
@@ -40,7 +40,7 @@ const cloudflare = async (path: string, init?: RequestInit) => {
 
 async function readCloudflarePasswordHash() {
   if (!cloudflareConfigured()) return null;
-  const res = await cloudflare('/api/admin/password');
+  const res = await cloudflareAdminRequest('/api/admin/password');
   const body = await res.json() as { hash?: string | null };
   return body.hash || null;
 }
@@ -81,7 +81,7 @@ export async function setAdminPassword(password: string) {
   const salt = randomBytes(16);
   const derived = scryptSync(password, salt, 32);
   const hash = `scrypt$${salt.toString('base64url')}$${derived.toString('base64url')}`;
-  await cloudflare('/api/admin/password', {
+  await cloudflareAdminRequest('/api/admin/password', {
     method: 'PUT',
     headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify({ hash }),
@@ -115,14 +115,14 @@ export function sameOrigin(req: Request) {
 }
 
 export async function readCloudflareDocuments() {
-  const res = await cloudflare('/api/admin/content');
+  const res = await cloudflareAdminRequest('/api/admin/content');
   return (await res.json()) as {
     files: Partial<Record<AdminFileKey, { data: unknown; version: number; updatedAt: string }>>;
   };
 }
 
 export async function writeCloudflareDocument(key: AdminFileKey, data: unknown) {
-  const res = await cloudflare(`/api/admin/content/${key}`, {
+  const res = await cloudflareAdminRequest(`/api/admin/content/${key}`, {
     method: 'PUT',
     headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify(data),
@@ -134,7 +134,7 @@ export async function uploadCloudflareImage(file: Blob, name: string) {
   const form = new FormData();
   form.append('file', file, 'photo');
   form.append('name', name);
-  const res = await cloudflare('/api/admin/upload', { method: 'POST', body: form });
+  const res = await cloudflareAdminRequest('/api/admin/upload', { method: 'POST', body: form });
   return (await res.json()) as { ok: true; url: string; key: string };
 }
 
