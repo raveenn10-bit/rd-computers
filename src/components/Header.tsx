@@ -14,6 +14,7 @@ import { FestiveLogo } from '@/components/christmas/FestiveLogo';
 import { CategoryIcon } from '@/components/CategoryIcon';
 import { useStore } from '@/store/useStore';
 import { SocialIcon } from '@/components/BrandLogo';
+import { LanguageSwitcher } from '@/components/LanguageSwitcher';
 
 export function Header() {
   const router = useRouter();
@@ -147,6 +148,7 @@ export function Header() {
           >
             <SocialIcon name="whatsapp" className="w-4 h-4" /> WhatsApp
           </a>
+          <div className="hidden md:block"><LanguageSwitcher /></div>
           <Link href="/account" className="p-2 rounded-xl hover:bg-[#F4F5F7] text-[#101114]" aria-label="Account">
             <User className="w-5 h-5" />
           </Link>
@@ -229,6 +231,7 @@ export function Header() {
                 </Suspense>
                 <p className="pt-3 pb-1 px-3 text-[10px] font-bold uppercase tracking-widest text-gray-400">Categories</p>
                 <MobileCategoryNav onNavigate={() => setMobileMenuOpen(false)} />
+                <div className="pt-3"><LanguageSwitcher compact /></div>
                 <SnowSwitch />
               </div>
             </div>
