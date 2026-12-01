@@ -8,6 +8,11 @@ export interface ProductEdit {
   price?: number | null;
   /** Old price shown crossed out. null/0 = no discount. */
   oldPrice?: number | null;
+  /** Optional payment-method prices. Empty values fall back to the store-wide adjustment. */
+  cardPrice?: number | null;
+  bankPrice?: number | null;
+  /** Extra percentage added to the cash price before KOKO is split into 3 instalments. */
+  kokoFeePercent?: number | null;
   stock?: StockCode;
   hidden?: boolean;
   /** Removed from the website and from the admin list (can be restored from "Deleted"). */
