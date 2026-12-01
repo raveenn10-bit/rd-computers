@@ -334,12 +334,22 @@ function sectionsFor(p: RawProduct): Product['sections'] {
   return ['featured', 'recommended'];
 }
 
+const PRODUCT_IMAGE_FALLBACK = '/images/rd-logo-stacked.webp';
+
+/** Keep product pages visually complete even when a source photo is missing or only one view exists. */
+function ensureProductGallery(values?: string[]): string[] {
+  const clean = (values ?? []).map((value) => value?.trim()).filter((value): value is string => Boolean(value));
+  const primary = clean[0] || PRODUCT_IMAGE_FALLBACK;
+  while (clean.length < 3) clean.push(primary);
+  return clean.slice(0, 6);
+}
+
 /** Real catalogue migrated from rdcomputers.lk (see data/products.json and data/extraction-report.json). */
 const BASE_PRODUCTS: Product[] = productsData.map((p) => {
   const cat = categoriesData.find((c) => c.slug === p.primaryCategory);
   // Prefer local copies made by scripts/download-images.mjs; fall back to the original WordPress URLs.
   const localImages = (p as unknown as { localImages?: string[] }).localImages;
-  const images = localImages?.length ? localImages : p.images;
+  const images = ensureProductGallery(localImages?.length ? localImages : p.images);
   return {
     id: p.id,
     slug: p.slug,
@@ -380,7 +390,7 @@ function applyEdit(p: Product): Product {
   if (e.warranty !== undefined) out.warranty = e.warranty?.trim() || null;
   if (e.keySpecs) out.keySpecs = e.keySpecs.filter(Boolean).slice(0, 6);
   if (e.highlights) { out.highlights = e.highlights.filter(Boolean); out.shortSpecs = out.highlights.slice(0, 4).join(' • '); }
-  if (e.images?.length) { out.image = e.images[0]; out.gallery = e.images; }
+  if (e.images?.length) { const images = ensureProductGallery(e.images); out.image = images[0]; out.gallery = images; }
   if (e.category && categoriesData.some((c) => c.slug === e.category)) {
     const chain: string[] = [];
     let cur: string | null = e.category;
@@ -410,7 +420,7 @@ const ADDED_PRODUCTS: Product[] = ADMIN_PRODUCTS.added
     const chain: string[] = [];
     let cur: string | null = categoriesData.some((c) => c.slug === a.category) ? a.category : 'accessories-cables';
     while (cur) { chain.push(cur); cur = categoriesData.find((c) => c.slug === cur)?.parent ?? null; }
-    const images = a.images?.length ? a.images : ['/images/rd-logo-stacked.webp'];
+    const images = ensureProductGallery(a.images);
     const base: Product = {
       id: `admin-${a.slug}`, slug: a.slug, name: a.name, brand: a.brand ?? '',
       category: categoriesData.find((c) => c.slug === chain[0])?.name ?? chain[0], categorySlug: chain[0], categorySlugs: chain,
