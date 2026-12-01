@@ -27,6 +27,16 @@ export interface Quote {
 
 const HANDOFF_KEY = 'rd-quote-items';
 
+/** Shop terms & conditions (from RD Computers' printed invoice). */
+export const SHOP_TERMS = [
+  'Warranty one year less than 15 working days for Hardware, Printers, Scanners, due to manufacturer defects only.',
+  'No warranty for burnt chips or physical damages.',
+  'Defective parts will be repaired or replaced within 18 days.',
+  'No warranty for other accessories, peripherals or software.',
+  'No returns will be entertained once goods are sold.',
+  'Invoice must be produced for warranty.',
+];
+
 /** Quotations are valid for 90 days from the date of issue (client confirmed 2026-11-30). */
 export const QUOTE_VALID_DAYS = 90;
 
@@ -323,9 +333,28 @@ export async function buildQuotePdf(q: Quote): Promise<Blob> {
     'Prices are in Sri Lankan Rupees (LKR).',
     'This quotation was generated online by the customer. Please confirm with RD Computers before purchase.',
     q.includeOnlineFee ? 'A 3% online order fee applies to orders placed through the website.' : '',
-    'Warranty as stated for each product.',
   ].filter(Boolean);
-  terms.forEach((line, i) => doc.text(`• ${line}`, M, y + 5 + i * 4.5));
+  y += 5;
+  for (const line of terms) {
+    const wrapped = doc.splitTextToSize(`• ${line}`, W - 2 * M);
+    doc.text(wrapped, M, y);
+    y += wrapped.length * 4.2;
+  }
+  // Shop terms & conditions
+  y += 3;
+  if (y > H - 60) { doc.addPage(); y = M; }
+  doc.setFont('helvetica', 'bold');
+  doc.setTextColor(...INK);
+  doc.text('Terms & Conditions', M, y);
+  doc.setFont('helvetica', 'normal');
+  doc.setTextColor(...GREY);
+  y += 5;
+  for (const line of SHOP_TERMS) {
+    const wrapped = doc.splitTextToSize(`• ${line}`, W - 2 * M);
+    if (y + wrapped.length * 4.2 > H - 18) { doc.addPage(); y = M; }
+    doc.text(wrapped, M, y);
+    y += wrapped.length * 4.2;
+  }
 
   // Footer
   doc.setFillColor(...INK);

@@ -1,7 +1,7 @@
 import Image from 'next/image';
 import { FileText } from 'lucide-react';
 import { BUSINESS_INFO, PAYMENT_METHODS, formatLkr } from '@/data/catalog';
-import { type Quote, QUOTE_VALID_DAYS, formatQuoteDate, quoteTotals, quoteValidUntil } from '@/lib/quotation';
+import { type Quote, QUOTE_VALID_DAYS, formatQuoteDate, quoteTotals, quoteValidUntil, SHOP_TERMS } from '@/lib/quotation';
 
 /** Branded quotation sheet — live preview on /quotation and the shared view on /q/[data]. */
 export function QuoteSheet({ quote, emptyText = 'No items — add products to build your quotation.' }: { quote: Quote; emptyText?: string }) {
@@ -106,7 +106,10 @@ export function QuoteSheet({ quote, emptyText = 'No items — add products to bu
                 <p>• Prices are in Sri Lankan Rupees (LKR).</p>
                 <p>• Generated online by the customer — please confirm with RD Computers before purchase.</p>
                 {quote.includeOnlineFee && <p>• A 3% online order fee applies to orders placed through the website.</p>}
-                <p>• Warranty as stated for each product.</p>
+              </div>
+              <div className="sm:col-span-2">
+                <p className="font-semibold text-[#101114] text-xs mb-1">Terms &amp; Conditions</p>
+                {SHOP_TERMS.map((t) => <p key={t}>• {t}</p>)}
               </div>
             </div>
           </div>
