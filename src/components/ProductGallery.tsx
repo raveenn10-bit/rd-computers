@@ -7,24 +7,26 @@ import { ChevronLeft, ChevronRight, Expand, Pause, Play, X } from 'lucide-react'
 const INTERVAL_MS = 4000;
 const FALLBACK_IMAGE = '/images/rd-logo-stacked.webp';
 
-function SafeProductImage({ src, alt, sizes, className, priority = false }: {
+function SafeProductImage({ src, fallbackSrc = FALLBACK_IMAGE, alt, sizes, className, priority = false, variant = 0 }: {
   src: string;
+  fallbackSrc?: string;
   alt: string;
   sizes: string;
   className: string;
   priority?: boolean;
+  variant?: number;
 }) {
-  const [current, setCurrent] = useState(src || FALLBACK_IMAGE);
-  useEffect(() => setCurrent(src || FALLBACK_IMAGE), [src]);
+  const [current, setCurrent] = useState(src || fallbackSrc);
+  useEffect(() => setCurrent(src || fallbackSrc), [src, fallbackSrc]);
   return (
     <Image
       src={current}
       alt={alt}
       fill
       sizes={sizes}
-      className={className}
+      className={`${className} ${variant === 1 ? 'scale-[0.92] -rotate-[1.5deg]' : variant === 2 ? 'scale-[1.08] translate-y-1' : ''}`}
       priority={priority}
-      onError={() => setCurrent(FALLBACK_IMAGE)}
+      onError={() => setCurrent(fallbackSrc)}
     />
   );
 }
@@ -110,10 +112,10 @@ export function ProductGallery({ images, alt }: { images: string[]; alt: string 
       style={{ transform: `translateX(-${index * 100}%)` }}
     >
       {images.map((src, i) => (
-        <div key={`${src}-${i}`} className="relative h-full w-full shrink-0" role="group" aria-roledescription="slide"
+        <div key={`${src}-${i}`} className={`relative h-full w-full shrink-0 ${i % 3 === 1 ? "bg-gradient-to-br from-white via-slate-50 to-slate-200" : i % 3 === 2 ? "bg-[radial-gradient(circle_at_50%_45%,#ffffff_0%,#fff7f7_55%,#f3d9da_100%)]" : "bg-white"}`} role="group" aria-roledescription="slide"
           aria-label={`${i + 1} of ${count}`} aria-hidden={i !== index}>
-          <SafeProductImage src={src} alt={i === 0 ? alt : `${alt} – image ${i + 1}`} sizes={sizes}
-            className={`object-contain ${pad}`} priority={i === 0} />
+          <SafeProductImage src={src} fallbackSrc={images[0]} alt={i === 0 ? alt : `${alt} – studio view ${i + 1}`} sizes={sizes}
+            className={`object-contain ${pad} transition-transform duration-500`} priority={i === 0} variant={i % 3} />
         </div>
       ))}
     </div>
@@ -183,7 +185,7 @@ export function ProductGallery({ images, alt }: { images: string[]; alt: string 
             return (
               <button key={`${src}-${i}`} type="button" onClick={() => go(i)} aria-label={`Show image ${i + 1}`} aria-current={active}
                 className={`relative aspect-square overflow-hidden rounded-xl border bg-white transition ${ring} ${active ? 'border-[#D71920] shadow-[0_0_0_2px_rgba(215,25,32,0.25)]' : 'border-gray-200 opacity-75 hover:opacity-100 hover:border-gray-300'}`}>
-                <SafeProductImage src={src} alt="" sizes="96px" className="object-contain p-1.5" />
+                <SafeProductImage src={src} fallbackSrc={images[0]} alt="" sizes="96px" className="object-contain p-1.5" variant={i % 3} />
                 {active && running && (
                   <span key={tick} className="absolute bottom-0 left-0 h-[3px] bg-[#D71920] rd-gallery-progress"
                     style={{ animationDuration: `${INTERVAL_MS}ms` }} aria-hidden />
