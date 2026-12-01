@@ -19,8 +19,8 @@ import { FaqSection } from '@/components/FaqSection';
 export default function HomePage() {
   const [quickViewProduct, setQuickViewProduct] = useState<Product | null>(null);
 
-  const christmasOffers = PRODUCTS.filter((p) => p.sections.includes('christmas'));
-  const featured = PRODUCTS.filter((p) => p.sections.includes('featured')).slice(0, 8);
+  const christmasOffers = PRODUCTS.filter((p) => p.sections.includes('christmas')).slice(0, 4);
+  const featured = PRODUCTS.filter((p) => p.sections.includes('featured')).slice(0, 4);
   const printers = PRODUCTS.filter((p) => p.categorySlugs.includes('printers')).slice(0, 4);
   const components = PRODUCTS.filter((p) => p.categorySlugs.includes('computer-components')).slice(0, 4);
 
@@ -85,10 +85,15 @@ export default function HomePage() {
             All Special Offers <ArrowRight className="w-4 h-4" />
           </Link>
         </div>
-        <div data-fx="stagger3d" className="m-rail grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-4">
+        <div data-fx="stagger3d" className="m-rail grid grid-cols-2 md:grid-cols-4 gap-4">
           {christmasOffers.map((product) => (
             <ProductCard key={product.id} product={product} onQuickView={setQuickViewProduct} />
           ))}
+        </div>
+        <div className="mt-8 flex justify-center">
+          <Link href="/shop?tab=offers" className="inline-flex items-center gap-2 rounded-full border-2 border-[#D71920] px-6 py-2.5 text-sm font-bold text-[#D71920] hover:bg-[#D71920] hover:text-white transition">
+            සියල්ල බලන්න <ArrowRight className="w-4 h-4" />
+          </Link>
         </div>
         </div>
         <ChristmasTree className="pointer-events-none absolute bottom-0 left-[92px] sm:left-[140px] lg:left-[170px] z-0 h-[110px] sm:h-[140px] lg:h-[160px] w-auto" />
@@ -116,6 +121,11 @@ export default function HomePage() {
               <ProductCard key={product.id} product={product} onQuickView={setQuickViewProduct} />
             ))}
           </div>
+        <div className="mt-8 flex justify-center">
+          <Link href="/shop" className="inline-flex items-center gap-2 rounded-full border-2 border-[#D71920] px-6 py-2.5 text-sm font-bold text-[#D71920] hover:bg-[#D71920] hover:text-white transition">
+            සියල්ල බලන්න <ArrowRight className="w-4 h-4" />
+          </Link>
+        </div>
         </div>
       </section>
 
@@ -131,6 +141,11 @@ export default function HomePage() {
               <ProductCard key={product.id} product={product} onQuickView={setQuickViewProduct} />
             ))}
           </div>
+        <div className="mt-8 flex justify-center">
+          <Link href="/category/printers" className="inline-flex items-center gap-2 rounded-full border-2 border-[#D71920] px-6 py-2.5 text-sm font-bold text-[#D71920] hover:bg-[#D71920] hover:text-white transition">
+            සියල්ල බලන්න <ArrowRight className="w-4 h-4" />
+          </Link>
+        </div>
         </div>
         )}
 
@@ -145,6 +160,11 @@ export default function HomePage() {
               <ProductCard key={product.id} product={product} onQuickView={setQuickViewProduct} />
             ))}
           </div>
+        <div className="mt-8 flex justify-center">
+          <Link href="/category/computer-components" className="inline-flex items-center gap-2 rounded-full border-2 border-[#D71920] px-6 py-2.5 text-sm font-bold text-[#D71920] hover:bg-[#D71920] hover:text-white transition">
+            සියල්ල බලන්න <ArrowRight className="w-4 h-4" />
+          </Link>
+        </div>
         </div>
         )}
       </section>
