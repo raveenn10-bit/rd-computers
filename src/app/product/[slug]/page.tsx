@@ -3,6 +3,7 @@ import Link from 'next/link';
 import type { Metadata } from 'next';
 import { SITE_URL } from '@/lib/seo';
 import { notFound } from 'next/navigation';
+import { PaymentPriceTable } from '@/components/PaymentPriceTable';
 import { PRODUCTS, BUSINESS_INFO, formatLkr, buildWhatsAppOrderUrl, priceLabel, STOCK_META, getCategoryPath } from '@/data/catalog';
 import { StockBadge } from '@/components/StockBadge';
 import { ProductDetailActions } from '@/components/ProductDetailActions';
@@ -104,6 +105,8 @@ export default async function ProductDetailPage({ params }: { params: Promise<{ 
               <span className="text-base text-gray-400 line-through">{formatLkr(product.originalPriceLkr)}</span>
             )}
           </div>
+
+          <PaymentPriceTable price={product.priceLkr} />
 
           <div className="mt-4 flex flex-wrap gap-2">
             {product.highlights.map((h) => (

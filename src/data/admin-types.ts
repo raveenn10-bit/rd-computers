@@ -56,6 +56,8 @@ export interface SiteFile {
   christmasSale: Partial<{ kicker: string; title: string; body: string; countdownTo: string; point1Title: string; point1Body: string; point2Title: string; point2Body: string }>;
   onlineFeePercent: number | null;
   payments: Partial<Record<'cash' | 'card' | 'bank' | 'koko', boolean>>;
+  /** Extra % over the cash price for each payment method; null/missing = not shown. */
+  priceAdjust?: Partial<Record<'card' | 'bank' | 'koko', number | null>>;
   christmas: Partial<Record<'snow' | 'lights' | 'trees' | 'bells' | 'gifts' | 'bokeh', boolean>>;
 }
 
