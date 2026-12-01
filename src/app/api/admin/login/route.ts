@@ -15,14 +15,14 @@ export async function POST(req: Request) {
   if (a && a.until > Date.now()) return NextResponse.json({ error: 'Too many tries. Please wait a few minutes.' }, { status: 429 });
 
   const { password } = (await req.json().catch(() => ({}))) as { password?: string };
-  if (!password || !passwordMatches(password)) {
+  if (!password || !(await passwordMatches(password))) {
     const n = (a?.n ?? 0) + 1;
     attempts.set(ip, { n, until: n >= 5 ? Date.now() + 5 * 60_000 : 0 });
     await new Promise((r) => setTimeout(r, 600));
     return NextResponse.json({ error: 'Wrong password' }, { status: 401 });
   }
   attempts.delete(ip);
-  const s = makeSession();
+  const s = await makeSession();
   const res = NextResponse.json({ ok: true });
   res.cookies.set(ADMIN_COOKIE, s.value, { httpOnly: true, secure: process.env.NODE_ENV === 'production', sameSite: 'strict', path: '/', maxAge: s.maxAge });
   return res;
