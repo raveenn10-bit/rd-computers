@@ -26,7 +26,7 @@ export default function CheckoutPage() {
   const cashSubtotal = cart.reduce((sum, item) => sum + (item.product.priceLkr ?? 0) * item.quantity, 0);
   const subtotal = cart.reduce((sum, item) => sum + (getPaymentUnitPrice(item.product, paymentMethod) ?? 0) * item.quantity, 0);
   const paymentAdjustment = Math.max(0, subtotal - cashSubtotal);
-  const { onlineFee, total } = paymentMethod === 'cash'
+  const { onlineFee, total } = paymentMethod === 'cash' || paymentMethod === 'koko'
     ? { onlineFee: 0, total: subtotal }
     : calcOrderTotals(subtotal);
   const paymentLabel = PAYMENT_METHODS.find((m) => m.id === paymentMethod)?.label ?? 'Cash';
