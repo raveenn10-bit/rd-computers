@@ -16,7 +16,7 @@ import { CategoryIcon } from '@/components/CategoryIcon';
 
 export type CatalogItem = {
   slug: string; name: string; brand: string; category: string; price: number | null; oldPrice: number | null;
-  cardPrice: number | null; bankPrice: number | null; kokoFeePercent: number | null; stock: string;
+  cardPrice: number | null; bankPrice: number | null; kokoMonthlyPrice: number | null; kokoFeePercent: number | null; stock: string;
   image: string; images: string[]; warranty: string | null; keySpecs: string[]; highlights: string[]; added: boolean;
 };
 export type CategoryItem = { slug: string; name: string; parent: string | null; count: number };
