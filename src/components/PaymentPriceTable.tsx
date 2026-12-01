@@ -5,6 +5,23 @@ const roundToTen = (amount: number) => Math.ceil(amount / 10) * 10;
 
 export type PaymentPricing = Pick<Product, 'priceLkr' | 'cardPriceLkr' | 'bankPriceLkr' | 'kokoFeePercent'>;
 
+export function getPaymentUnitPrice(product: PaymentPricing, method: string): number | null {
+  const cash = product.priceLkr;
+  if (cash === null) return null;
+  if (method === 'card') {
+    if (typeof product.cardPriceLkr === 'number' && product.cardPriceLkr > 0) return product.cardPriceLkr;
+    const fee = SITE.priceAdjust.card;
+    return typeof fee === 'number' ? roundToTen(cash * (1 + fee / 100)) : cash;
+  }
+  if (method === 'bank') {
+    if (typeof product.bankPriceLkr === 'number' && product.bankPriceLkr > 0) return product.bankPriceLkr;
+    const fee = SITE.priceAdjust.bank;
+    return typeof fee === 'number' ? roundToTen(cash * (1 + fee / 100)) : cash;
+  }
+  if (method === 'koko') return getKokoPricing(product)?.total ?? cash;
+  return cash;
+}
+
 export function getKokoPricing(product: PaymentPricing) {
   if (product.priceLkr === null || SITE.payments.koko === false) return null;
   const fee = product.kokoFeePercent ?? SITE.priceAdjust.koko;
