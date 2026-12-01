@@ -6,5 +6,14 @@
   "christmasSale": {},
   "onlineFeePercent": null,
   "payments": {},
-  "christmas": {}
+  "christmas": {},
+  "paymentSettings": {
+    "cashAdvancePercent": 20,
+    "bankName": "DFCC Bank",
+    "bankBranch": "Minuwangoda Branch",
+    "bankAccountName": "SAAC Pushpakumara",
+    "bankAccountNumber": "101001186818",
+    "cardPaymentUrl": "",
+    "kokoPaymentUrl": ""
+  }
 }
