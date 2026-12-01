@@ -16,6 +16,7 @@ import { GoldSparkles } from '@/components/christmas/GoldSparkles';
 import { XmasDefs } from '@/components/christmas/Decor';
 import { Suspense } from 'react';
 import { SEO_KEYWORDS, SITE_URL } from '@/lib/seo';
+import { LiveCatalogProvider } from '@/components/LiveCatalogProvider';
 
 const spaceGrotesk = Space_Grotesk({
   subsets: ['latin'],
@@ -107,12 +108,14 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       <body className="min-h-screen overflow-x-clip bg-white text-[#101114] antialiased pb-16 md:pb-0">
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(ORG_JSON_LD) }} />
         <XmasDefs />
-        <Header />
-        <main className="overflow-x-clip">{children}</main>
-        <CompareBar />
-        <Footer />
-        <MobileBottomNav />
-        <WhatsAppFloat />
+        <LiveCatalogProvider>
+          <Header />
+          <main className="overflow-x-clip">{children}</main>
+          <CompareBar />
+          <Footer />
+          <MobileBottomNav />
+          <WhatsAppFloat />
+        </LiveCatalogProvider>
         <Suspense>
           <SnowFall />
         </Suspense>

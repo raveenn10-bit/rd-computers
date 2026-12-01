@@ -5,7 +5,8 @@ import { useRouter } from 'next/navigation';
 import { Suspense, useEffect, useState } from 'react';
 import { createPortal } from 'react-dom';
 import { Search, Heart, ShoppingCart, User, Phone, Clock, Menu, X, ChevronDown, Tag } from 'lucide-react';
-import { ANNOUNCEMENTS, BUSINESS_INFO, PRODUCTS, TOP_LEVEL_CATEGORIES, priceLabel } from '@/data/catalog';
+import { ANNOUNCEMENTS, BUSINESS_INFO, TOP_LEVEL_CATEGORIES, priceLabel } from '@/data/catalog';
+import { useLiveProducts } from '@/components/LiveCatalogProvider';
 import { MegaMenu } from '@/components/nav/MegaMenu';
 import { MainNav, MobileMainNav } from '@/components/nav/MainNav';
 import { MobileCategoryNav } from '@/components/nav/MobileCategoryNav';
@@ -17,6 +18,7 @@ import { SocialIcon } from '@/components/BrandLogo';
 import { LanguageSwitcher } from '@/components/LanguageSwitcher';
 
 export function Header() {
+  const products = useLiveProducts();
   const router = useRouter();
   const { cart, wishlist, addSearchHistory } = useStore();
   const [announcementIdx, setAnnouncementIdx] = useState(0);
@@ -53,7 +55,7 @@ export function Header() {
     return () => window.removeEventListener('scroll', onScroll);
   }, []);
   const suggestions = query.trim().length > 1
-    ? PRODUCTS.filter((p) =>
+    ? products.filter((p) =>
         `${p.name} ${p.fullName} ${p.brand} ${p.category} ${p.shortSpecs} ${p.keySpecs.join(' ')}`.toLowerCase().includes(query.toLowerCase())
       ).slice(0, 5)
     : [];

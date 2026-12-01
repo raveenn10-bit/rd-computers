@@ -5,7 +5,6 @@ import { useMemo, useState } from 'react';
 import { ChevronRight, Home, SlidersHorizontal, X } from 'lucide-react';
 import {
   CATEGORIES,
-  PRODUCTS,
   TOP_LEVEL_CATEGORIES,
   formatLkr,
   getCategoryPath,
@@ -16,6 +15,7 @@ import {
   type Product,
   type StockStatus,
 } from '@/data/catalog';
+import { useLiveProducts } from '@/components/LiveCatalogProvider';
 import { ProductCard } from '@/components/ProductCard';
 import { QuickViewModal } from '@/components/QuickViewModal';
 import { CategoryIcon } from '@/components/CategoryIcon';
@@ -56,6 +56,7 @@ export function CatalogBrowser({
   onlyOnSale = false,
   breadcrumbs,
 }: CatalogBrowserProps) {
+  const products = useLiveProducts();
   const [selectedCategory, setSelectedCategory] = useState(initialCategory);
   const [selectedBrands, setSelectedBrands] = useState<string[]>([]);
   const [availability, setAvailability] = useState<'all' | StockStatus>('all');
@@ -67,7 +68,7 @@ export function CatalogBrowser({
 
   // Products in scope before brand/price/stock filters (drives facet options)
   const scoped = useMemo(() => {
-    let list = [...PRODUCTS];
+    let list = [...products];
     if (onlyOnSale) list = list.filter(isOnSale);
     if (selectedCategory !== 'all') {
       const slugs = new Set(getDescendantSlugs(selectedCategory));
@@ -78,12 +79,12 @@ export function CatalogBrowser({
       list = list.filter((p) => `${p.name} ${p.fullName} ${p.brand} ${p.category} ${p.shortSpecs} ${p.keySpecs.join(' ')}`.toLowerCase().includes(q));
     }
     return list;
-  }, [onlyOnSale, selectedCategory, searchText]);
+  }, [onlyOnSale, selectedCategory, searchText, products]);
 
   const priceCeiling = useMemo(() => {
-    const max = Math.max(0, ...PRODUCTS.map((p) => p.priceLkr ?? 0));
+    const max = Math.max(0, ...products.map((p) => p.priceLkr ?? 0));
     return Math.ceil(max / 5000) * 5000 || 5000;
-  }, []);
+  }, [products]);
   const [maxPrice, setMaxPrice] = useState(priceCeiling);
 
   const brandFacets = useMemo(() => {

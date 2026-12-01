@@ -9,6 +9,7 @@ import { StockBadge } from '@/components/StockBadge';
 import { ProductDetailActions } from '@/components/ProductDetailActions';
 import { PaymentBadgesInline } from '@/components/PaymentLogos';
 import { BrandLogo } from '@/components/BrandLogo';
+import { getLiveProducts } from '@/lib/live-products';
 
 export function generateStaticParams() {
   return PRODUCTS.map((p) => ({ slug: p.slug }));
@@ -16,7 +17,7 @@ export function generateStaticParams() {
 
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
   const { slug } = await params;
-  const product = PRODUCTS.find((p) => p.slug === slug);
+  const product = (await getLiveProducts()).find((p) => p.slug === slug);
   if (!product) return {};
   const price = product.priceLkr ? ` Rs. ${product.priceLkr.toLocaleString('en-LK')}.` : '';
   const description = `${product.name} price in Sri Lanka at RD Computers Minuwangoda.${price} ${product.highlights.slice(0, 3).join(', ')}`.replace(/\s+/g, ' ').slice(0, 158);
@@ -30,7 +31,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
 
 export default async function ProductDetailPage({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
-  const product = PRODUCTS.find((p) => p.slug === slug);
+  const product = (await getLiveProducts()).find((p) => p.slug === slug);
   if (!product) notFound();
 
   const jsonLd = {

@@ -2,15 +2,17 @@
 
 import { useState } from 'react';
 import { X, ArrowLeftRight } from 'lucide-react';
-import { PRODUCTS, formatLkr, priceLabel } from '@/data/catalog';
+import { formatLkr, priceLabel } from '@/data/catalog';
+import { useLiveProducts } from '@/components/LiveCatalogProvider';
 import { useStore } from '@/store/useStore';
 
 export function CompareBar() {
   const { compareIds, toggleCompare, clearCompare } = useStore();
+  const products = useLiveProducts();
   const [open, setOpen] = useState(false);
 
   if (compareIds.length === 0) return null;
-  const items = PRODUCTS.filter((p) => compareIds.includes(p.id));
+  const items = products.filter((p) => compareIds.includes(p.id));
 
   return (
     <>

@@ -1,13 +1,14 @@
 'use client';
 
 import Link from 'next/link';
-import { PRODUCTS } from '@/data/catalog';
+import { useLiveProducts } from '@/components/LiveCatalogProvider';
 import { useStore } from '@/store/useStore';
 import { ProductCard } from '@/components/ProductCard';
 
 export default function WishlistPage() {
   const { wishlist } = useStore();
-  const items = PRODUCTS.filter((p) => wishlist.includes(p.id));
+  const products = useLiveProducts();
+  const items = products.filter((p) => wishlist.includes(p.id));
 
   return (
     <div className="max-w-7xl mx-auto px-4 py-10">

@@ -11,18 +11,20 @@ import { CustomPCBuilder } from '@/components/CustomPCBuilder';
 import { ChristmasSale } from '@/components/christmas/ChristmasSale';
 import { Bells, Bokeh, ChristmasTree, FairyLights, GiftStack } from '@/components/christmas/Decor';
 import { PromoVideoHero } from '@/components/PromoVideoHero';
-import { TOP_LEVEL_CATEGORIES, PRODUCTS, SERVICES, Product } from '@/data/catalog';
+import { TOP_LEVEL_CATEGORIES, SERVICES, Product } from '@/data/catalog';
+import { useLiveProducts } from '@/components/LiveCatalogProvider';
 import { BrandShowcase } from '@/components/BrandShowcase';
 import { ChristmasCampaignBanners } from '@/components/ChristmasCampaignBanners';
 import { FaqSection } from '@/components/FaqSection';
 
 export default function HomePage() {
   const [quickViewProduct, setQuickViewProduct] = useState<Product | null>(null);
+  const products = useLiveProducts();
 
-  const christmasOffers = PRODUCTS.filter((p) => p.sections.includes('christmas')).slice(0, 4);
-  const featured = PRODUCTS.filter((p) => p.sections.includes('featured')).slice(0, 4);
-  const printers = PRODUCTS.filter((p) => p.categorySlugs.includes('printers')).slice(0, 4);
-  const components = PRODUCTS.filter((p) => p.categorySlugs.includes('computer-components')).slice(0, 4);
+  const christmasOffers = products.filter((p) => p.sections.includes('christmas')).slice(0, 4);
+  const featured = products.filter((p) => p.sections.includes('featured')).slice(0, 4);
+  const printers = products.filter((p) => p.categorySlugs.includes('printers')).slice(0, 4);
+  const components = products.filter((p) => p.categorySlugs.includes('computer-components')).slice(0, 4);
 
   return (
     <div>

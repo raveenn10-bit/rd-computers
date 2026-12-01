@@ -4,7 +4,8 @@ import Link from 'next/link';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { useSearchParams } from 'next/navigation';
 import { CheckCircle2, Download, Loader2, Minus, Plus, Printer, Share2, Trash2 } from 'lucide-react';
-import { PRODUCTS, buildWhatsAppOrderUrl, formatLkr, priceLabel } from '@/data/catalog';
+import { buildWhatsAppOrderUrl, formatLkr, priceLabel } from '@/data/catalog';
+import { useLiveProducts } from '@/components/LiveCatalogProvider';
 import { useStore } from '@/store/useStore';
 import { QuoteSheet } from '@/components/QuoteSheet';
 import {
@@ -30,6 +31,7 @@ function itemNote(p: { warranty: string | null; stockStatus: string }) {
 const EMPTY_CUSTOMER: QuoteCustomer = { name: '', phone: '', email: '', company: '', notes: '' };
 
 export function QuotationBuilder() {
+  const products = useLiveProducts();
   const params = useSearchParams();
   const cart = useStore((s) => s.cart);
   const user = useStore((s) => s.user);
@@ -53,7 +55,7 @@ export function QuotationBuilder() {
     const slug = params.get('product');
     let seed: QuoteItem[] = [];
     if (slug) {
-      const p = PRODUCTS.find((x) => x.slug === slug);
+      const p = products.find((x) => x.slug === slug);
       if (p) seed = [{ name: p.name, description: itemNote(p), qty: Number(params.get('qty')) || 1, unitPriceLkr: p.priceLkr }];
     } else if (source === 'builder') {
       seed = readStashedQuoteItems() ?? [];
@@ -78,7 +80,7 @@ export function QuotationBuilder() {
     setItems((list) => list.map((it, idx) => (idx === i ? { ...it, qty: Math.max(1, qty) } : it)));
   const remove = (i: number) => setItems((list) => list.filter((_, idx) => idx !== i));
   const addProduct = () => {
-    const p = PRODUCTS.find((x) => x.slug === addSlug);
+    const p = products.find((x) => x.slug === addSlug);
     if (!p) return;
     setItems((list) => [...list, { name: p.name, description: itemNote(p), qty: 1, unitPriceLkr: p.priceLkr }]);
     setAddSlug('');
@@ -197,7 +199,7 @@ export function QuotationBuilder() {
           <div className="flex gap-2">
             <select className={`${field} min-w-0`} value={addSlug} onChange={(e) => setAddSlug(e.target.value)} aria-label="Add a product">
               <option value="">+ Add a product…</option>
-              {PRODUCTS.map((p) => (
+              {products.map((p) => (
                 <option key={p.slug} value={p.slug}>{p.name} — {priceLabel(p)}</option>
               ))}
             </select>
