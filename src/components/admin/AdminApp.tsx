@@ -11,6 +11,7 @@ import { PaymentsSection } from '@/components/admin/sections/Payments';
 import { CategoriesSection } from '@/components/admin/sections/Categories';
 import { ChristmasSection } from '@/components/admin/sections/Christmas';
 import { Dashboard } from '@/components/admin/sections/Dashboard';
+import { SalesSection } from '@/components/admin/sections/Sales';
 import { CategoryIcon } from '@/components/CategoryIcon';
 
 export type CatalogItem = {
@@ -39,6 +40,7 @@ type Status = { authed: boolean; configured: { password: boolean; github: boolea
 const TILES = [
   { id: 'dashboard', icon: 'LayoutGrid', title: 'Dashboard', desc: 'Overview of your website' },
   { id: 'products', icon: 'Package', title: 'Products', desc: 'Add, edit or delete products and photos' },
+  { id: 'sales', icon: 'ChartNoAxesCombined', title: 'Sales & Profit', desc: 'Daily sales, expenses and profit records' },
   { id: 'prices', icon: 'Tag', title: 'Prices & Stock', desc: 'Change prices, discounts, stock and hide items' },
   { id: 'categories', icon: 'FolderTree', title: 'Categories', desc: 'Add, rename, hide or delete categories' },
   { id: 'home', icon: 'House', title: 'Homepage', desc: 'Headline, top bar messages and Christmas sale' },
@@ -247,6 +249,7 @@ export function AdminApp() {
 
               {ctx && view === 'dashboard' && <Dashboard ctx={ctx} />}
               {ctx && view === 'prices' && <PricesStock ctx={ctx} />}
+              {ctx && view === 'sales' && <SalesSection ctx={ctx} />}
               {ctx && view === 'products' && <ProductsSection key={ctx.search} ctx={ctx} />}
               {ctx && view === 'home' && <HomepageSection ctx={ctx} />}
               {ctx && view === 'info' && <ShopInfoSection ctx={ctx} />}
