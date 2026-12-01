@@ -34,7 +34,7 @@ export type AdminCtx = {
   search: string;
 };
 
-type Status = { authed: boolean; configured: { password: boolean; github: boolean }; deploy: { state: string } | null };
+type Status = { authed: boolean; configured: { password: boolean; github: boolean; cloudflare: boolean }; deploy: { state: string } | null };
 
 const TILES = [
   { id: 'dashboard', icon: 'LayoutGrid', title: 'Dashboard', desc: 'Overview of your website' },
@@ -62,7 +62,7 @@ export function AdminApp() {
 
   const loadStatus = useCallback(async () => {
     const s = (await fetch('/api/admin/status', { cache: 'no-store' }).then((r) => r.json()).catch(() => null)) as Status | null;
-    setStatus(s ?? { authed: false, configured: { password: false, github: false }, deploy: null });
+    setStatus(s ?? { authed: false, configured: { password: false, github: false, cloudflare: false }, deploy: null });
     return s;
   }, []);
 
@@ -133,8 +133,8 @@ export function AdminApp() {
         const j = await r.json().catch(() => ({}));
         if (!r.ok) { notify(j.error ?? 'Could not save', 'error'); if (r.status === 401) loadStatus(); return false; }
         setData((d) => (d ? { ...d, files: { ...d.files, [key]: value }, shas: { ...d.shas, [key]: j.sha } } : d));
-        setPublishing(true);
-        notify('Saved ✓ The website will update in about 2 minutes.');
+        setPublishing(Boolean(j.mirrored));
+        notify(j.warning ?? (j.mirrored ? 'Saved in Cloudflare ✓ Publishing website changes…' : 'Saved in Cloudflare ✓'));
         return true;
       },
       upload: async (file, name) => {
@@ -146,7 +146,7 @@ export function AdminApp() {
         const r = await fetch('/api/admin/upload', { method: 'POST', body: fd });
         const j = await r.json().catch(() => ({}));
         if (!r.ok) { notify(j.error ?? 'Upload failed', 'error'); return null; }
-        setPublishing(true);
+        notify('Photo uploaded to Cloudflare storage ✓');
         return j.url as string;
       },
     };
@@ -238,8 +238,9 @@ export function AdminApp() {
 
               {authedReady && ctx && !ctx.canSave && (
                 <div className="mb-6 rounded-xl border border-amber-300 bg-amber-50 p-4 text-sm text-amber-900">
-                  <strong>Saving is not connected yet.</strong> You can look around, but changes can’t be published until the
-                  <code className="mx-1 rounded bg-white px-1">GITHUB_TOKEN</code> setting is added on Vercel.
+                  <strong>Cloudflare storage is not connected yet.</strong> Add the
+                  <code className="mx-1 rounded bg-white px-1">CLOUDFLARE_API_URL</code> and
+                  <code className="mx-1 rounded bg-white px-1">CLOUDFLARE_API_SECRET</code> settings on Vercel.
                 </div>
               )}
 
@@ -269,12 +270,7 @@ function SetupNotice() {
   return (
     <div className="max-w-xl mx-auto mt-6 rounded-2xl bg-white border border-gray-200 p-6">
       <h1 className="font-heading font-bold text-2xl">Admin panel setup</h1>
-      <p className="mt-2 text-sm text-gray-600">The admin panel is installed but not switched on yet. In Vercel → Project → Settings → Environment Variables, add:</p>
-      <ul className="mt-4 space-y-2 text-sm">
-        <li><code className="rounded bg-gray-100 px-1.5 py-0.5">ADMIN_PASSWORD</code> — the password for this page (at least 8 characters)</li>
-        <li><code className="rounded bg-gray-100 px-1.5 py-0.5">GITHUB_TOKEN</code> — a GitHub fine-grained token with “Contents: Read and write” on the website repository</li>
-      </ul>
-      <p className="mt-4 text-sm text-gray-600">Then redeploy the site once. After that, log in here with the password.</p>
+      <p className="mt-2 text-sm text-gray-600">The admin panel needs its server settings. Add the administrator password and Cloudflare backend variables in Vercel, then redeploy once.</p>
     </div>
   );
 }
