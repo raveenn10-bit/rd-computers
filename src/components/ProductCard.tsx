@@ -1,6 +1,7 @@
 'use client';
 
 import Image from 'next/image';
+import { useEffect, useState } from 'react';
 import Link from 'next/link';
 import { Heart, Eye, ShoppingCart, ArrowLeftRight } from 'lucide-react';
 import { Product, formatLkr, buildWhatsAppOrderUrl, priceLabel, isOnSale } from '@/data/catalog';
@@ -19,6 +20,11 @@ export function ProductCard({ product, onQuickView }: ProductCardProps) {
   const { addToCart, toggleWishlist, wishlist, toggleCompare, compareIds } = useStore();
   const isWishlisted = wishlist.includes(product.id);
   const isCompared = compareIds.includes(product.id);
+  const [imageSrc, setImageSrc] = useState(product.image || '/images/rd-logo-stacked.webp');
+
+  useEffect(() => {
+    setImageSrc(product.image || '/images/rd-logo-stacked.webp');
+  }, [product.image]);
 
   const waUrl = buildWhatsAppOrderUrl(
     `Hello RD Computers, I would like to enquire about:\n• ${product.name}\n• ${product.priceLkr === null ? 'Please send the price' : `Listed Price: ${formatLkr(product.priceLkr)}`}\nPlease confirm availability.`
@@ -55,7 +61,8 @@ export function ProductCard({ product, onQuickView }: ProductCardProps) {
       <div className="relative aspect-square bg-white p-4 overflow-hidden border-b border-gray-100">
         <Link href={`/product/${product.slug}`} className="block w-full h-full relative">
           <Image
-            src={product.image}
+            src={imageSrc}
+            onError={() => setImageSrc('/images/rd-logo-stacked.webp')}
             alt={product.name}
             fill
             sizes="(max-width: 640px) 50vw, (max-width: 1024px) 33vw, 25vw"
