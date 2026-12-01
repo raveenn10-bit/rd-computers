@@ -63,6 +63,15 @@ export interface SiteFile {
   payments: Partial<Record<'cash' | 'card' | 'bank' | 'koko', boolean>>;
   /** Extra % over the cash price for each payment method; null/missing = not shown. */
   priceAdjust?: Partial<Record<'card' | 'bank' | 'koko', number | null>>;
+  paymentSettings?: Partial<{
+    cashAdvancePercent: number;
+    bankName: string;
+    bankBranch: string;
+    bankAccountName: string;
+    bankAccountNumber: string;
+    cardPaymentUrl: string;
+    kokoPaymentUrl: string;
+  }>;
   christmas: Partial<Record<'snow' | 'lights' | 'trees' | 'bells' | 'gifts' | 'bokeh', boolean>>;
 }
 
