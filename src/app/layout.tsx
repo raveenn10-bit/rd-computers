@@ -55,7 +55,7 @@ export const metadata: Metadata = {
   },
   twitter: { card: 'summary_large_image', title: 'RD Computers Minuwangoda', description: 'Laptops, printers, PC parts and repairs in Minuwangoda, Sri Lanka.' },
   verification: {
-    google: process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION || undefined,
+    google: process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION || 'D0hnB2qxnWtcC8TNXWiCk3yPgmBnsst-gohuXKj3IMw',
     other: process.env.NEXT_PUBLIC_BING_SITE_VERIFICATION ? { 'msvalidate.01': process.env.NEXT_PUBLIC_BING_SITE_VERIFICATION } : undefined,
   },
   icons: {
