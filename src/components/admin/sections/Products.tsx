@@ -69,9 +69,9 @@ export function ProductsSection({ ctx }: { ctx: AdminCtx }) {
     setEditing(blankForm());
   };
 
-  const apply = () => {
-    if (!editing) return;
-    if (!editing.name.trim()) { ctx.notify('Please enter a product name', 'error'); return; }
+  const buildAppliedDraft = (): ProductsFile | null => {
+    if (!editing) return null;
+    if (!editing.name.trim()) { ctx.notify('Please enter a product name', 'error'); return null; }
     const patch: ProductEdit = {
       name: editing.name.trim(),
       brand: editing.brand.trim(),
@@ -88,22 +88,38 @@ export function ProductsSection({ ctx }: { ctx: AdminCtx }) {
       images: editing.images,
       hidden: editing.hidden,
     };
-    setDraft((d) => {
-      const n = structuredClone(d);
-      if (isNew) {
-        let slug = slugify(editing.name);
-        const taken = (s: string) => ctx.catalog.some((c) => c.slug === s) || n.added.some((a) => a.slug === s);
-        for (let i = 2; taken(slug); i++) slug = `${slugify(editing.name)}-${i}`;
-        n.added.unshift({ ...patch, slug, name: patch.name!, brand: patch.brand ?? '', category: patch.category!, price: patch.price ?? null, images: patch.images ?? [], createdAt: new Date().toISOString() } as AddedProduct);
-      } else {
-        const ai = n.added.findIndex((a) => a.slug === editing.slug);
-        if (ai >= 0) n.added[ai] = { ...n.added[ai], ...patch } as AddedProduct;
-        else n.edits[editing.slug] = { ...(n.edits[editing.slug] ?? {}), ...patch };
-      }
-      return n;
-    });
+    const next = structuredClone(draft);
+    if (isNew) {
+      let slug = slugify(editing.name);
+      const taken = (s: string) => ctx.catalog.some((item) => item.slug === s) || next.added.some((item) => item.slug === s);
+      for (let i = 2; taken(slug); i++) slug = `${slugify(editing.name)}-${i}`;
+      next.added.unshift({ ...patch, slug, name: patch.name!, brand: patch.brand ?? '', category: patch.category!, price: patch.price ?? null, images: patch.images ?? [], createdAt: new Date().toISOString() } as AddedProduct);
+    } else {
+      const addedIndex = next.added.findIndex((item) => item.slug === editing.slug);
+      if (addedIndex >= 0) next.added[addedIndex] = { ...next.added[addedIndex], ...patch } as AddedProduct;
+      else next.edits[editing.slug] = { ...(next.edits[editing.slug] ?? {}), ...patch };
+    }
+    return next;
+  };
+
+  const apply = () => {
+    const next = buildAppliedDraft();
+    if (!next) return;
+    setDraft(next);
     setEditing(null);
-    ctx.notify('Product updated — press “Save & publish” to put it on the website.');
+    ctx.notify('Product saved as a draft. Press “Save & publish” to update the website.');
+  };
+
+  const publishEditing = async () => {
+    const next = buildAppliedDraft();
+    if (!next) return;
+    setSaving(true);
+    const saved = await ctx.save('products', next, isNew ? 'Add product' : 'Update product');
+    setSaving(false);
+    if (saved) {
+      setDraft(next);
+      setEditing(null);
+    }
   };
 
   const removeProduct = (slug: string) => {
@@ -228,14 +244,15 @@ export function ProductsSection({ ctx }: { ctx: AdminCtx }) {
           <Toggle checked={!f.hidden} onChange={(v) => set({ hidden: !v })} label="Show on website" hint="Turn off to hide this product without deleting it" />
 
           <div className="flex flex-wrap gap-3 pt-2">
-            <button type="button" onClick={apply} className="h-11 px-5 rounded-lg bg-[#101114] text-white text-sm font-bold">{isNew ? 'Add product' : 'Done'}</button>
+            <button type="button" onClick={publishEditing} disabled={saving || uploading} className="h-11 px-5 rounded-lg bg-[#D71920] text-white text-sm font-bold disabled:opacity-50">{saving ? 'Publishing…' : isNew ? 'Add & publish' : 'Save & publish'}</button>
+            <button type="button" onClick={apply} className="h-11 px-5 rounded-lg bg-[#101114] text-white text-sm font-bold">Save draft</button>
             <button type="button" onClick={() => setEditing(null)} className="h-11 px-5 rounded-lg border border-gray-300 text-sm font-semibold">Cancel</button>
             {!isNew && (
               <button type="button" onClick={() => removeProduct(f.slug)} className="h-11 px-5 rounded-lg text-sm font-semibold text-red-600 hover:bg-red-50">Delete product</button>
             )}
           </div>
         </Card>
-        <SaveBar dirty={dirty} saving={saving} onSave={save} onReset={reset} disabled={!ctx.canSave} />
+        <SaveBar dirty={true} saving={saving} onSave={publishEditing} onReset={reset} disabled={!ctx.canSave || uploading} />
       </div>
     );
   }
