@@ -106,7 +106,7 @@ export default async function ProductDetailPage({ params }: { params: Promise<{ 
             )}
           </div>
 
-          <PaymentPriceTable price={product.priceLkr} />
+          <PaymentPriceTable product={product} />
 
           <div className="mt-4 flex flex-wrap gap-2">
             {product.highlights.map((h) => (
