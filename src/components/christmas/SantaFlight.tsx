@@ -6,61 +6,70 @@ import { SITE } from '@/data/site';
 
 const QUIET_PATHS = ['/admin', '/cart', '/checkout', '/product/', '/q/'];
 
-function Reindeer({ x, y, size = 1 }: { x: number; y: number; size?: number }) {
-  return (
-    <g transform={`translate(${x} ${y}) scale(${size})`}>
-      <path d="M7 31 Q-3 27 -5 20 M7 31 L10 17 M10 17 L4 9 M10 17 L16 8 M10 17 L13 4" stroke="#87542c" strokeWidth="2.5" strokeLinecap="round" fill="none" />
-      <path d="M42 30 Q48 16 61 20 L69 27 L65 35 L51 36 L46 43 L34 40 Z" fill="#965c35" />
-      <path d="M46 29 Q29 25 24 35 Q20 48 38 49 L52 43 L49 37 Z" fill="#a96c3d" />
-      <path d="M50 42 L59 55 M39 44 L40 58 M29 44 L21 55 M35 39 L28 52" stroke="#744226" strokeWidth="3.5" strokeLinecap="round" />
-      <path d="M59 55 l5 2 M40 58 l5 2 M21 55 l-5 2 M28 52 l-4 3" stroke="#42291d" strokeWidth="2.5" strokeLinecap="round" />
-      <path d="M60 25 Q69 13 78 21 Q84 28 76 34 L67 32 Z" fill="#b87949" />
-      <path d="M77 22 L82 14 L84 23 M68 23 L67 15 L73 20" fill="#a96c3d" stroke="#744226" strokeWidth="1" />
-      <circle cx="75" cy="26" r="1.5" fill="#281a14" />
-      <circle cx="82" cy="30" r="2.5" fill="#dc3b35" />
-      <path d="M28 32 Q49 29 62 33" stroke="#f3cf86" strokeWidth="2" fill="none" />
-    </g>
-  );
-}
-
 function SleighScene() {
   return (
-    <svg viewBox="0 0 500 170" role="presentation" className="block w-full h-auto overflow-visible drop-shadow-[0_8px_8px_rgba(0,0,0,.25)]">
+    <svg viewBox="0 0 540 175" role="presentation" className="santa-sleigh-svg block h-auto w-full overflow-visible">
       <defs>
-        <linearGradient id="rd-sleigh-red" x1="0" y1="0" x2="1" y2="1">
-          <stop stopColor="#F0443B" />
-          <stop offset="1" stopColor="#9F1120" />
+        <linearGradient id="rd-sleigh-red" x1="0" y1="0" x2="0" y2="1">
+          <stop stopColor="#ef4444" />
+          <stop offset="1" stopColor="#991b1b" />
         </linearGradient>
-        <linearGradient id="rd-sleigh-gold" x1="0" y1="0" x2="0" y2="1">
-          <stop stopColor="#FFDEA1" />
-          <stop offset="1" stopColor="#B68132" />
+        <linearGradient id="rd-sleigh-gold" x1="0" y1="0" x2="1" y2="0">
+          <stop stopColor="#fde047" />
+          <stop offset=".5" stopColor="#f59e0b" />
+          <stop offset="1" stopColor="#fef08a" />
         </linearGradient>
+        <radialGradient id="rd-nose-light"><stop stopColor="#ff3b3b" /><stop offset=".55" stopColor="#ef4444" stopOpacity=".55" /><stop offset="1" stopColor="#ef4444" stopOpacity="0" /></radialGradient>
+        <linearGradient id="rd-trail" x1="0" y1="0" x2="1" y2="0"><stop stopColor="#fde047" stopOpacity="0" /><stop offset="1" stopColor="#fef08a" stopOpacity=".8" /></linearGradient>
       </defs>
-      <g fill="#f8dfa9" opacity=".8">
-        <circle cx="25" cy="130" r="1.5" /><circle cx="47" cy="116" r="2" /><circle cx="66" cy="141" r="1" />
-        <circle cx="95" cy="129" r="1.7" /><circle cx="121" cy="147" r="1" /><circle cx="454" cy="14" r="1.5" />
+
+      <path d="M6 122 Q55 118 108 109" stroke="url(#rd-trail)" strokeWidth="4" strokeLinecap="round" opacity=".75" />
+      <path d="M18 134 Q68 130 118 120" stroke="url(#rd-trail)" strokeWidth="2.5" strokeLinecap="round" opacity=".55" />
+      <g className="santa-magic-dust">
+        <circle cx="16" cy="116" r="2.6" fill="#fef08a" /><circle cx="32" cy="128" r="2" fill="#fde047" />
+        <circle cx="46" cy="112" r="3.1" fill="#fff" /><circle cx="62" cy="126" r="2.2" fill="#fef08a" />
+        <circle cx="76" cy="108" r="2.8" fill="#fde047" /><circle cx="90" cy="124" r="1.9" fill="#fff" />
       </g>
-      <g transform="translate(4 29)">
-        <path d="M26 71 Q13 42 45 35 L76 34 L93 66 Z" fill="#8D1D28" />
-        <path d="M30 75 Q25 63 39 57 L75 54 L79 79 Z" fill="url(#rd-sleigh-red)" />
-        <path d="M45 54 Q61 32 68 34 Q78 39 74 55" fill="#C5202D" stroke="#F6C674" strokeWidth="2" />
-        <rect x="32" y="56" width="17" height="18" rx="2" fill="#27805b" /><path d="M40 56 v18 M32 64 h17" stroke="#f6cc71" strokeWidth="2" />
-        <path d="M83 54 L105 50 L116 78 L79 83 Z" fill="#eee7dc" />
-        <ellipse cx="99" cy="49" rx="13" ry="15" fill="#f8d5b0" />
-        <path d="M85 52 Q98 61 111 49 Q115 68 99 71 Q87 66 85 52 Z" fill="#fffdf8" />
-        <path d="M84 38 Q93 18 104 25 Q113 32 114 42 Q98 36 84 43 Z" fill="#cf2331" />
-        <path d="M83 42 Q98 36 115 43" stroke="#fffdf8" strokeWidth="7" strokeLinecap="round" />
-        <circle cx="111" cy="28" r="5" fill="#fffdf8" />
-        <circle cx="102" cy="48" r="1.5" fill="#423024" />
-        <path d="M110 56 Q119 47 123 53 L129 61" stroke="#cf2331" strokeWidth="7" strokeLinecap="round" fill="none" />
-        <path d="M74 63 Q110 75 132 64 L126 97 Q99 112 62 99 L49 78 Z" fill="url(#rd-sleigh-red)" stroke="#f0be68" strokeWidth="2.5" />
-        <path d="M63 96 Q81 116 122 102 M56 107 Q104 126 144 102" stroke="url(#rd-sleigh-gold)" strokeWidth="4" strokeLinecap="round" fill="none" />
-        <path d="M129 59 Q142 64 148 54" stroke="#e6c281" strokeWidth="2" fill="none" />
+
+      <path d="M214 82 Q270 99 320 82 Q378 98 437 77" stroke="#fde047" strokeWidth="1.8" strokeLinecap="round" opacity=".9" />
+      <path d="M214 88 Q270 107 323 89 Q378 104 438 84" stroke="#f59e0b" strokeWidth="1.4" strokeLinecap="round" opacity=".75" />
+
+      <g>
+        <ellipse cx="144" cy="84" rx="23" ry="25" fill="#92400e" />
+        <rect x="130" y="54" width="13" height="15" rx="2" fill="#22c55e" transform="rotate(-12 130 54)" />
+        <path d="M136 54v14M130 61h13" stroke="#fde047" strokeWidth="2" transform="rotate(-12 130 54)" />
+        <rect x="149" y="52" width="14" height="14" rx="2" fill="#3b82f6" transform="rotate(14 149 52)" />
+        <path d="M156 52v14M149 59h14" stroke="#f87171" strokeWidth="2" transform="rotate(14 149 52)" />
+        <path d="M162 96c0-25 37-25 37 0z" fill="#dc2626" /><rect x="163" y="88" width="35" height="5" rx="2" fill="#1e293b" /><rect x="176" y="87" width="8" height="7" rx="1.5" fill="#facc15" />
+        <g className="santa-wave-arm"><path d="M192 80l17-16" stroke="#dc2626" strokeWidth="9" strokeLinecap="round" /><circle cx="211" cy="62" r="5" fill="#1e293b" /><circle cx="206" cy="67" r="4.5" fill="#fff" /></g>
+        <circle cx="182" cy="64" r="11" fill="#fed7aa" /><circle cx="187" cy="65" r="2.1" fill="#fb7185" opacity=".7" /><circle cx="185" cy="61" r="1.4" fill="#0f172a" />
+        <path d="M173 67c0 14 20 16 22 1-4-2-11 0-13-1-4-1-7-1-9 0z" fill="#fff" />
+        <path d="M170 59c2-15 18-16 22-3z" fill="#dc2626" /><path d="M173 49c-8-3-15 2-18 8" stroke="#dc2626" strokeWidth="6" strokeLinecap="round" /><circle cx="154" cy="58" r="4.2" fill="#fff" /><rect x="169" y="55" width="25" height="5.5" rx="3" fill="#fff" />
       </g>
-      <path d="M151 83 Q230 62 284 71 Q334 81 391 76" stroke="#ebd0a3" strokeWidth="1.7" fill="none" opacity=".85" />
-      <Reindeer x={196} y={45} size={1.05} />
-      <Reindeer x={301} y={34} size={1.05} />
-      <Reindeer x={401} y={22} size={.92} />
+
+      <g>
+        <path d="M98 128h128c16 0 22-11 18-20-3-5-9-4-10 1" stroke="url(#rd-sleigh-gold)" strokeWidth="4.5" strokeLinecap="round" />
+        <path d="M128 114l-4 14M202 114l4 14" stroke="#f59e0b" strokeWidth="3.5" strokeLinecap="round" />
+        <path d="M110 80c-6 22 4 36 24 36h76c15 0 22-12 16-24-5-9-14-6-20 2h-42c-8 0-18-22-36-22-10 0-16 3-18 8z" fill="url(#rd-sleigh-red)" />
+        <path d="M112 81c12-7 36-5 50 13h46c7-8 14-8 17-2" stroke="url(#rd-sleigh-gold)" strokeWidth="3.2" strokeLinecap="round" />
+      </g>
+
+      <g transform="translate(278 50)">
+        <path className="santa-leg-back-b" d="M22 44L12 68" stroke="#78350f" strokeWidth="4.5" strokeLinecap="round" /><path className="santa-leg-back-a" d="M28 44l6 23" stroke="#92400e" strokeWidth="4.5" strokeLinecap="round" />
+        <path className="santa-leg-front-b" d="M54 44l12 22" stroke="#78350f" strokeWidth="4.5" strokeLinecap="round" /><path className="santa-leg-front-a" d="M60 44l16 18" stroke="#92400e" strokeWidth="4.5" strokeLinecap="round" />
+        <ellipse cx="40" cy="37" rx="25" ry="12" fill="#92400e" /><path d="M54 27q6 10 0 20" stroke="#dc2626" strokeWidth="4" /><circle cx="57" cy="45" r="2.6" fill="#fde047" />
+        <path d="M56 32l12-14" stroke="#92400e" strokeWidth="9" strokeLinecap="round" /><ellipse cx="73" cy="17" rx="10" ry="6.5" fill="#92400e" transform="rotate(10 73 17)" /><circle cx="76" cy="15" r="1.4" fill="#0f172a" /><circle cx="83" cy="18" r="2.2" fill="#451a03" />
+        <path d="M68 12L64 2m2 5l5-3m-6 7l-5-4M72 11l3-10m-1 5l5-2" stroke="#d97706" strokeWidth="2" strokeLinecap="round" />
+      </g>
+
+      <g transform="translate(392 42)">
+        <path className="santa-leg-back-a" d="M22 44L10 68" stroke="#78350f" strokeWidth="4.5" strokeLinecap="round" /><path className="santa-leg-back-b" d="M28 44l8 23" stroke="#a16207" strokeWidth="4.5" strokeLinecap="round" />
+        <path className="santa-leg-front-a" d="M54 44l12 22" stroke="#78350f" strokeWidth="4.5" strokeLinecap="round" /><path className="santa-leg-front-b" d="M60 44l18 16" stroke="#a16207" strokeWidth="4.5" strokeLinecap="round" />
+        <ellipse cx="40" cy="37" rx="25" ry="12" fill="#a16207" /><path d="M54 27q6 10 0 20" stroke="#dc2626" strokeWidth="4.2" /><circle cx="57" cy="45" r="2.8" fill="#fde047" />
+        <path d="M56 32l13-15" stroke="#a16207" strokeWidth="9" strokeLinecap="round" /><ellipse cx="74" cy="16" rx="10.5" ry="6.8" fill="#a16207" transform="rotate(8 74 16)" /><circle cx="77" cy="14" r="1.5" fill="#0f172a" />
+        <circle className="rudolph-glow" cx="86" cy="17" r="11" fill="url(#rd-nose-light)" /><circle className="rudolph-glow" cx="85" cy="17" r="3.4" fill="#ff2a2a" />
+        <path d="M69 11L65 1m2 5l5-3m-6 7l-5-4M73 10l3-10m-1 5l5-2" stroke="#d97706" strokeWidth="2" strokeLinecap="round" />
+      </g>
     </svg>
   );
 }
@@ -104,8 +113,8 @@ export function SantaFlight() {
 
   if (!enabled || reduced || !active) return null;
   return (
-    <div className="santa-flight pointer-events-none fixed bottom-0 left-0 z-[46] w-[min(74vw,480px)] sm:w-[min(48vw,520px)]" aria-hidden="true" onAnimationEnd={() => setActive(false)}>
-      <SleighScene />
+    <div className="santa-flight pointer-events-none fixed bottom-0 left-0 z-[46] w-[min(88vw,460px)] sm:w-[min(44vw,540px)]" aria-hidden="true" onAnimationEnd={() => setActive(false)}>
+      <div className="santa-flight-bob"><SleighScene /></div>
     </div>
   );
 }

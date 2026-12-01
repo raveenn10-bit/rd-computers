@@ -253,15 +253,36 @@ html.lenis, html.lenis body { height: auto; }
 
 /* One short Santa flight each minute. Uses only transforms and opacity. */
 .santa-flight {
-  animation: santaCross 12s cubic-bezier(.32,.04,.64,1) both;
+  animation: santaCross 13s linear both;
   will-change: transform, opacity;
 }
 @keyframes santaCross {
-  0% { transform: translate3d(-105%, 110px, 0) rotate(-8deg); opacity: 0; }
-  7% { opacity: .96; }
-  83% { opacity: .96; }
-  100% { transform: translate3d(calc(100vw + 30px), calc(-100vh - 140px), 0) rotate(-13deg); opacity: 0; }
+  0% { transform: translate3d(-110%, 84px, 0) rotate(-6deg); opacity: 0; }
+  7% { opacity: 1; }
+  22% { transform: translate3d(20vw, -22vh, 0) rotate(-2deg); }
+  50% { transform: translate3d(50vw, -46vh, 0) rotate(3deg); }
+  78% { transform: translate3d(78vw, -70vh, 0) rotate(-4deg); opacity: 1; }
+  100% { transform: translate3d(calc(100vw + 80px), calc(-100vh - 100px), 0) rotate(-7deg); opacity: 0; }
 }
+.santa-flight-bob { animation: santaFlightBob 1.9s ease-in-out infinite alternate; transform-origin: center; }
+.santa-sleigh-svg { filter: drop-shadow(0 8px 18px rgba(0,0,0,.32)); }
+.santa-leg-front-a, .santa-leg-front-b, .santa-leg-back-a, .santa-leg-back-b {
+  transform-box: fill-box;
+  transform-origin: 50% 10%;
+}
+.santa-leg-front-a, .santa-leg-back-b { animation: santaGallopA .46s ease-in-out infinite alternate; }
+.santa-leg-back-a, .santa-leg-front-b { animation: santaGallopB .46s ease-in-out -.22s infinite alternate; }
+.santa-wave-arm { transform-box: fill-box; transform-origin: 20% 80%; animation: santaWave .95s ease-in-out infinite alternate; }
+.rudolph-glow { animation: rudolphGlow .8s ease-in-out infinite alternate; }
+.santa-magic-dust circle { animation: santaDust .9s ease-in-out infinite alternate; }
+.santa-magic-dust circle:nth-child(2n) { animation-delay: -.3s; }
+.santa-magic-dust circle:nth-child(3n) { animation-delay: -.6s; }
+@keyframes santaFlightBob { from { transform: translateY(-7px) rotate(-1.6deg); } to { transform: translateY(7px) rotate(1.6deg); } }
+@keyframes santaGallopA { from { transform: rotate(-28deg); } to { transform: rotate(24deg); } }
+@keyframes santaGallopB { from { transform: rotate(26deg); } to { transform: rotate(-24deg); } }
+@keyframes santaWave { from { transform: rotate(-12deg); } to { transform: rotate(16deg); } }
+@keyframes rudolphGlow { from { opacity: .68; } to { opacity: 1; } }
+@keyframes santaDust { from { opacity: .25; transform: translateX(0); } to { opacity: 1; transform: translateX(-8px); } }
 @media (prefers-reduced-motion: reduce) { .santa-flight { display: none; animation: none; } }
 
 /* Warm fairy lights — glass bulbs with filament glow + staggered bloom; sway on hover */
