@@ -2,15 +2,21 @@
 
 import Link from 'next/link';
 import { useState } from 'react';
-import { ShoppingCart, Heart, FileText } from 'lucide-react';
+import { useRouter } from 'next/navigation';
+import { ShoppingCart, Heart, FileText, Zap } from 'lucide-react';
 import { Product, canOrderOnline } from '@/data/catalog';
 import { useStore } from '@/store/useStore';
 import { SocialIcon } from '@/components/BrandLogo';
 
 export function ProductDetailActions({ product, waUrl }: { product: Product; waUrl: string }) {
   const { addToCart, toggleWishlist, wishlist } = useStore();
+  const router = useRouter();
   const [qty, setQty] = useState(1);
   const wishlisted = wishlist.includes(product.id);
+  const buyNow = () => {
+    addToCart(product, qty);
+    router.push('/checkout');
+  };
 
   return (
     <div className="space-y-3">
@@ -58,6 +64,15 @@ export function ProductDetailActions({ product, waUrl }: { product: Product; waU
           <Heart className="w-4 h-4" fill={wishlisted ? 'currentColor' : 'none'} />
         </button>
       </div>
+      {canOrderOnline(product) && (
+        <button
+          type="button"
+          onClick={buyNow}
+          className="w-full h-12 rounded-xl bg-[#D71920] hover:bg-[#B01218] text-white font-bold text-sm flex items-center justify-center gap-2 shadow-lg shadow-red-600/15 transition"
+        >
+          <Zap className="w-4 h-4" fill="currentColor" /> Buy Now
+        </button>
+      )}
       <a
         href={waUrl}
         target="_blank"
