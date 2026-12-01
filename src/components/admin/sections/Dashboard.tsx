@@ -1,7 +1,7 @@
 'use client';
 
-import { useMemo } from 'react';
-import { Boxes, CircleDollarSign, FolderTree, PackageCheck, Sparkles, Tags } from 'lucide-react';
+import { useEffect, useMemo, useState } from 'react';
+import { Boxes, CircleDollarSign, FolderTree, PackageCheck, ShoppingCart, Sparkles, Tags, TrendingUp, Wallet } from 'lucide-react';
 import type { AdminCtx } from '@/components/admin/AdminApp';
 import { STOCK_FROM_LABEL } from '@/components/admin/ui';
 
@@ -11,6 +11,18 @@ import { STOCK_FROM_LABEL } from '@/components/admin/ui';
  */
 export function Dashboard({ ctx }: { ctx: AdminCtx }) {
   const { files, catalog, categories } = ctx;
+  const [todaySales, setTodaySales] = useState({ orders: 0, revenue: 0, grossProfit: 0, netProfit: 0 });
+  const [salesLoading, setSalesLoading] = useState(true);
+
+  useEffect(() => {
+    const today = new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Colombo', year: 'numeric', month: '2-digit', day: '2-digit' }).format(new Date());
+    fetch(`/api/admin/sales?from=${today}&to=${today}`, { cache: 'no-store' })
+      .then((response) => response.ok ? response.json() : null)
+      .then((body) => { if (body?.summary) setTodaySales(body.summary); })
+      .finally(() => setSalesLoading(false));
+  }, []);
+
+  const money = (value: number) => `Rs. ${Math.round(value).toLocaleString('en-LK')}`;
 
   const items = useMemo(() => {
     const edits = files.products.edits;
@@ -88,8 +100,32 @@ export function Dashboard({ ctx }: { ctx: AdminCtx }) {
           <h1 className="mt-2 font-heading font-bold text-3xl sm:text-4xl tracking-tight">Dashboard</h1>
           <p className="mt-1 text-sm sm:text-base text-gray-500">Welcome back. Here is what is happening across your website today.</p>
         </div>
-        <button type="button" onClick={() => ctx.go('products', '__new__')} className="h-11 px-5 rounded-xl bg-[#101114] text-white text-sm font-semibold hover:bg-[#D71920] transition shadow-lg shadow-black/10">+ New Product</button>
+        <div className="flex flex-wrap gap-2">
+          <button type="button" onClick={() => ctx.go('products', '__new__')} className="h-11 px-5 rounded-xl border border-gray-300 bg-white text-sm font-semibold hover:border-[#101114] transition">+ New Product</button>
+          <button type="button" onClick={() => ctx.go('sales')} className="h-11 px-5 rounded-xl bg-[#101114] text-white text-sm font-semibold hover:bg-[#D71920] transition shadow-lg shadow-black/10">Record Sale</button>
+        </div>
       </div>
+
+      <section className="mt-7">
+        <div className="mb-3 flex items-center justify-between gap-3">
+          <div><h2 className="font-heading text-xl font-bold">Today’s Performance</h2><p className="text-xs text-gray-500">Sri Lanka time · based on saved sales records</p></div>
+          <button type="button" onClick={() => ctx.go('sales')} className="text-sm font-semibold text-[#D71920]">View records</button>
+        </div>
+        <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
+          {([
+            ['Today Sales', money(todaySales.revenue), `${todaySales.orders} orders`, CircleDollarSign, 'bg-sky-50 text-sky-700'],
+            ['Gross Profit', money(todaySales.grossProfit), 'Sales minus product cost', TrendingUp, 'bg-emerald-50 text-emerald-700'],
+            ['Net Profit', money(todaySales.netProfit), 'After costs and expenses', Wallet, 'bg-violet-50 text-violet-700'],
+            ['Sales Count', String(todaySales.orders), 'Transactions recorded today', ShoppingCart, 'bg-amber-50 text-amber-700'],
+          ] as const).map(([label, value, note, Icon, tone]) => (
+            <button key={label} type="button" onClick={() => ctx.go('sales')} className="rounded-2xl border border-gray-200 bg-white p-5 text-left transition hover:-translate-y-0.5 hover:shadow-lg">
+              <span className="flex items-center justify-between gap-3"><span className="text-sm font-semibold text-gray-600">{label}</span><span className={`grid h-10 w-10 place-items-center rounded-xl ${tone}`}><Icon className="h-5 w-5" /></span></span>
+              <span className="mt-4 block font-heading text-2xl font-bold sm:text-3xl">{salesLoading ? 'Loading…' : value}</span>
+              <span className="mt-1 block text-xs text-gray-500">{note}</span>
+            </button>
+          ))}
+        </div>
+      </section>
 
       <div className="mt-7 grid sm:grid-cols-2 xl:grid-cols-4 gap-3">
         {quick.map((q) => (
@@ -167,7 +203,7 @@ export function Dashboard({ ctx }: { ctx: AdminCtx }) {
           </div>
         </div>
       </div>
-      <p className="mt-6 text-xs text-gray-400">Orders come in on WhatsApp, so this page shows your products and settings rather than sales figures.</p>
+      <p className="mt-6 text-xs text-gray-400">Sales and profit figures use the records saved under Sales & Profit. Product and category figures use the live website catalogue.</p>
     </div>
   );
 }
