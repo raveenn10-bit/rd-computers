@@ -11,7 +11,9 @@ export interface ProductEdit {
   /** Optional payment-method prices. Empty values fall back to the store-wide adjustment. */
   cardPrice?: number | null;
   bankPrice?: number | null;
-  /** Extra percentage added to the cash price before KOKO is split into 3 instalments. */
+  /** Exact monthly KOKO instalment amount in rupees. */
+  kokoMonthlyPrice?: number | null;
+  /** Legacy percentage; kept for older saved products. */
   kokoFeePercent?: number | null;
   stock?: StockCode;
   hidden?: boolean;
