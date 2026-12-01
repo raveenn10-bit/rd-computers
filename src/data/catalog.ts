@@ -52,6 +52,10 @@ export interface Product {
   categorySlugs: string[];
   /** null = price not published — shown as "Call / WhatsApp for Price". */
   priceLkr: number | null;
+  /** Optional per-product payment prices configured in admin. */
+  cardPriceLkr?: number | null;
+  bankPriceLkr?: number | null;
+  kokoFeePercent?: number | null;
   originalPriceLkr?: number;
   discountPercent?: number;
   stockStatus: StockStatus;
@@ -345,6 +349,9 @@ const BASE_PRODUCTS: Product[] = productsData.map((p) => {
     categorySlug: p.primaryCategory,
     categorySlugs: p.categories,
     priceLkr: p.salePriceLkr,
+    cardPriceLkr: null,
+    bankPriceLkr: null,
+    kokoFeePercent: null,
     originalPriceLkr: p.regularPriceLkr && p.salePriceLkr && p.regularPriceLkr > p.salePriceLkr ? p.regularPriceLkr : undefined,
     discountPercent: p.discountPercent > 0 ? p.discountPercent : undefined,
     stockStatus: resolveStock(p.slug, p.inStock),
@@ -383,6 +390,9 @@ function applyEdit(p: Product): Product {
     out.category = categoriesData.find((c) => c.slug === e.category)?.name ?? out.category;
   }
   if (e.price !== undefined) out.priceLkr = e.price && e.price > 0 ? Math.round(e.price) : null;
+  if (e.cardPrice !== undefined) out.cardPriceLkr = e.cardPrice && e.cardPrice > 0 ? Math.round(e.cardPrice) : null;
+  if (e.bankPrice !== undefined) out.bankPriceLkr = e.bankPrice && e.bankPrice > 0 ? Math.round(e.bankPrice) : null;
+  if (e.kokoFeePercent !== undefined) out.kokoFeePercent = e.kokoFeePercent !== null && e.kokoFeePercent >= 0 ? Number(e.kokoFeePercent) : null;
   if (e.oldPrice !== undefined || e.price !== undefined) {
     const old = e.oldPrice !== undefined ? e.oldPrice : p.originalPriceLkr ?? null;
     out.originalPriceLkr = old && out.priceLkr && old > out.priceLkr ? Math.round(old) : undefined;
@@ -404,7 +414,11 @@ const ADDED_PRODUCTS: Product[] = ADMIN_PRODUCTS.added
     const base: Product = {
       id: `admin-${a.slug}`, slug: a.slug, name: a.name, brand: a.brand ?? '',
       category: categoriesData.find((c) => c.slug === chain[0])?.name ?? chain[0], categorySlug: chain[0], categorySlugs: chain,
-      priceLkr: a.price && a.price > 0 ? a.price : null, stockStatus: 'Ask for Availability',
+      priceLkr: a.price && a.price > 0 ? a.price : null,
+      cardPriceLkr: a.cardPrice && a.cardPrice > 0 ? a.cardPrice : null,
+      bankPriceLkr: a.bankPrice && a.bankPrice > 0 ? a.bankPrice : null,
+      kokoFeePercent: a.kokoFeePercent !== null && a.kokoFeePercent !== undefined ? a.kokoFeePercent : null,
+      stockStatus: 'Ask for Availability',
       warranty: a.warranty ?? null, shortSpecs: (a.highlights ?? []).slice(0, 4).join(' • '), fullName: a.name,
       keySpecs: a.keySpecs ?? [], specs: {}, highlights: a.highlights ?? [], image: images[0], gallery: images,
       sections: chain.includes('laptops') ? ['christmas', 'featured', 'latest'] : ['featured', 'recommended'], sourceUrl: null,
@@ -423,7 +437,7 @@ export const PRODUCTS: Product[] = [...BASE_PRODUCTS.map(applyEdit), ...ADDED_PR
 );
 
 /** For the admin panel: every product including hidden ones. */
-export const ALL_PRODUCTS_FOR_ADMIN: Product[] = [...BASE_PRODUCTS, ...ADDED_PRODUCTS];
+export const ALL_PRODUCTS_FOR_ADMIN: Product[] = [...BASE_PRODUCTS.map(applyEdit), ...ADDED_PRODUCTS];
 
 /** Unified category tree: live-site categories + client-added ones (data/categories.json). Count = real products in the category or below it. */
 export const CATEGORIES: Category[] = categoriesData.map((c) => {
