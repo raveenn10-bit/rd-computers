@@ -14,8 +14,8 @@ export const ADMIN_COOKIE = 'rd_admin';
 const SESSION_HOURS = 12;
 
 export const adminEnv = () => ({
-  password: process.env.ADMIN_PASSWORD ?? '',
-  token: process.env.GITHUB_TOKEN ?? '',
+  password: process.env.ADMIN_PASSWORD ?? process.env.admin_password ?? '',
+  token: process.env.GITHUB_TOKEN ?? process.env.git_t ?? '',
   repo: process.env.GITHUB_REPO || 'raveenn10-bit/rd-computers',
   branch: process.env.GITHUB_BRANCH || 'main',
 });
