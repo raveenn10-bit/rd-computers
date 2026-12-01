@@ -22,7 +22,10 @@ const nextConfig: NextConfig = {
     formats: ['image/avif', 'image/webp'],
     unoptimized: false,
     // Original product photos are served from the live WordPress media library.
-    remotePatterns: [{ protocol: 'https', hostname: 'rdcomputers.lk', pathname: '/wp-content/uploads/**' }],
+    remotePatterns: [
+      { protocol: 'https', hostname: 'rdcomputers.lk', pathname: '/wp-content/uploads/**' },
+      { protocol: 'https', hostname: 'jolly-king-ba5erd-computers-api.rdcomputerservicesinfo.workers.dev', pathname: '/images/**' },
+    ],
   },
   // The quotation preview image reads the logo from disk at request time
   outputFileTracingIncludes: {
