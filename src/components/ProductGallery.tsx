@@ -5,6 +5,30 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 import { ChevronLeft, ChevronRight, Expand, Pause, Play, X } from 'lucide-react';
 
 const INTERVAL_MS = 4000;
+const FALLBACK_IMAGE = '/images/rd-logo-stacked.webp';
+
+function SafeProductImage({ src, alt, sizes, className, priority = false }: {
+  src: string;
+  alt: string;
+  sizes: string;
+  className: string;
+  priority?: boolean;
+}) {
+  const [current, setCurrent] = useState(src || FALLBACK_IMAGE);
+  useEffect(() => setCurrent(src || FALLBACK_IMAGE), [src]);
+  return (
+    <Image
+      src={current}
+      alt={alt}
+      fill
+      sizes={sizes}
+      className={className}
+      priority={priority}
+      onError={() => setCurrent(FALLBACK_IMAGE)}
+    />
+  );
+}
+
 
 /**
  * Product image carousel.
@@ -86,9 +110,9 @@ export function ProductGallery({ images, alt }: { images: string[]; alt: string 
       style={{ transform: `translateX(-${index * 100}%)` }}
     >
       {images.map((src, i) => (
-        <div key={src} className="relative h-full w-full shrink-0" role="group" aria-roledescription="slide"
+        <div key={`${src}-${i}`} className="relative h-full w-full shrink-0" role="group" aria-roledescription="slide"
           aria-label={`${i + 1} of ${count}`} aria-hidden={i !== index}>
-          <Image src={src} alt={i === 0 ? alt : `${alt} – image ${i + 1}`} fill sizes={sizes}
+          <SafeProductImage src={src} alt={i === 0 ? alt : `${alt} – image ${i + 1}`} sizes={sizes}
             className={`object-contain ${pad}`} priority={i === 0} />
         </div>
       ))}
@@ -135,7 +159,7 @@ export function ProductGallery({ images, alt }: { images: string[]; alt: string 
 
             <div className="absolute bottom-2 inset-x-0 flex items-center justify-center gap-1">
               {images.map((src, i) => (
-                <button key={src} type="button" onClick={() => go(i)} aria-label={`Show image ${i + 1}`} aria-current={i === index}
+                <button key={`${src}-${i}`} type="button" onClick={() => go(i)} aria-label={`Show image ${i + 1}`} aria-current={i === index}
                   className={`h-6 min-w-6 px-1 flex items-center justify-center rounded-full ${ring}`}>
                   <span className={`block h-1.5 rounded-full transition-all duration-300 ${i === index ? 'w-6 bg-[#D71920]' : 'w-1.5 bg-gray-300'}`} />
                 </button>
@@ -157,9 +181,9 @@ export function ProductGallery({ images, alt }: { images: string[]; alt: string 
           {images.map((src, i) => {
             const active = i === index;
             return (
-              <button key={src} type="button" onClick={() => go(i)} aria-label={`Show image ${i + 1}`} aria-current={active}
+              <button key={`${src}-${i}`} type="button" onClick={() => go(i)} aria-label={`Show image ${i + 1}`} aria-current={active}
                 className={`relative aspect-square overflow-hidden rounded-xl border bg-white transition ${ring} ${active ? 'border-[#D71920] shadow-[0_0_0_2px_rgba(215,25,32,0.25)]' : 'border-gray-200 opacity-75 hover:opacity-100 hover:border-gray-300'}`}>
-                <Image src={src} alt="" fill sizes="96px" className="object-contain p-1.5" />
+                <SafeProductImage src={src} alt="" sizes="96px" className="object-contain p-1.5" />
                 {active && running && (
                   <span key={tick} className="absolute bottom-0 left-0 h-[3px] bg-[#D71920] rd-gallery-progress"
                     style={{ animationDuration: `${INTERVAL_MS}ms` }} aria-hidden />
