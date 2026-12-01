@@ -6,7 +6,7 @@ import type { AdminCtx } from '@/components/admin/AdminApp';
 import type { ProductEdit, ProductsFile, StockCode } from '@/data/admin-types';
 import { SaveBar, SectionHeader, STOCK_FROM_LABEL, STOCK_OPTIONS, fmtRs, inputCls, parseRs, useDraft } from '@/components/admin/ui';
 
-/** Quick table: price, old price, stock and show/hide for every product. */
+/** Quick table: payment prices, KOKO fee, stock and visibility for every product. */
 export function PricesStock({ ctx }: { ctx: AdminCtx }) {
   const { draft, setDraft, dirty, reset } = useDraft<ProductsFile>(ctx.files.products);
   const [q, setQ] = useState('');
@@ -54,7 +54,7 @@ export function PricesStock({ ctx }: { ctx: AdminCtx }) {
 
   return (
     <div>
-      <SectionHeader title="Prices & Stock" sub="Manage prices, previous prices, stock status and product visibility. Leave Price empty to show Call / WhatsApp for price." onBack={ctx.back} />
+      <SectionHeader title="Prices & Stock" sub="Manage Cash, Card, Bank Transfer and KOKO pricing for every product. KOKO is automatically divided into 3 monthly payments." onBack={ctx.back} />
       <div className="flex flex-col sm:flex-row gap-3 mb-4">
         <input className={inputCls} placeholder="Search products…" value={q} onChange={(e) => setQ(e.target.value)} aria-label="Search products" />
         <select className={`${inputCls} sm:max-w-[240px]`} value={cat} onChange={(e) => setCat(e.target.value)} aria-label="Filter by category">
@@ -68,6 +68,9 @@ export function PricesStock({ ctx }: { ctx: AdminCtx }) {
         {rows.map((p) => {
           const price = value(p.slug, 'price', p.price);
           const oldPrice = value(p.slug, 'oldPrice', p.oldPrice);
+          const cardPrice = value(p.slug, 'cardPrice', p.cardPrice);
+          const bankPrice = value(p.slug, 'bankPrice', p.bankPrice);
+          const kokoFeePercent = value(p.slug, 'kokoFeePercent', p.kokoFeePercent);
           const stock = (value(p.slug, 'stock', STOCK_FROM_LABEL[p.stock] as StockCode) ?? 'ask') as StockCode;
           const hidden = Boolean(value(p.slug, 'hidden', false));
           const name = (value(p.slug, 'name', p.name) as string) || p.name;
@@ -82,10 +85,22 @@ export function PricesStock({ ctx }: { ctx: AdminCtx }) {
                   <p className="text-xs text-gray-500">{p.brand}{hidden && ' · Hidden from website'}</p>
                 </div>
               </div>
-              <div className="mt-3 grid grid-cols-2 sm:grid-cols-4 gap-2.5">
-                <label className="text-xs font-semibold text-gray-600">Price (Rs.)
+              <div className="mt-3 grid grid-cols-2 lg:grid-cols-4 gap-2.5">
+                <label className="text-xs font-semibold text-gray-600">Cash price (Rs.)
                   <input inputMode="numeric" className={`${inputCls} mt-1`} placeholder="Call for price" defaultValue={fmtRs(price)}
                     key={`p-${p.slug}-${price}`} onBlur={(e) => set(p.slug, { price: parseRs(e.target.value) })} />
+                </label>
+                <label className="text-xs font-semibold text-gray-600">Card price (Rs.)
+                  <input inputMode="numeric" className={`${inputCls} mt-1`} placeholder="Use default" defaultValue={fmtRs(cardPrice)}
+                    key={`card-${p.slug}-${cardPrice}`} onBlur={(e) => set(p.slug, { cardPrice: parseRs(e.target.value) })} />
+                </label>
+                <label className="text-xs font-semibold text-gray-600">Bank transfer (Rs.)
+                  <input inputMode="numeric" className={`${inputCls} mt-1`} placeholder="Use default" defaultValue={fmtRs(bankPrice)}
+                    key={`bank-${p.slug}-${bankPrice}`} onBlur={(e) => set(p.slug, { bankPrice: parseRs(e.target.value) })} />
+                </label>
+                <label className="text-xs font-semibold text-gray-600">KOKO fee (%)
+                  <input inputMode="decimal" className={`${inputCls} mt-1`} placeholder="Use default" defaultValue={kokoFeePercent ?? ""}
+                    key={`koko-${p.slug}-${kokoFeePercent}`} onBlur={(e) => set(p.slug, { kokoFeePercent: e.target.value.trim() === "" ? null : Math.max(0, Math.min(100, Number(e.target.value) || 0)) })} />
                 </label>
                 <label className="text-xs font-semibold text-gray-600">Old price (optional)
                   <input inputMode="numeric" className={`${inputCls} mt-1`} placeholder="No discount" defaultValue={fmtRs(oldPrice)}
@@ -97,11 +112,17 @@ export function PricesStock({ ctx }: { ctx: AdminCtx }) {
                   </select>
                 </label>
                 <label className="text-xs font-semibold text-gray-600">On website
-                  <select className={`${inputCls} mt-1`} value={hidden ? 'hide' : 'show'} onChange={(e) => set(p.slug, { hidden: e.target.value === 'hide' })}>
+                  <select className={`${inputCls} mt-1`} value={hidden ? "hide" : "show"} onChange={(e) => set(p.slug, { hidden: e.target.value === "hide" })}>
                     <option value="show">Show</option>
                     <option value="hide">Hide</option>
                   </select>
                 </label>
+                {price && typeof kokoFeePercent === "number" && (
+                  <div className="rounded-xl border border-[#F5C542]/40 bg-[#fff8e1] px-3 py-2">
+                    <p className="text-[10px] font-bold uppercase tracking-wider text-gray-500">KOKO monthly</p>
+                    <p className="mt-1 text-sm font-extrabold text-[#D71920]">3 × {fmtRs(Math.ceil((Math.ceil((price * (1 + kokoFeePercent / 100)) / 10) * 10) / 3))}</p>
+                  </div>
+                )}
               </div>
               {oldPrice && price && oldPrice <= price && (
                 <p className="mt-2 text-xs text-amber-700">Old price must be higher than the price to show a discount.</p>
