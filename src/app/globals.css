@@ -251,14 +251,27 @@ html.lenis, html.lenis body { height: auto; }
 
 /* ═════════════ Realistic Christmas pass ═════════════ */
 
+/* One short Santa flight each minute. Uses only transforms and opacity. */
+.santa-flight {
+  animation: santaCross 12s cubic-bezier(.32,.04,.64,1) both;
+  will-change: transform, opacity;
+}
+@keyframes santaCross {
+  0% { transform: translate3d(-105%, 110px, 0) rotate(-8deg); opacity: 0; }
+  7% { opacity: .96; }
+  83% { opacity: .96; }
+  100% { transform: translate3d(calc(100vw + 30px), calc(-100vh - 140px), 0) rotate(-13deg); opacity: 0; }
+}
+@media (prefers-reduced-motion: reduce) { .santa-flight { display: none; animation: none; } }
+
 /* Warm fairy lights — glass bulbs with filament glow + staggered bloom; sway on hover */
 .fairy-bulb {
   position: absolute; width: 9px; height: 13px; margin-left: -4.5px;
   border-radius: 50% 50% 46% 46% / 58% 58% 42% 42%;
   background: radial-gradient(circle at 38% 30%, #fff 0 14%, #fff8e6 26%, #ffe7a8 55%, #f3c66a 100%);
-  box-shadow: 0 0 6px 2px rgba(255, 226, 150, .55), 0 0 18px 6px rgba(255, 205, 110, .22);
+  box-shadow: 0 0 5px 1px rgba(255, 226, 150, .45), 0 0 14px 4px rgba(255, 205, 110, .16);
   transform-origin: 50% -4px;
-  animation: fairyBloom 3.2s ease-in-out infinite;
+  animation: fairyBloom 5.2s ease-in-out infinite;
 }
 .fairy-bulb::before { /* metal cap */
   content: ''; position: absolute; left: 50%; top: -4px; width: 6px; height: 5px; margin-left: -3px;
@@ -269,13 +282,13 @@ html.lenis, html.lenis body { height: auto; }
 }
 .fairy-gold {
   background: radial-gradient(circle at 38% 30%, #fff 0 12%, #ffe9b0 24%, #ffc857 55%, #d89a1e 100%);
-  box-shadow: 0 0 6px 2px rgba(255, 196, 80, .6), 0 0 20px 7px rgba(255, 170, 40, .22);
+  box-shadow: 0 0 5px 1px rgba(255, 196, 80, .45), 0 0 14px 5px rgba(255, 170, 40, .16);
 }
 @keyframes fairyBloom {
   0%, 100% { filter: brightness(.82) saturate(.9); box-shadow: 0 0 4px 1px rgba(255,220,140,.35), 0 0 10px 3px rgba(255,200,110,.12); }
-  50% { filter: brightness(1.12) saturate(1.05); box-shadow: 0 0 9px 3px rgba(255,226,150,.7), 0 0 26px 9px rgba(255,200,100,.28); }
+  50% { filter: brightness(1.04) saturate(1.02); box-shadow: 0 0 7px 2px rgba(255,226,150,.55), 0 0 20px 6px rgba(255,200,100,.2); }
 }
-.fairy:hover .fairy-bulb { animation: fairyBloom 3.2s ease-in-out infinite, fairySway 1.6s ease-in-out var(--sway, 0s) 2; }
+.fairy:hover .fairy-bulb { animation: fairyBloom 5.2s ease-in-out infinite, fairySway 1.6s ease-in-out var(--sway, 0s) 2; }
 @keyframes fairySway {
   0%, 100% { transform: rotate(0deg); }
   25% { transform: rotate(9deg); }

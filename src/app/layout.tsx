@@ -11,6 +11,7 @@ import { ScrollFX } from '@/components/ScrollFX';
 import { SmoothScroll } from '@/components/motion/SmoothScroll';
 import { ScrollProgress } from '@/components/motion/ScrollProgress';
 import { SnowFall } from '@/components/christmas/SnowFall';
+import { SantaFlight } from '@/components/christmas/SantaFlight';
 import { GoldSparkles } from '@/components/christmas/GoldSparkles';
 import { XmasDefs } from '@/components/christmas/Decor';
 import { Suspense } from 'react';
@@ -85,6 +86,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <Suspense>
           <SnowFall />
         </Suspense>
+        <SantaFlight />
         <GoldSparkles />
         <ScrollFX />
         <SmoothScroll />

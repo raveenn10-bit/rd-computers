@@ -103,7 +103,7 @@ export function SnowFall() {
       const base = { x: Math.random() * w, y: randomY ? Math.random() * h : -20, phase: Math.random() * Math.PI * 2 };
       if (layer === 'bg') return { ...base, layer, r: Math.random() * 0.8 + 0.6, vy: Math.random() * 0.25 + 0.22, amp: 0.15, freq: 0.004, o: Math.random() * 0.35 + 0.35 };
       if (layer === 'mid') return { ...base, layer, r: Math.random() * 1.3 + 1.5, vy: Math.random() * 0.45 + 0.6, amp: Math.random() * 0.6 + 0.35, freq: Math.random() * 0.01 + 0.008, o: Math.random() * 0.3 + 0.6 };
-      return { ...base, layer, r: Math.random() * 6 + 7, vy: Math.random() * 0.8 + 1.5, amp: 0.4, freq: 0.006, o: Math.random() * 0.25 + 0.35 };
+      return { ...base, layer, r: Math.random() * 4 + 5, vy: Math.random() * 0.6 + 1.1, amp: 0.35, freq: 0.006, o: Math.random() * 0.16 + 0.22 };
     };
 
     const resize = () => {
@@ -115,7 +115,7 @@ export function SnowFall() {
       canvas.style.height = `${h}px`;
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
       const k = Math.min(1, (w * h) / (1440 * 900));
-      const counts: Record<Layer, number> = { bg: Math.round((small ? 35 : 70) * Math.max(k, 0.5)), mid: Math.round((small ? 25 : 45) * Math.max(k, 0.5)), fg: small ? 4 : 9 };
+      const counts: Record<Layer, number> = { bg: Math.round((small ? 30 : 60) * Math.max(k, 0.5)), mid: Math.round((small ? 22 : 42) * Math.max(k, 0.5)), fg: small ? 2 : 4 };
       flakes = (['bg', 'mid', 'fg'] as Layer[]).flatMap((l) => Array.from({ length: counts[l] }, () => make(l, true)));
     };
 

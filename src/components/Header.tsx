@@ -1,6 +1,5 @@
 'use client';
 
-import Image from 'next/image';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { Suspense, useEffect, useState } from 'react';
@@ -11,6 +10,7 @@ import { MegaMenu } from '@/components/nav/MegaMenu';
 import { MainNav, MobileMainNav } from '@/components/nav/MainNav';
 import { MobileCategoryNav } from '@/components/nav/MobileCategoryNav';
 import { SnowSwitch } from '@/components/christmas/SnowSwitch';
+import { FestiveLogo } from '@/components/christmas/FestiveLogo';
 import { CategoryIcon } from '@/components/CategoryIcon';
 import { useStore } from '@/store/useStore';
 import { SocialIcon } from '@/components/BrandLogo';
@@ -93,14 +93,7 @@ export function Header() {
             <Menu className="w-5 h-5" />
           </button>
           <Link href="/" className="flex items-center shrink-0">
-            <Image
-              src="/images/rd-logo-stacked.webp"
-              alt="RD Computers Minuwangoda"
-              width={640}
-              height={317}
-              className="h-10 sm:h-12 lg:h-14 w-auto object-contain"
-              priority
-            />
+            <FestiveLogo className="h-10 sm:h-12 lg:h-14" />
           </Link>
         </div>
 
@@ -221,7 +214,7 @@ export function Header() {
           <div className="w-80 max-w-full h-full bg-white p-5 overflow-y-auto flex flex-col justify-between">
             <div>
               <div className="flex items-center justify-between pb-4 border-b border-gray-200">
-                <Image src="/images/rd-logo-stacked.webp" alt="RD Computers" width={640} height={317} className="h-10 w-auto object-contain" />
+                <FestiveLogo className="h-10" />
                 <button type="button" onClick={() => setMobileMenuOpen(false)} aria-label="Close menu">
                   <X className="w-6 h-6" />
                 </button>
