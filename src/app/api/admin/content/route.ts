@@ -30,7 +30,7 @@ export async function GET() {
 
   const catalog = ALL_PRODUCTS_FOR_ADMIN.map((p) => ({
     slug: p.slug, name: p.name, brand: p.brand, category: p.categorySlug, price: p.priceLkr, oldPrice: p.originalPriceLkr ?? null,
-    cardPrice: p.cardPriceLkr ?? null, bankPrice: p.bankPriceLkr ?? null, kokoFeePercent: p.kokoFeePercent ?? null,
+    cardPrice: p.cardPriceLkr ?? null, bankPrice: p.bankPriceLkr ?? null, kokoMonthlyPrice: p.kokoMonthlyPrice ?? null, kokoFeePercent: p.kokoFeePercent ?? null,
     stock: p.stockStatus, image: p.image, images: p.gallery, warranty: p.warranty, keySpecs: p.keySpecs, highlights: p.highlights,
     added: p.id.startsWith('admin-'),
   }));
