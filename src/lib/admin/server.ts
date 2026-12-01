@@ -1,15 +1,8 @@
 import 'server-only';
 import { createHmac, timingSafeEqual } from 'crypto';
 import { cookies } from 'next/headers';
+import type { AdminFileKey } from '@/data/admin-types';
 
-/**
- * Admin back end.
- *  - ADMIN_PASSWORD  : password for /admin (required)
- *  - GITHUB_TOKEN    : fine-grained token with "Contents: read & write" on the site repo (required to save)
- *  - GITHUB_REPO     : owner/name (default raveenn10-bit/rd-computers)
- *  - GITHUB_BRANCH   : default main
- * Saving commits the change to GitHub; Vercel then redeploys the site automatically (~1–2 min).
- */
 export const ADMIN_COOKIE = 'rd_admin';
 const SESSION_HOURS = 12;
 
@@ -19,6 +12,16 @@ export const adminEnv = () => ({
   repo: process.env.GITHUB_REPO || 'raveenn10-bit/rd-computers',
   branch: process.env.GITHUB_BRANCH || 'main',
 });
+
+export const cloudflareEnv = () => ({
+  url: (process.env.CLOUDFLARE_API_URL ?? process.env.CF_API_URL ?? '').replace(/\/$/, ''),
+  secret: process.env.CLOUDFLARE_API_SECRET ?? process.env.CF_API_SECRET ?? '',
+});
+
+export const cloudflareConfigured = () => {
+  const env = cloudflareEnv();
+  return env.url.startsWith('https://') && env.secret.length >= 32;
+};
 
 const secret = () => `${process.env.ADMIN_SESSION_SECRET ?? ''}|${adminEnv().password}|rd-admin-v1`;
 const sign = (payload: string) => createHmac('sha256', secret()).update(payload).digest('base64url');
@@ -50,11 +53,49 @@ export async function isAuthed() {
   return Number.isFinite(exp) && exp > Date.now();
 }
 
-/** Same-origin check for state-changing requests (CSRF guard on top of SameSite=Strict cookies). */
 export function sameOrigin(req: Request) {
   const origin = req.headers.get('origin');
   if (!origin) return true;
   try { return new URL(origin).host === new URL(req.url).host || new URL(origin).host === req.headers.get('host'); } catch { return false; }
+}
+
+const cloudflare = async (path: string, init?: RequestInit) => {
+  const env = cloudflareEnv();
+  if (!cloudflareConfigured()) throw new Error('Cloudflare backend is not configured');
+  const res = await fetch(`${env.url}${path}`, {
+    ...init,
+    headers: { Authorization: `Bearer ${env.secret}`, ...(init?.headers ?? {}) },
+    cache: 'no-store',
+  });
+  if (!res.ok) {
+    const body = await res.json().catch(() => ({})) as { error?: string };
+    throw new Error(body.error || `Cloudflare request failed (${res.status})`);
+  }
+  return res;
+};
+
+export async function readCloudflareDocuments() {
+  const res = await cloudflare('/api/admin/content');
+  return (await res.json()) as {
+    files: Partial<Record<AdminFileKey, { data: unknown; version: number; updatedAt: string }>>;
+  };
+}
+
+export async function writeCloudflareDocument(key: AdminFileKey, data: unknown) {
+  const res = await cloudflare(`/api/admin/content/${key}`, {
+    method: 'PUT',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify(data),
+  });
+  return (await res.json()) as { ok: true; version: number; updatedAt: string };
+}
+
+export async function uploadCloudflareImage(file: Blob, name: string) {
+  const form = new FormData();
+  form.append('file', file, 'photo');
+  form.append('name', name);
+  const res = await cloudflare('/api/admin/upload', { method: 'POST', body: form });
+  return (await res.json()) as { ok: true; url: string; key: string };
 }
 
 const gh = async (path: string, init?: RequestInit) => {
@@ -67,7 +108,6 @@ const gh = async (path: string, init?: RequestInit) => {
   return res;
 };
 
-/** Read a text file from the repo (latest commit on the branch). */
 export async function readRepoFile(path: string): Promise<{ text: string; sha: string } | null> {
   const { repo, branch } = adminEnv();
   const res = await gh(`/repos/${repo}/contents/${encodeURI(path)}?ref=${encodeURIComponent(branch)}`);
@@ -77,7 +117,6 @@ export async function readRepoFile(path: string): Promise<{ text: string; sha: s
   return { text: Buffer.from(j.content, 'base64').toString('utf8'), sha: j.sha };
 }
 
-/** Create/update a file in the repo with one commit. `content` is a Buffer or UTF-8 string. */
 export async function writeRepoFile(path: string, content: Buffer | string, message: string, sha?: string) {
   const { repo, branch } = adminEnv();
   const body = { message, branch, content: (typeof content === 'string' ? Buffer.from(content, 'utf8') : content).toString('base64'), ...(sha ? { sha } : {}) };
@@ -88,7 +127,6 @@ export async function writeRepoFile(path: string, content: Buffer | string, mess
   return { sha: j.content.sha, commit: j.commit.sha };
 }
 
-/** Latest Vercel-relevant commit status for the branch head, so the admin can see "live" vs "publishing". */
 export async function deployState() {
   const { repo, branch } = adminEnv();
   const res = await gh(`/repos/${repo}/commits/${encodeURIComponent(branch)}/status`);
