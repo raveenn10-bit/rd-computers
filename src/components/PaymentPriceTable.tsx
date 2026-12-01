@@ -3,7 +3,7 @@ import { formatLkr, type Product } from '@/data/catalog';
 
 const roundToTen = (amount: number) => Math.ceil(amount / 10) * 10;
 
-export type PaymentPricing = Pick<Product, 'priceLkr' | 'cardPriceLkr' | 'bankPriceLkr' | 'kokoFeePercent'>;
+export type PaymentPricing = Pick<Product, 'priceLkr' | 'cardPriceLkr' | 'bankPriceLkr' | 'kokoMonthlyPrice' | 'kokoFeePercent'>;
 
 export function getPaymentUnitPrice(product: PaymentPricing, method: string): number | null {
   const cash = product.priceLkr;
@@ -24,10 +24,14 @@ export function getPaymentUnitPrice(product: PaymentPricing, method: string): nu
 
 export function getKokoPricing(product: PaymentPricing) {
   if (product.priceLkr === null || SITE.payments.koko === false) return null;
+  if (typeof product.kokoMonthlyPrice === 'number' && product.kokoMonthlyPrice > 0) {
+    const monthly = Math.round(product.kokoMonthlyPrice);
+    return { total: monthly * 3, monthly };
+  }
   const fee = product.kokoFeePercent ?? SITE.priceAdjust.koko;
   if (typeof fee !== 'number' || fee < 0) return null;
   const total = roundToTen(product.priceLkr * (1 + fee / 100));
-  return { fee, total, monthly: Math.ceil(total / 3) };
+  return { total, monthly: Math.ceil(total / 3) };
 }
 
 /** Product payment prices with a clear KOKO 3-instalment breakdown. */
@@ -74,7 +78,7 @@ export function PaymentPriceTable({ product }: { product: PaymentPricing }) {
             <div className="flex items-center justify-between gap-3">
               <span className="flex items-center gap-2 text-sm font-bold text-[#101114]">
                 KOKO
-                {koko.fee > 0 && <span className="rounded-full bg-[#F5C542] px-2 py-0.5 text-[10px] font-bold">+{koko.fee}% fee</span>}
+
               </span>
               <span className="font-semibold text-[#101114]">{formatLkr(koko.total)}</span>
             </div>
