@@ -42,6 +42,7 @@ const emptyForm = (): FormState => ({ saleDate: todayLK(), customer: '', referen
 
 export function SalesSection({ ctx }: { ctx: AdminCtx }) {
   const [records, setRecords] = useState<SaleRecord[]>([]);
+  const [chartRecords, setChartRecords] = useState<SaleRecord[]>([]);
   const [summary, setSummary] = useState<Summary>({ orders: 0, revenue: 0, cost: 0, expenses: 0, grossProfit: 0, netProfit: 0 });
   const [period, setPeriod] = useState<'today' | '7days' | 'month' | 'all'>('today');
   const [form, setForm] = useState<FormState>(emptyForm);
@@ -77,6 +78,15 @@ export function SalesSection({ ctx }: { ctx: AdminCtx }) {
   }, [range]);
 
   useEffect(() => { load(); }, [load]);
+
+  useEffect(() => {
+    const today = todayLK();
+    const start = new Date(`${today}T00:00:00+05:30`);
+    start.setDate(start.getDate() - 6);
+    fetch(`/api/admin/sales?from=${start.toISOString().slice(0, 10)}&to=${today}`, { cache: 'no-store' })
+      .then((response) => response.ok ? response.json() : null)
+      .then((body) => { if (body?.records) setChartRecords(body.records); });
+  }, []);
 
   const submit = async (event: React.FormEvent) => {
     event.preventDefault();
@@ -141,10 +151,10 @@ export function SalesSection({ ctx }: { ctx: AdminCtx }) {
       const d = new Date(now);
       d.setDate(now.getDate() - i);
       const date = d.toISOString().slice(0, 10);
-      days.push({ date, value: records.filter((r) => r.sale_date === date).reduce((sum, r) => sum + Number(r.revenue), 0) });
+      days.push({ date, value: chartRecords.filter((r) => r.sale_date === date).reduce((sum, r) => sum + Number(r.revenue), 0) });
     }
     return days;
-  }, [records]);
+  }, [chartRecords]);
   const chartMax = Math.max(1, ...chart.map((d) => d.value));
 
   const cards = [
