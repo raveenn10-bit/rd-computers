@@ -32,7 +32,6 @@ export async function POST(req: Request) {
     const saved = await writeCloudflareDocument(body.file, body.data);
     let mirrored = false;
     let sha = `d1-${saved.version}`;
-    let warning: string | undefined;
 
     if (adminEnv().token) {
       try {
@@ -43,11 +42,11 @@ export async function POST(req: Request) {
         sha = result.sha;
         mirrored = true;
       } catch {
-        warning = 'Saved in Cloudflare, but website publishing is delayed.';
+        // The storefront reads Cloudflare live. GitHub is only a backup snapshot.
       }
     }
 
-    return NextResponse.json({ ok: true, sha, version: saved.version, mirrored, warning });
+    return NextResponse.json({ ok: true, sha, version: saved.version, mirrored, live: true });
   } catch (e) {
     return NextResponse.json({ error: (e as Error).message }, { status: 502 });
   }

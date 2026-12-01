@@ -137,8 +137,8 @@ export function AdminApp() {
         const j = await r.json().catch(() => ({}));
         if (!r.ok) { notify(j.error ?? 'Could not save', 'error'); if (r.status === 401) loadStatus(); return false; }
         setData((d) => (d ? { ...d, files: { ...d.files, [key]: value }, shas: { ...d.shas, [key]: j.sha } } : d));
-        setPublishing(Boolean(j.mirrored));
-        notify(j.warning ?? (j.mirrored ? 'Saved in Cloudflare ✓ Publishing website changes…' : 'Saved in Cloudflare ✓'));
+        setPublishing(false);
+        notify('Website updated live ✓');
         return true;
       },
       upload: async (file, name) => {
