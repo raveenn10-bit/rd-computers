@@ -54,7 +54,7 @@ export function PricesStock({ ctx }: { ctx: AdminCtx }) {
 
   return (
     <div>
-      <SectionHeader title="Prices & Stock" sub="Manage Cash, Card, Bank Transfer and KOKO pricing for every product. KOKO is automatically divided into 3 monthly payments." onBack={ctx.back} />
+      <SectionHeader title="Prices & Stock" sub="Manage Cash, Card, Bank Transfer and KOKO pricing for every product. Enter one monthly KOKO payment amount; the total is that amount × 3." onBack={ctx.back} />
       <div className="flex flex-col sm:flex-row gap-3 mb-4">
         <input className={inputCls} placeholder="Search products…" value={q} onChange={(e) => setQ(e.target.value)} aria-label="Search products" />
         <select className={`${inputCls} sm:max-w-[240px]`} value={cat} onChange={(e) => setCat(e.target.value)} aria-label="Filter by category">
