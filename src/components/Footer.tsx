@@ -58,7 +58,7 @@ export function Footer() {
               <Mail className="w-4 h-4 text-[#D71920]" /> {BUSINESS_INFO.email}
             </a>
             <p className="flex items-center gap-2">
-              <Clock className="w-4 h-4 text-[#D71920]" /> Open daily {BUSINESS_INFO.openingHours}
+              <Clock className="w-4 h-4 text-[#D71920]" /> Open {BUSINESS_INFO.openingHours}
             </p>
           </div>
         </div>

@@ -1,8 +1,9 @@
 import { ProductGallery } from '@/components/ProductGallery';
 import Link from 'next/link';
 import type { Metadata } from 'next';
+import { SITE_URL } from '@/lib/seo';
 import { notFound } from 'next/navigation';
-import { PRODUCTS, BUSINESS_INFO, formatLkr, buildWhatsAppOrderUrl, priceLabel, STOCK_META } from '@/data/catalog';
+import { PRODUCTS, BUSINESS_INFO, formatLkr, buildWhatsAppOrderUrl, priceLabel, STOCK_META, getCategoryPath } from '@/data/catalog';
 import { StockBadge } from '@/components/StockBadge';
 import { ProductDetailActions } from '@/components/ProductDetailActions';
 import { PaymentBadgesInline } from '@/components/PaymentLogos';
@@ -16,9 +17,10 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   const { slug } = await params;
   const product = PRODUCTS.find((p) => p.slug === slug);
   if (!product) return {};
-  const description = product.highlights.join(' • ').slice(0, 160);
+  const price = product.priceLkr ? ` Rs. ${product.priceLkr.toLocaleString('en-LK')}.` : '';
+  const description = `${product.name} price in Sri Lanka at RD Computers Minuwangoda.${price} ${product.highlights.slice(0, 3).join(', ')}`.replace(/\s+/g, ' ').slice(0, 158);
   return {
-    title: product.name,
+    title: `${product.name} Price in Sri Lanka`,
     description,
     alternates: { canonical: `/product/${product.slug}` },
     openGraph: { title: product.name, description, images: [{ url: product.image }], type: 'website' },
@@ -37,7 +39,9 @@ export default async function ProductDetailPage({ params }: { params: Promise<{ 
     ...(product.brand ? { brand: { '@type': 'Brand', name: product.brand } } : {}),
     description: product.highlights.join('. '),
     image: product.gallery,
-    url: `https://${BUSINESS_INFO.domain}/product/${product.slug}`,
+    url: `${SITE_URL}/product/${product.slug}`,
+    sku: product.slug,
+    category: product.category,
     ...(product.priceLkr !== null && {
       offers: {
         '@type': 'Offer',
@@ -45,9 +49,20 @@ export default async function ProductDetailPage({ params }: { params: Promise<{ 
         price: product.priceLkr,
         availability: STOCK_META[product.stockStatus].schema,
         itemCondition: product.condition === 'Used' ? 'https://schema.org/UsedCondition' : 'https://schema.org/NewCondition',
-        seller: { '@type': 'Organization', name: BUSINESS_INFO.brand },
+        url: `${SITE_URL}/product/${product.slug}`,
+        seller: { '@id': `${SITE_URL}/#store` },
       },
     }),
+  };
+
+  const breadcrumbLd = {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { name: 'Home', item: SITE_URL },
+      ...getCategoryPath(product.categorySlug).map((c) => ({ name: c.name, item: `${SITE_URL}/category/${c.slug}` })),
+      { name: product.name, item: `${SITE_URL}/product/${product.slug}` },
+    ].map((c, i) => ({ '@type': 'ListItem', position: i + 1, ...c })),
   };
 
   const waUrl = buildWhatsAppOrderUrl(
@@ -57,6 +72,7 @@ export default async function ProductDetailPage({ params }: { params: Promise<{ 
   return (
     <div className="max-w-7xl mx-auto px-4 py-10">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbLd) }} />
       <div className="text-xs text-gray-500 mb-6 flex items-center gap-2">
         <Link href="/" className="hover:text-[#D71920]">Home</Link>
         <span>/</span>

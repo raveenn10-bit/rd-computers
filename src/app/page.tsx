@@ -14,6 +14,7 @@ import { PromoVideoHero } from '@/components/PromoVideoHero';
 import { TOP_LEVEL_CATEGORIES, PRODUCTS, SERVICES, Product } from '@/data/catalog';
 import { BrandShowcase } from '@/components/BrandShowcase';
 import { ChristmasCampaignBanners } from '@/components/ChristmasCampaignBanners';
+import { FaqSection } from '@/components/FaqSection';
 
 export default function HomePage() {
   const [quickViewProduct, setQuickViewProduct] = useState<Product | null>(null);
@@ -190,6 +191,7 @@ export default function HomePage() {
         </div>
       </section>
 
+      <FaqSection />
       <QuickViewModal product={quickViewProduct} onClose={() => setQuickViewProduct(null)} />
     </div>
   );

@@ -1,0 +1,22 @@
+# RD Computers (RD Computer Services Minuwangoda)
+
+> Computer shop in Minuwangoda, Gampaha District, Sri Lanka. Sells brand new and used laptops (ASUS, Dell, HP, Lenovo, Acer, MSI), ink tank and laser printers (Canon, Epson, HP), printer toners/cartridges/ink, PC components, monitors, UPS, cables and converters, networking, speakers and CCTV. Also does computer repairs, upgrades, custom PC builds and CCTV installation.
+
+- Address: 21/A, Siriwardhana Road, Minuwangoda 11550, Sri Lanka
+- Phone / WhatsApp: +94 77 393 5750
+- Email: rdcomputerservices31@gmail.com
+- Opening hours: 9.30 AM – 6.30 PM
+- Payments: Cash, Visa/Mastercard/Amex, bank transfer, KOKO (3 interest-free instalments). Website orders add a 3% online order fee.
+- Stock labels: In Stock; Pre-Order = arranged within 1 day; Out of Stock; Ask for Availability.
+- Prices are in Sri Lankan Rupees (LKR) and are listed on each product page.
+
+## Main pages
+- [Shop all products](https://rdcomputers.lk/shop)
+- [Special offers](https://rdcomputers.lk/shop?tab=offers)
+- [Laptops](https://rdcomputers.lk/category/laptops)
+- [Printers](https://rdcomputers.lk/category/printers)
+- [Repair & CCTV services](https://rdcomputers.lk/services)
+- [Get a quotation (PDF, valid 90 days)](https://rdcomputers.lk/services?tab=quotation)
+- [Warranty information](https://rdcomputers.lk/about?tab=warranty)
+- [Contact & directions](https://rdcomputers.lk/contact)
+- [Sitemap](https://rdcomputers.lk/sitemap.xml)

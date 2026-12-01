@@ -150,7 +150,7 @@ export function PromoVideoHero() {
               </Link>
             </div>
             <ul className="hero-rise mt-7 hidden sm:flex flex-wrap items-center gap-x-5 gap-y-2 text-sm text-white/70" style={{ animationDelay: '0.75s' }}>
-              <li className="flex items-center gap-1.5"><Clock className="w-4 h-4 text-white/60" /> Open daily {BUSINESS_INFO.openingHours}</li>
+              <li className="flex items-center gap-1.5"><Clock className="w-4 h-4 text-white/60" /> Open {BUSINESS_INFO.openingHours}</li>
               <li className="flex items-center gap-1.5"><Phone className="w-4 h-4 text-white/60" /> {BUSINESS_INFO.telephone}</li>
               <li>{PAYMENT_METHODS.map((m) => m.label).join(' · ')}</li>
             </ul>
