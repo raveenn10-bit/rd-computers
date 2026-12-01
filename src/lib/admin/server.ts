@@ -1,5 +1,5 @@
 import 'server-only';
-import { createHmac, timingSafeEqual } from 'crypto';
+import { createHmac, randomBytes, scryptSync, timingSafeEqual } from 'crypto';
 import { cookies } from 'next/headers';
 import type { AdminFileKey } from '@/data/admin-types';
 
@@ -23,42 +23,6 @@ export const cloudflareConfigured = () => {
   return env.url.startsWith('https://') && env.secret.length >= 32;
 };
 
-const secret = () => `${process.env.ADMIN_SESSION_SECRET ?? ''}|${adminEnv().password}|rd-admin-v1`;
-const sign = (payload: string) => createHmac('sha256', secret()).update(payload).digest('base64url');
-
-export function passwordMatches(input: string) {
-  const { password } = adminEnv();
-  if (!password || password.length < 8) return false;
-  const a = createHmac('sha256', 'cmp').update(input).digest();
-  const b = createHmac('sha256', 'cmp').update(password).digest();
-  return timingSafeEqual(a, b);
-}
-
-export function makeSession() {
-  const exp = Date.now() + SESSION_HOURS * 3600 * 1000;
-  const payload = `admin.${exp}`;
-  return { value: `${payload}.${sign(payload)}`, maxAge: SESSION_HOURS * 3600 };
-}
-
-export async function isAuthed() {
-  const jar = await cookies();
-  const v = jar.get(ADMIN_COOKIE)?.value;
-  if (!v || !adminEnv().password) return false;
-  const i = v.lastIndexOf('.');
-  const payload = v.slice(0, i);
-  const sig = v.slice(i + 1);
-  const good = sign(payload);
-  if (sig.length !== good.length || !timingSafeEqual(Buffer.from(sig), Buffer.from(good))) return false;
-  const exp = Number(payload.split('.')[1]);
-  return Number.isFinite(exp) && exp > Date.now();
-}
-
-export function sameOrigin(req: Request) {
-  const origin = req.headers.get('origin');
-  if (!origin) return true;
-  try { return new URL(origin).host === new URL(req.url).host || new URL(origin).host === req.headers.get('host'); } catch { return false; }
-}
-
 const cloudflare = async (path: string, init?: RequestInit) => {
   const env = cloudflareEnv();
   if (!cloudflareConfigured()) throw new Error('Cloudflare backend is not configured');
@@ -73,6 +37,82 @@ const cloudflare = async (path: string, init?: RequestInit) => {
   }
   return res;
 };
+
+async function readCloudflarePasswordHash() {
+  if (!cloudflareConfigured()) return null;
+  const res = await cloudflare('/api/admin/password');
+  const body = await res.json() as { hash?: string | null };
+  return body.hash || null;
+}
+
+async function authCredential() {
+  return (await readCloudflarePasswordHash().catch(() => null)) ?? adminEnv().password;
+}
+
+async function sign(payload: string) {
+  const credential = await authCredential();
+  const key = `${process.env.ADMIN_SESSION_SECRET ?? ''}|${credential}|rd-admin-v2`;
+  return createHmac('sha256', key).update(payload).digest('base64url');
+}
+
+function verifyScrypt(password: string, encoded: string) {
+  const [kind, salt, expected] = encoded.split('$');
+  if (kind !== 'scrypt' || !salt || !expected) return false;
+  try {
+    const actual = scryptSync(password, Buffer.from(salt, 'base64url'), 32);
+    const target = Buffer.from(expected, 'base64url');
+    return actual.length === target.length && timingSafeEqual(actual, target);
+  } catch {
+    return false;
+  }
+}
+
+export async function passwordMatches(input: string) {
+  const stored = await readCloudflarePasswordHash().catch(() => null);
+  if (stored) return verifyScrypt(input, stored);
+  const { password } = adminEnv();
+  if (!password || password.length < 8) return false;
+  const a = createHmac('sha256', 'cmp').update(input).digest();
+  const b = createHmac('sha256', 'cmp').update(password).digest();
+  return timingSafeEqual(a, b);
+}
+
+export async function setAdminPassword(password: string) {
+  const salt = randomBytes(16);
+  const derived = scryptSync(password, salt, 32);
+  const hash = `scrypt$${salt.toString('base64url')}$${derived.toString('base64url')}`;
+  await cloudflare('/api/admin/password', {
+    method: 'PUT',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ hash }),
+  });
+}
+
+export async function makeSession() {
+  const exp = Date.now() + SESSION_HOURS * 3600 * 1000;
+  const payload = `admin.${exp}`;
+  return { value: `${payload}.${await sign(payload)}`, maxAge: SESSION_HOURS * 3600 };
+}
+
+export async function isAuthed() {
+  const jar = await cookies();
+  const v = jar.get(ADMIN_COOKIE)?.value;
+  if (!v || !adminEnv().password) return false;
+  const i = v.lastIndexOf('.');
+  if (i < 1) return false;
+  const payload = v.slice(0, i);
+  const sig = v.slice(i + 1);
+  const good = await sign(payload);
+  if (sig.length !== good.length || !timingSafeEqual(Buffer.from(sig), Buffer.from(good))) return false;
+  const exp = Number(payload.split('.')[1]);
+  return Number.isFinite(exp) && exp > Date.now();
+}
+
+export function sameOrigin(req: Request) {
+  const origin = req.headers.get('origin');
+  if (!origin) return true;
+  try { return new URL(origin).host === new URL(req.url).host || new URL(origin).host === req.headers.get('host'); } catch { return false; }
+}
 
 export async function readCloudflareDocuments() {
   const res = await cloudflare('/api/admin/content');
