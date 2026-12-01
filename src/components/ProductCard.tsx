@@ -8,6 +8,7 @@ import { useStore } from '@/store/useStore';
 import { StockBadge } from '@/components/StockBadge';
 import { SocialIcon } from '@/components/BrandLogo';
 import { BrandLogo } from '@/components/BrandLogo';
+import { getKokoPricing } from '@/components/PaymentPriceTable';
 
 interface ProductCardProps {
   product: Product;
@@ -24,6 +25,7 @@ export function ProductCard({ product, onQuickView }: ProductCardProps) {
   );
 
   const festive = !!product.isChristmasOffer || isOnSale(product);
+  const koko = getKokoPricing(product);
   const tilt = (e: React.PointerEvent<HTMLDivElement>) => {
     if (e.pointerType !== 'mouse') return;
     const el = e.currentTarget;
@@ -142,6 +144,12 @@ export function ProductCard({ product, onQuickView }: ProductCardProps) {
               </span>
             )}
           </div>
+          {koko && (
+            <div className="mb-2.5 flex items-center justify-between rounded-lg bg-[#fff8e1] px-2.5 py-1.5 text-[10px]">
+              <span className="font-bold text-[#101114]">KOKO · 3 months</span>
+              <span className="font-extrabold text-[#D71920]">3 × {formatLkr(koko.monthly)}</span>
+            </div>
+          )}
           <div className="grid grid-cols-5 gap-1.5">
             {product.priceLkr !== null && product.stockStatus === 'Out of Stock' ? (
               <a
