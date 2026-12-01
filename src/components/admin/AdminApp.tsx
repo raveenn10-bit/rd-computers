@@ -45,6 +45,7 @@ const TILES = [
   { id: 'info', icon: 'Store', title: 'Shop Details', desc: 'Phone, WhatsApp, address, hours and social links' },
   { id: 'payments', icon: 'CreditCard', title: 'Payments', desc: 'Payment methods and online fee' },
   { id: 'christmas', icon: 'TreePine', title: 'Christmas Decor', desc: 'Snow, lights, trees, bells and gifts' },
+  { id: 'security', icon: 'LockKeyhole', title: 'Security', desc: 'Change the administrator password' },
 ] as const;
 type TileId = (typeof TILES)[number]['id'];
 
@@ -252,6 +253,7 @@ export function AdminApp() {
               {ctx && view === 'payments' && <PaymentsSection ctx={ctx} />}
               {ctx && view === 'categories' && <CategoriesSection ctx={ctx} />}
               {ctx && view === 'christmas' && <ChristmasSection ctx={ctx} />}
+              {ctx && view === 'security' && <PasswordSection ctx={ctx} />}
             </main>
           </div>
         </div>
@@ -263,6 +265,79 @@ export function AdminApp() {
         </div>
       )}
     </div>
+  );
+}
+
+function PasswordSection({ ctx }: { ctx: AdminCtx }) {
+  const [currentPassword, setCurrentPassword] = useState('');
+  const [newPassword, setNewPassword] = useState('');
+  const [confirmPassword, setConfirmPassword] = useState('');
+  const [saving, setSaving] = useState(false);
+  const [error, setError] = useState('');
+
+  const submit = async (event: React.FormEvent) => {
+    event.preventDefault();
+    setError('');
+    if (newPassword !== confirmPassword) {
+      setError('New passwords do not match');
+      return;
+    }
+    setSaving(true);
+    const response = await fetch('/api/admin/password', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ currentPassword, newPassword }),
+    });
+    const body = await response.json().catch(() => ({}));
+    setSaving(false);
+    if (!response.ok) {
+      setError(body.error ?? 'Could not change the password');
+      return;
+    }
+    setCurrentPassword('');
+    setNewPassword('');
+    setConfirmPassword('');
+    ctx.notify('Administrator password changed securely ✓');
+  };
+
+  return (
+    <section className="max-w-2xl">
+      <button type="button" onClick={ctx.back} className="mb-5 text-sm font-semibold text-gray-500 hover:text-[#101114]">Back to dashboard</button>
+      <div className="rounded-2xl border border-gray-200 bg-white p-5 sm:p-7 shadow-sm">
+        <div className="flex items-start gap-4">
+          <div className="grid h-12 w-12 shrink-0 place-items-center rounded-xl bg-[#D71920]/10 text-[#D71920]">
+            <CategoryIcon name="LockKeyhole" className="h-6 w-6" />
+          </div>
+          <div>
+            <h1 className="font-heading text-2xl font-bold">Change admin password</h1>
+            <p className="mt-1 text-sm leading-6 text-gray-500">Your password is securely hashed before it is stored. Use at least 8 characters.</p>
+          </div>
+        </div>
+
+        <form onSubmit={submit} className="mt-7 space-y-5">
+          <label className="block text-sm font-semibold">
+            Current password
+            <input type="password" autoComplete="current-password" value={currentPassword} onChange={(e) => setCurrentPassword(e.target.value)}
+              className="mt-2 h-12 w-full rounded-xl border border-gray-300 px-4 text-base focus:outline-none focus:ring-2 focus:ring-[#D71920]/30" required />
+          </label>
+          <label className="block text-sm font-semibold">
+            New password
+            <input type="password" autoComplete="new-password" minLength={8} maxLength={128} value={newPassword} onChange={(e) => setNewPassword(e.target.value)}
+              className="mt-2 h-12 w-full rounded-xl border border-gray-300 px-4 text-base focus:outline-none focus:ring-2 focus:ring-[#D71920]/30" required />
+          </label>
+          <label className="block text-sm font-semibold">
+            Confirm new password
+            <input type="password" autoComplete="new-password" minLength={8} maxLength={128} value={confirmPassword} onChange={(e) => setConfirmPassword(e.target.value)}
+              className="mt-2 h-12 w-full rounded-xl border border-gray-300 px-4 text-base focus:outline-none focus:ring-2 focus:ring-[#D71920]/30" required />
+          </label>
+          {error && <p role="alert" className="rounded-xl bg-red-50 px-4 py-3 text-sm font-medium text-red-700">{error}</p>}
+          <button type="submit" disabled={saving || !currentPassword || !newPassword || !confirmPassword}
+            className="h-12 rounded-xl bg-[#D71920] px-6 text-sm font-bold text-white transition hover:bg-[#B01218] disabled:cursor-not-allowed disabled:opacity-50">
+            {saving ? 'Changing password…' : 'Change password'}
+          </button>
+        </form>
+      </div>
+    </section>
   );
 }
 
