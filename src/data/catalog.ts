@@ -391,6 +391,7 @@ function applyEdit(p: Product): Product {
   if (e.brand?.trim()) out.brand = e.brand.trim();
   if (e.warranty !== undefined) out.warranty = e.warranty?.trim() || null;
   if (e.keySpecs) out.keySpecs = e.keySpecs.filter(Boolean).slice(0, 6);
+  if (e.specs) out.specs = Object.fromEntries(Object.entries(e.specs).map(([key, value]) => [key.trim(), value.trim()]).filter(([key, value]) => key && value));
   if (e.highlights) { out.highlights = e.highlights.filter(Boolean); out.shortSpecs = out.highlights.slice(0, 4).join(' • '); }
   if (e.images?.length) { const images = ensureProductGallery(e.images); out.image = images[0]; out.gallery = images; }
   if (e.category && categoriesData.some((c) => c.slug === e.category)) {
@@ -434,7 +435,7 @@ const ADDED_PRODUCTS: Product[] = ADMIN_PRODUCTS.added
       kokoFeePercent: a.kokoFeePercent !== null && a.kokoFeePercent !== undefined ? a.kokoFeePercent : null,
       stockStatus: 'Ask for Availability',
       warranty: a.warranty ?? null, shortSpecs: (a.highlights ?? []).slice(0, 4).join(' • '), fullName: a.name,
-      keySpecs: a.keySpecs ?? [], specs: {}, highlights: a.highlights ?? [], image: images[0], gallery: images,
+      keySpecs: a.keySpecs ?? [], specs: a.specs ?? {}, highlights: a.highlights ?? [], image: images[0], gallery: images,
       sections: chain.includes('laptops') ? ['christmas', 'featured', 'latest'] : ['featured', 'recommended'], sourceUrl: null,
     };
     return applyEdit({ ...base, stockStatus: resolveStock(a.slug, null) });

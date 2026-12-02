@@ -9,7 +9,7 @@ import { Card, Field, SaveBar, SectionHeader, STOCK_FROM_LABEL, STOCK_OPTIONS, T
 type Form = {
   slug: string; name: string; brand: string; category: string; price: string; oldPrice: string;
   cardPrice: string; bankPrice: string; kokoMonthlyPrice: string; stock: StockCode;
-  warranty: string; keySpecs: string; highlights: string; images: string[]; hidden: boolean;
+  warranty: string; keySpecs: string; specs: { key: string; value: string }[]; highlights: string; images: string[]; hidden: boolean;
 };
 
 const slugify = (s: string) => s.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 80);
@@ -20,7 +20,7 @@ export function ProductsSection({ ctx }: { ctx: AdminCtx }) {
   const startsNew = ctx.search === '__new__';
   const [q, setQ] = useState(startsNew ? '' : ctx.search);
   const [showDeleted, setShowDeleted] = useState(false);
-  const blankForm = (): Form => ({ slug: '', name: '', brand: '', category: ctx.categories.find((c) => c.parent)?.slug ?? 'cables-adapters', price: '', oldPrice: '', cardPrice: '', bankPrice: '', kokoMonthlyPrice: '', stock: 'in-stock', warranty: '', keySpecs: '', highlights: '', images: [], hidden: false });
+  const blankForm = (): Form => ({ slug: '', name: '', brand: '', category: ctx.categories.find((c) => c.parent)?.slug ?? 'cables-adapters', price: '', oldPrice: '', cardPrice: '', bankPrice: '', kokoMonthlyPrice: '', stock: 'in-stock', warranty: '', keySpecs: '', specs: [], highlights: '', images: [], hidden: false });
   const [editing, setEditing] = useState<Form | null>(startsNew ? blankForm() : null);
   const [isNew, setIsNew] = useState(startsNew);
   const [saving, setSaving] = useState(false);
@@ -34,7 +34,7 @@ export function ProductsSection({ ctx }: { ctx: AdminCtx }) {
     const extra = draft.added
       .filter((a) => !ctx.catalog.some((c) => c.slug === a.slug))
       .map((a) => ({ slug: a.slug, name: a.name, brand: a.brand, category: a.category, price: a.price, oldPrice: a.oldPrice ?? null, cardPrice: a.cardPrice ?? null, bankPrice: a.bankPrice ?? null, kokoMonthlyPrice: a.kokoMonthlyPrice ?? null, kokoFeePercent: a.kokoFeePercent ?? null, stock: 'Ask for Availability',
-        image: a.images[0] ?? '', images: a.images, warranty: a.warranty ?? null, keySpecs: a.keySpecs ?? [], highlights: a.highlights ?? [], added: true }));
+        image: a.images[0] ?? '', images: a.images, warranty: a.warranty ?? null, keySpecs: a.keySpecs ?? [], specs: a.specs ?? {}, highlights: a.highlights ?? [], added: true }));
     const n = q.trim().toLowerCase();
     return [...extra, ...ctx.catalog]
       .filter((p) => Boolean(draft.edits[p.slug]?.deleted) === showDeleted)
@@ -58,6 +58,7 @@ export function ProductsSection({ ctx }: { ctx: AdminCtx }) {
       stock: (e.stock ?? STOCK_FROM_LABEL[p.stock] ?? 'ask') as StockCode,
       warranty: (e.warranty !== undefined ? e.warranty : p.warranty) ?? '',
       keySpecs: (e.keySpecs ?? p.keySpecs).join(', '),
+      specs: Object.entries(e.specs ?? p.specs ?? {}).map(([key, value]) => ({ key, value })),
       highlights: (e.highlights ?? p.highlights).join('\n'),
       images: e.images ?? p.images,
       hidden: Boolean(e.hidden),
@@ -84,6 +85,7 @@ export function ProductsSection({ ctx }: { ctx: AdminCtx }) {
       stock: editing.stock,
       warranty: editing.warranty.trim() || null,
       keySpecs: editing.keySpecs.split(',').map((s) => s.trim()).filter(Boolean),
+      specs: Object.fromEntries(editing.specs.map(({ key, value }) => [key.trim(), value.trim()]).filter(([key, value]) => key && value)),
       highlights: editing.highlights.split('\n').map((s) => s.trim()).filter(Boolean),
       images: editing.images,
       hidden: editing.hidden,
@@ -216,6 +218,29 @@ export function ProductsSection({ ctx }: { ctx: AdminCtx }) {
           <Field label="Details (one per line)" hint="Shown on the product page">
             <textarea className={textareaCls} value={f.highlights} onChange={(e) => set({ highlights: e.target.value })} />
           </Field>
+
+          <div className="rounded-2xl border border-gray-200 bg-gray-50/70 p-4">
+            <div className="flex flex-wrap items-start justify-between gap-3">
+              <div>
+                <p className="text-sm font-bold text-[#101114]">Technical Specifications</p>
+                <p className="mt-1 text-xs text-gray-500">Add the fields needed for this product category. Empty rows are ignored.</p>
+              </div>
+              <button type="button" onClick={() => set({ specs: [...f.specs, { key: '', value: '' }] })} className="h-9 rounded-lg border border-[#D71920] bg-white px-3 text-sm font-bold text-[#D71920] hover:bg-red-50">+ Add specification</button>
+            </div>
+            <div className="mt-4 space-y-3">
+              {f.specs.length === 0 && (
+                <button type="button" onClick={() => set({ specs: [{ key: '', value: '' }] })} className="w-full rounded-xl border-2 border-dashed border-gray-300 bg-white px-4 py-5 text-sm font-semibold text-gray-500 hover:border-[#D71920] hover:text-[#D71920]">Add the first technical specification</button>
+              )}
+              {f.specs.map((spec, index) => (
+                <div key={`${index}-${spec.key}`} className="grid gap-2 sm:grid-cols-[minmax(0,0.8fr)_minmax(0,1.5fr)_44px]">
+                  <input className={inputCls} value={spec.key} placeholder="Field, e.g. Processor" aria-label={`Specification ${index + 1} name`} onChange={(e) => set({ specs: f.specs.map((row, i) => i === index ? { ...row, key: e.target.value } : row) })} />
+                  <input className={inputCls} value={spec.value} placeholder="Value, e.g. Intel Core i5-1355U" aria-label={`Specification ${index + 1} value`} onChange={(e) => set({ specs: f.specs.map((row, i) => i === index ? { ...row, value: e.target.value } : row) })} />
+                  <button type="button" aria-label={`Remove specification ${index + 1}`} onClick={() => set({ specs: f.specs.filter((_, i) => i !== index) })} className="h-11 rounded-lg border border-gray-300 bg-white text-lg text-gray-500 hover:border-red-300 hover:bg-red-50 hover:text-red-600">×</button>
+                </div>
+              ))}
+            </div>
+            <p className="mt-3 text-xs text-gray-500">Model, availability and warranty are already displayed automatically.</p>
+          </div>
 
           <div>
             <p className="text-sm font-semibold">Photos</p>

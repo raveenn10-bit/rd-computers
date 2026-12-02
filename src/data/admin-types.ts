@@ -21,6 +21,8 @@ export interface ProductEdit {
   deleted?: boolean;
   warranty?: string | null;
   keySpecs?: string[];
+  /** Custom technical specification rows shown on the product page. */
+  specs?: Record<string, string>;
   highlights?: string[];
   images?: string[];
   brand?: string;

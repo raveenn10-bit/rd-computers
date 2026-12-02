@@ -27,6 +27,7 @@ function applyEdit(product: Product, edit?: ProductEdit): Product {
   if (edit.brand?.trim()) next.brand = edit.brand.trim();
   if (edit.warranty !== undefined) next.warranty = edit.warranty?.trim() || null;
   if (edit.keySpecs) next.keySpecs = edit.keySpecs.filter(Boolean).slice(0, 6);
+  if (edit.specs) next.specs = Object.fromEntries(Object.entries(edit.specs).map(([key, value]) => [key.trim(), value.trim()]).filter(([key, value]) => key && value));
   if (edit.highlights) { next.highlights = edit.highlights.filter(Boolean); next.shortSpecs = next.highlights.slice(0, 4).join(' • '); }
   if (edit.images?.length) { next.gallery = gallery(edit.images); next.image = next.gallery[0]; }
   if (edit.category) Object.assign(next, categoryDetails(edit.category));
@@ -59,7 +60,7 @@ function addedProduct(item: AddedProduct): Product {
     discountPercent: item.oldPrice && item.price && item.oldPrice > item.price ? Math.round((1 - item.price / item.oldPrice) * 100) : undefined,
     stockStatus: item.stock ? STOCK[item.stock] : 'Ask for Availability', isChristmasOffer: item.christmasOffer ?? false,
     warranty: item.warranty ?? null, shortSpecs: (item.highlights ?? []).slice(0, 4).join(' • '), fullName: item.name,
-    keySpecs: item.keySpecs ?? [], specs: {}, highlights: item.highlights ?? [], image: images[0], gallery: images,
+    keySpecs: item.keySpecs ?? [], specs: item.specs ?? {}, highlights: item.highlights ?? [], image: images[0], gallery: images,
     sections: category.categorySlugs.includes('laptops') ? ['christmas', 'featured', 'latest'] : ['featured', 'recommended'], sourceUrl: null,
   };
   return applyEdit(product, item);
