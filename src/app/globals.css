@@ -476,3 +476,20 @@ html.dark .koko-row { background: linear-gradient(90deg, rgba(245,197,66,.14), t
 html.dark .koko-row span { color: var(--d-text) !important; }
 html.dark .koko-box { background: rgba(0,0,0,.35) !important; border-color: rgba(245,197,66,.35) !important; }
 html.dark .koko-box span:last-child { color: #F07896 !important; }
+
+/* Dark mode: cover remaining light surfaces (admin excluded) */
+html.dark body :is(.bg-gray-50\/70, .bg-gray-50\/60, .bg-\[\#F6F7F9\], .bg-\[\#F4F5F7\]\/80, .bg-gray-300) { background-color: var(--d-soft) !important; }
+html.dark body .text-gray-400 { color: #8E8A8C !important; }
+html.dark body .bg-red-50 { background-color: rgba(215,25,32,.15) !important; }
+html.dark body .bg-sky-50 { background-color: rgba(56,189,248,.12) !important; color: #BAE6FD !important; }
+html.dark body .bg-amber-50 { background-color: rgba(245,197,66,.12) !important; color: #FDE68A !important; }
+html.dark body .bg-green-50 { background-color: rgba(34,197,94,.12) !important; }
+html.dark body :is(th, td, dt, dd, h1, h2, h3, h4, label) { border-color: var(--d-line); }
+/* keep admin panel light */
+html.dark [data-lenis-prevent] { color-scheme: light; }
+html.dark [data-lenis-prevent] :is(.bg-white, .bg-gray-50, .bg-gray-100, .bg-\[\#F4F5F7\], .bg-gray-50\/70) { background: #fff !important; }
+html.dark [data-lenis-prevent] .bg-\[\#f3f4f6\] { background: #f3f4f6 !important; }
+html.dark [data-lenis-prevent] :is(.text-\[\#101114\], .text-gray-900, .text-gray-800) { color: #101114 !important; }
+html.dark [data-lenis-prevent] :is(.text-gray-700, .text-gray-600, .text-gray-500) { color: #4b5563 !important; }
+html.dark [data-lenis-prevent] :is(.border-gray-100, .border-gray-200, .border-gray-300) { border-color: #e5e7eb !important; }
+html.dark [data-lenis-prevent] :is(input, select, textarea) { background: #fff; color: #101114; border-color: #d1d5db; }
