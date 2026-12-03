@@ -1,5 +1,19 @@
 {
   "_readme": "Edited from /admin. 'hidden' removes a category from menus; 'renamed' changes its display name.",
   "hidden": [],
-  "renamed": {}
+  "renamed": {
+    "monitors-displays": "Monitors"
+  },
+  "added": [
+    {
+      "slug": "used-monitors",
+      "name": "Used Monitors",
+      "parent": "monitors-displays"
+    },
+    {
+      "slug": "brand-new-monitors",
+      "name": "Brand New Monitors",
+      "parent": "monitors-displays"
+    }
+  ]
 }
