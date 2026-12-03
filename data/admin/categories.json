@@ -2,7 +2,8 @@
   "_readme": "Edited from /admin. 'hidden' removes a category from menus; 'renamed' changes its display name.",
   "hidden": [],
   "renamed": {
-    "monitors-displays": "Monitors"
+    "monitors-displays": "Monitors",
+    "mice": "Mouse"
   },
   "added": [
     {

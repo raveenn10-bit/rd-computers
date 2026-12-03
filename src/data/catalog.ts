@@ -268,7 +268,7 @@ const CATEGORY_META: Record<string, Meta> = {
   'gaming-backpacks': { image: IMG.laptop, description: 'Gaming & laptop backpacks', icon: 'Backpack' },
   peripherals: { image: IMG.periph, description: 'Keyboards, mice, headsets & more', icon: 'Keyboard' },
   keyboards: { image: IMG.periph, description: 'Keyboards', icon: 'Keyboard' },
-  mice: { image: IMG.periph, description: 'Mice', icon: 'Mouse' },
+  mice: { image: IMG.periph, description: 'Mouse', icon: 'Mouse' },
   headsets: { image: IMG.periph, description: 'Headsets', icon: 'Headphones' },
   speakers: { image: IMG.periph, description: 'Speakers', icon: 'Speaker' },
   'headset-stands': { image: IMG.periph, description: 'Headset stands', icon: 'Headset' },
