@@ -234,6 +234,124 @@
         "Used"
       ],
       "createdAt": "2026-12-03T11:10:00Z"
+    },
+    {
+      "slug": "philips-22-fhd-ips-monitor",
+      "name": "Philips 22\" Full HD IPS Monitor",
+      "price": 29500,
+      "category": "brand-new-monitors",
+      "brand": "Philips",
+      "images": [
+        "/images/products/monitors/07-monitor-22-ips-frameless.webp"
+      ],
+      "keySpecs": [
+        "22\" IPS",
+        "Full HD",
+        "Brand New"
+      ],
+      "createdAt": "2026-12-03T11:20:00Z"
+    },
+    {
+      "slug": "dell-se2225hm-22-monitor",
+      "name": "Dell SE2225HM 22\" Monitor",
+      "price": 30000,
+      "category": "brand-new-monitors",
+      "brand": "Dell",
+      "images": [
+        "/images/products/monitors/07-monitor-22-ips-frameless.webp"
+      ],
+      "keySpecs": [
+        "22\"",
+        "Full HD",
+        "2 Years Warranty",
+        "Brand New"
+      ],
+      "createdAt": "2026-12-03T11:20:00Z"
+    },
+    {
+      "slug": "asus-vz24ehf-24-ips-frameless-monitor",
+      "name": "ASUS VZ24EHF 24\" 100Hz IPS Frameless Monitor",
+      "price": 31500,
+      "category": "brand-new-monitors",
+      "brand": "ASUS",
+      "images": [
+        "/images/products/monitors/06-monitor-24-ips-frameless.webp"
+      ],
+      "keySpecs": [
+        "24\" IPS",
+        "100Hz",
+        "Frameless",
+        "Brand New"
+      ],
+      "createdAt": "2026-12-03T11:20:00Z"
+    },
+    {
+      "slug": "viewsonic-va2432a-h-24-ips-monitor",
+      "name": "ViewSonic VA2432A-H 24\" 120Hz IPS Monitor",
+      "price": 33500,
+      "category": "brand-new-monitors",
+      "brand": "ViewSonic",
+      "images": [
+        "/images/products/monitors/06-monitor-24-ips-frameless.webp"
+      ],
+      "keySpecs": [
+        "24\" IPS",
+        "120Hz",
+        "3 Years Warranty",
+        "Brand New"
+      ],
+      "createdAt": "2026-12-03T11:20:00Z"
+    },
+    {
+      "slug": "lenovo-l24-4c-24-ips-monitor",
+      "name": "Lenovo L24-4C 24\" 144Hz FHD IPS Monitor",
+      "price": 36500,
+      "category": "brand-new-monitors",
+      "brand": "Lenovo",
+      "images": [
+        "/images/products/monitors/06-monitor-24-ips-frameless.webp"
+      ],
+      "keySpecs": [
+        "24\" IPS",
+        "144Hz",
+        "Full HD",
+        "Brand New"
+      ],
+      "createdAt": "2026-12-03T11:20:00Z"
+    },
+    {
+      "slug": "koorui-e2712k-27-144hz-monitor",
+      "name": "KOORUI E2712K 27\" 144Hz FHD Monitor",
+      "price": 37500,
+      "category": "brand-new-monitors",
+      "brand": "KOORUI",
+      "images": [
+        "/images/products/monitors/08-monitor-27-ips-frameless.webp"
+      ],
+      "keySpecs": [
+        "27\"",
+        "144Hz",
+        "Full HD",
+        "Brand New"
+      ],
+      "createdAt": "2026-12-03T11:20:00Z"
+    },
+    {
+      "slug": "acer-ek271g-27-ips-144hz-monitor",
+      "name": "Acer EK271G 27\" FHD IPS 144Hz Monitor",
+      "price": 39500,
+      "category": "brand-new-monitors",
+      "brand": "Acer",
+      "images": [
+        "/images/products/monitors/08-monitor-27-ips-frameless.webp"
+      ],
+      "keySpecs": [
+        "27\" IPS",
+        "144Hz",
+        "3 Years Warranty",
+        "Brand New"
+      ],
+      "createdAt": "2026-12-03T11:20:00Z"
     }
   ]
 }
