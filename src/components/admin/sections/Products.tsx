@@ -232,7 +232,7 @@ export function ProductsSection({ ctx }: { ctx: AdminCtx }) {
                 <button type="button" onClick={() => set({ specs: [{ key: '', value: '' }] })} className="w-full rounded-xl border-2 border-dashed border-gray-300 bg-white px-4 py-5 text-sm font-semibold text-gray-500 hover:border-[#D71920] hover:text-[#D71920]">Add the first technical specification</button>
               )}
               {f.specs.map((spec, index) => (
-                <div key={`${index}-${spec.key}`} className="grid gap-2 sm:grid-cols-[minmax(0,0.8fr)_minmax(0,1.5fr)_44px]">
+                <div key={index} className="grid gap-2 sm:grid-cols-[minmax(0,0.8fr)_minmax(0,1.5fr)_44px]">
                   <input className={inputCls} value={spec.key} placeholder="Field, e.g. Processor" aria-label={`Specification ${index + 1} name`} onChange={(e) => set({ specs: f.specs.map((row, i) => i === index ? { ...row, key: e.target.value } : row) })} />
                   <input className={inputCls} value={spec.value} placeholder="Value, e.g. Intel Core i5-1355U" aria-label={`Specification ${index + 1} value`} onChange={(e) => set({ specs: f.specs.map((row, i) => i === index ? { ...row, value: e.target.value } : row) })} />
                   <button type="button" aria-label={`Remove specification ${index + 1}`} onClick={() => set({ specs: f.specs.filter((_, i) => i !== index) })} className="h-11 rounded-lg border border-gray-300 bg-white text-lg text-gray-500 hover:border-red-300 hover:bg-red-50 hover:text-red-600">×</button>
