@@ -229,7 +229,7 @@ export function ProductsSection({ ctx }: { ctx: AdminCtx }) {
             </div>
             <details className="mt-4 rounded-xl border border-dashed border-[#D71920]/50 bg-white p-3">
               <summary className="cursor-pointer text-sm font-bold text-[#D71920]">📋 Paste all specifications at once</summary>
-              <p className="mt-2 text-xs text-gray-500">Copy the spec table from any website and paste it here. One spec per line — "Processor: Intel Core i5", "Processor - Intel Core i5" or a copied table row all work.</p>
+              <p className="mt-2 text-xs text-gray-500">Copy the spec table from any website and paste it here. One spec per line — “Processor: Intel Core i5”, “Processor - Intel Core i5” or a copied table row all work.</p>
               <textarea id="spec-paste" className={`${textareaCls} mt-2 min-h-[140px]`} placeholder={'Processor\tIntel Core i5-1335U\nRAM: 8GB DDR4\nStorage - 512GB NVMe SSD'} />
               <div className="mt-2 flex gap-2">
                 <button type="button" className="h-9 rounded-lg bg-[#D71920] px-4 text-sm font-bold text-white"
