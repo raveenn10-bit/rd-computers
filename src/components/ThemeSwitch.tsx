@@ -36,3 +36,22 @@ export function ThemeSwitch() {
     </div>
   );
 }
+
+/** Compact one-tap light/dark button for the header. */
+export function ThemeToggleButton() {
+  const [dark, setDark] = useState(false);
+  useEffect(() => {
+    const sync = () => setDark(document.documentElement.classList.contains('dark'));
+    sync();
+    const mo = new MutationObserver(sync);
+    mo.observe(document.documentElement, { attributes: true, attributeFilter: ['class'] });
+    return () => mo.disconnect();
+  }, []);
+  const toggle = () => { const m: Mode = dark ? 'light' : 'dark'; try { localStorage.setItem('rd-theme', m); } catch {} apply(m); };
+  return (
+    <button type="button" onClick={toggle} aria-label={dark ? 'Switch to light mode' : 'Switch to dark mode'} title={dark ? 'Light mode' : 'Dark mode'}
+      className="p-2 rounded-xl hover:bg-[#F4F5F7] text-[#101114]">
+      {dark ? <Sun className="w-5 h-5" /> : <Moon className="w-5 h-5" />}
+    </button>
+  );
+}

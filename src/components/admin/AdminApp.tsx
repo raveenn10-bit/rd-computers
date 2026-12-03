@@ -160,7 +160,7 @@ export function AdminApp() {
   const authedReady = Boolean(status?.authed && ctx);
 
   return (
-    <div className="fixed inset-0 z-[100] overflow-y-auto text-[#101114] bg-[#f3f4f6]">
+    <div data-lenis-prevent className="fixed inset-0 z-[100] overflow-y-auto text-[#101114] bg-[#f3f4f6]">
       <div className="mx-auto max-w-[1500px] p-0 lg:p-5">
         <div className="min-h-screen lg:min-h-[calc(100vh-40px)] lg:rounded-[26px] lg:bg-white lg:border lg:border-gray-200 lg:shadow-[0_24px_70px_-38px_rgba(16,17,20,0.45)] lg:grid lg:grid-cols-[270px_1fr] overflow-hidden">
           {/* Sidebar */}

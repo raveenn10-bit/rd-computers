@@ -10,7 +10,7 @@ import { useLiveProducts } from '@/components/LiveCatalogProvider';
 import { MegaMenu } from '@/components/nav/MegaMenu';
 import { MainNav, MobileMainNav } from '@/components/nav/MainNav';
 import { MobileCategoryNav } from '@/components/nav/MobileCategoryNav';
-import { ThemeSwitch } from '@/components/ThemeSwitch';
+import { ThemeSwitch, ThemeToggleButton } from '@/components/ThemeSwitch';
 import { SnowSwitch } from '@/components/christmas/SnowSwitch';
 import { FestiveLogo } from '@/components/christmas/FestiveLogo';
 import { CategoryIcon } from '@/components/CategoryIcon';
@@ -155,6 +155,7 @@ export function Header() {
           <Link href="/account" className="p-2 rounded-xl hover:bg-[#F4F5F7] text-[#101114]" aria-label="Account">
             <User className="w-5 h-5" />
           </Link>
+          <ThemeToggleButton />
           <Link href="/wishlist" className="relative hidden sm:block p-2 rounded-xl hover:bg-[#F4F5F7] text-[#101114]" aria-label="Wishlist">
             <Heart className="w-5 h-5" />
             {wishlist.length > 0 && (

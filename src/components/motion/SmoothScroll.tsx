@@ -18,7 +18,7 @@ export function SmoothScroll() {
   useEffect(() => {
     const fine = window.matchMedia('(pointer: fine)').matches;
     const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    if (!fine || reduced) return;
+    if (!fine || reduced || location.pathname.startsWith('/admin')) return;
 
     gsap.registerPlugin(ScrollTrigger);
     const lenis = new Lenis({ duration: 1.1, easing: (t) => 1 - Math.pow(1 - t, 4), smoothWheel: true });
