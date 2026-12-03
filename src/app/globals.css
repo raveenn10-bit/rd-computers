@@ -455,3 +455,7 @@ html.dark[data-palette="crimson"] .bg-white:not(section), html.dark[data-palette
 }
 html.dark[data-palette="crimson"] .bg-white:not(section):hover { border-color: rgba(216,214,215,.35) !important; }
 html.dark[data-palette="crimson"] .main-navbar { background: rgba(31,26,28,.85) !important; }
+
+.logo-on-dark { display: none !important; }
+html.dark .logo-on-dark { display: block !important; }
+html.dark .logo-on-light { display: none !important; }

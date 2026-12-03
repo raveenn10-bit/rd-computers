@@ -10,7 +10,16 @@ export function FestiveLogo({ className = '' }: { className?: string }) {
         alt="RD Computers Minuwangoda"
         width={640}
         height={317}
-        className={`w-auto object-contain ${className}`}
+        className={`logo-on-light w-auto object-contain ${className}`}
+        priority
+      />
+      <Image
+        src="/images/rd-logo-stacked-light.webp"
+        alt=""
+        aria-hidden
+        width={640}
+        height={317}
+        className={`logo-on-dark w-auto object-contain ${className}`}
         priority
       />
       {festive && (
