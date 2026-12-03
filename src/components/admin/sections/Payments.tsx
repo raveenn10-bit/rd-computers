@@ -96,9 +96,9 @@ export function PaymentsSection({ ctx }: { ctx: AdminCtx }) {
         <Card className="space-y-3">
           <h2 className="font-heading font-bold text-lg">Dark mode colours</h2>
           <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
-            {[['midnight', 'Midnight', '#0B0D12', '#161A22'], ['graphite', 'Graphite', '#121212', '#1E1E1E'], ['navy', 'Deep Navy', '#0A1220', '#13203A'], ['wine', 'Christmas Wine', '#140A0C', '#24121A']].map(([id, name, bg, card]) => (
+            {[['crimson', 'Crimson Night', '#1A1416', '#550416'], ['midnight', 'Midnight', '#0B0D12', '#161A22'], ['graphite', 'Graphite', '#121212', '#1E1E1E'], ['navy', 'Deep Navy', '#0A1220', '#13203A'], ['wine', 'Christmas Wine', '#140A0C', '#24121A']].map(([id, name, bg, card]) => (
               <button key={id} type="button" onClick={() => setDraft({ ...draft, darkPalette: id })}
-                className={`rounded-xl border-2 p-2 text-left text-xs font-semibold ${(draft.darkPalette ?? 'midnight') === id ? 'border-[#D71920]' : 'border-gray-200'}`}>
+                className={`rounded-xl border-2 p-2 text-left text-xs font-semibold ${(draft.darkPalette ?? 'crimson') === id ? 'border-[#D71920]' : 'border-gray-200'}`}>
                 <span className="flex h-10 overflow-hidden rounded-lg"><span className="flex-1" style={{ background: bg }} /><span className="flex-1" style={{ background: card }} /><span className="w-3 bg-[#E5262E]" /></span>
                 <span className="mt-1 block">{name}</span>
               </button>

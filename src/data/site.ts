@@ -53,6 +53,6 @@ export const SITE = {
   announcements: (raw.announcements ?? []).map((a) => a.trim()).filter(Boolean),
   onlineFeePercent: typeof raw.onlineFeePercent === 'number' && raw.onlineFeePercent >= 0 && raw.onlineFeePercent <= 20 ? raw.onlineFeePercent : 3,
   business: raw.business ?? {},
-  darkPalette: ['midnight', 'graphite', 'navy', 'wine'].includes(raw.darkPalette ?? '') ? raw.darkPalette! : 'midnight',
+  darkPalette: ['crimson', 'midnight', 'graphite', 'navy', 'wine'].includes(raw.darkPalette ?? '') ? raw.darkPalette! : 'crimson',
   priceAdjust: Object.fromEntries(Object.entries(raw.priceAdjust ?? {}).filter(([, v]) => typeof v === 'number' && v >= 0 && v <= 50)) as Partial<Record<'card' | 'bank' | 'koko', number>>,
 };

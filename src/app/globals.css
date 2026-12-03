@@ -423,3 +423,35 @@ html.dark .brand-fade.from-white { --tw-gradient-from: var(--d-surface) var(--tw
 html.dark .brand-mono { filter: invert(1) brightness(1.6) !important; opacity: .85; }
 html.dark header img[alt*="RD"], html.dark footer img[alt*="RD"] { filter: drop-shadow(0 0 0 transparent); }
 html.dark header a[href="/"] img { filter: brightness(1.15) contrast(1.05); }
+
+/* ===== Crimson Night palette (default dark): charcoal fading into deep crimson + silver lines ===== */
+html[data-palette="crimson"] { --d-bg:#151213; --d-surface:#1F1A1C; --d-soft:#2A2225; --d-line:#3A3034; --d-text:#D8D6D7; --d-muted:#ABABAB; --d-accent:#C42759; }
+html.dark[data-palette="crimson"] body {
+  background:
+    radial-gradient(1200px 700px at 85% 0%, rgba(85,4,22,.55), transparent 60%),
+    linear-gradient(180deg, #151213 0%, #1A1416 45%, #2C0107 80%, #550416 100%) fixed !important;
+  color: var(--d-text) !important;
+}
+html.dark[data-palette="crimson"] section.bg-white,
+html.dark[data-palette="crimson"] section.bg-\[\#F4F5F7\],
+html.dark[data-palette="crimson"] .xmas-offers { background: transparent !important; }
+html.dark[data-palette="crimson"] .text-\[\#D71920\] { color: #E0436F !important; }
+/* silver hairlines */
+html.dark[data-palette="crimson"] header,
+html.dark[data-palette="crimson"] section.border-y,
+html.dark[data-palette="crimson"] footer { border-color: transparent !important; position: relative; }
+html.dark[data-palette="crimson"] header::after,
+html.dark[data-palette="crimson"] section.border-y::before,
+html.dark[data-palette="crimson"] footer::before {
+  content: ""; position: absolute; left: 0; right: 0; height: 1px; pointer-events: none;
+  background: linear-gradient(90deg, transparent, #797878 15%, #D8D6D7 50%, #797878 85%, transparent);
+  opacity: .7;
+}
+html.dark[data-palette="crimson"] header::after { bottom: 0; }
+html.dark[data-palette="crimson"] section.border-y::before, html.dark[data-palette="crimson"] footer::before { top: 0; }
+html.dark[data-palette="crimson"] .bg-white:not(section), html.dark[data-palette="crimson"] .bg-\[\#F4F5F7\]:not(section) {
+  background: linear-gradient(160deg, rgba(42,34,37,.92), rgba(31,26,28,.92)) !important;
+  border-color: rgba(195,195,195,.14) !important;
+}
+html.dark[data-palette="crimson"] .bg-white:not(section):hover { border-color: rgba(216,214,215,.35) !important; }
+html.dark[data-palette="crimson"] .main-navbar { background: rgba(31,26,28,.85) !important; }
