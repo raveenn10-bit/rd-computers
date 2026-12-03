@@ -55,13 +55,6 @@ export function ProductDetailActions({ product, waUrl }: { product: Product; waU
         </button>
         <button
           type="button"
-          onClick={() => { addToCart(product, qty); window.location.href = '/checkout'; }}
-          className="flex-1 h-11 rounded-lg bg-[#D71920] hover:bg-[#B01218] text-white font-semibold text-sm flex items-center justify-center gap-2 transition"
-        >
-          Buy Now
-        </button>
-        <button
-          type="button"
           onClick={() => toggleWishlist(product.id)}
           className={`h-11 px-4 rounded-lg border flex items-center justify-center ${
             wishlisted ? 'bg-[#D71920] text-white border-[#D71920]' : 'border-gray-300 text-gray-700'

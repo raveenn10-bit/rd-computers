@@ -74,7 +74,7 @@ export function PaymentPriceTable({ product }: { product: PaymentPricing }) {
           </div>
         )}
         {koko && (
-          <div className="bg-gradient-to-r from-[#fff8e1] to-white px-4 py-3">
+          <div className="koko-row bg-gradient-to-r from-[#fff8e1] to-white px-4 py-3">
             <div className="flex items-center justify-between gap-3">
               <span className="flex items-center gap-2 text-sm font-bold text-[#101114]">
                 KOKO
@@ -82,7 +82,7 @@ export function PaymentPriceTable({ product }: { product: PaymentPricing }) {
               </span>
               <span className="font-semibold text-[#101114]">{formatLkr(koko.total)}</span>
             </div>
-            <div className="mt-2 flex items-baseline justify-between rounded-xl border border-[#F5C542]/40 bg-white px-3 py-2">
+            <div className="mt-2 flex items-baseline justify-between koko-box rounded-xl border border-[#F5C542]/40 bg-white px-3 py-2">
               <span className="text-xs font-semibold text-gray-500">Pay in 3 monthly instalments</span>
               <span className="font-heading text-base font-extrabold text-[#D71920]">3 × {formatLkr(koko.monthly)}</span>
             </div>

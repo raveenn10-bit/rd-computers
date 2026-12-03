@@ -64,7 +64,7 @@ export function PaymentLogos() {
 /** Compact strip for product pages: "Pay with" + small badges. */
 export function PaymentBadgesInline({ className = '' }: { className?: string }) {
   return (
-    <div className={`rounded-xl border border-gray-200 bg-gray-50/70 p-3 ${className}`}>
+    <div className={`pay-strip rounded-xl border border-gray-200 bg-gray-50/70 p-3 ${className}`}>
       <p className="text-xs font-semibold text-gray-600 mb-2">Pay with</p>
       <ul className="grid grid-cols-3 gap-1.5 sm:flex sm:flex-wrap sm:items-center" aria-label="Accepted payment methods">
         {ENABLED_BADGES.map((b) => (
