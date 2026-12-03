@@ -227,6 +227,31 @@ export function ProductsSection({ ctx }: { ctx: AdminCtx }) {
               </div>
               <button type="button" onClick={() => set({ specs: [...f.specs, { key: '', value: '' }] })} className="h-9 rounded-lg border border-[#D71920] bg-white px-3 text-sm font-bold text-[#D71920] hover:bg-red-50">+ Add specification</button>
             </div>
+            <details className="mt-4 rounded-xl border border-dashed border-[#D71920]/50 bg-white p-3">
+              <summary className="cursor-pointer text-sm font-bold text-[#D71920]">📋 Paste all specifications at once</summary>
+              <p className="mt-2 text-xs text-gray-500">Copy the spec table from any website and paste it here. One spec per line — "Processor: Intel Core i5", "Processor - Intel Core i5" or a copied table row all work.</p>
+              <textarea id="spec-paste" className={`${textareaCls} mt-2 min-h-[140px]`} placeholder={'Processor\tIntel Core i5-1335U\nRAM: 8GB DDR4\nStorage - 512GB NVMe SSD'} />
+              <div className="mt-2 flex gap-2">
+                <button type="button" className="h-9 rounded-lg bg-[#D71920] px-4 text-sm font-bold text-white"
+                  onClick={() => {
+                    const el = document.getElementById('spec-paste') as HTMLTextAreaElement | null;
+                    const lines = (el?.value ?? '').split(/\r?\n/).map((l) => l.trim()).filter(Boolean);
+                    const rows: { key: string; value: string }[] = [];
+                    for (let i = 0; i < lines.length; i++) {
+                      const m = lines[i].match(/^(.{1,60}?)\s*(?:\t+|:\s*|\s[-–—]\s|\s{2,})(.+)$/);
+                      if (m) rows.push({ key: m[1].trim(), value: m[2].trim() });
+                      else if (lines[i + 1] && lines[i].length <= 40) { rows.push({ key: lines[i], value: lines[i + 1] }); i++; }
+                    }
+                    if (!rows.length) { ctx.notify('Could not read any specs. Put each spec on its own line.', 'error'); return; }
+                    const keep = f.specs.filter((r) => r.key.trim() || r.value.trim());
+                    const byKey = new Map(keep.map((r) => [r.key.toLowerCase(), r]));
+                    for (const r of rows) byKey.set(r.key.toLowerCase(), r);
+                    set({ specs: [...byKey.values()] });
+                    if (el) el.value = '';
+                    ctx.notify(`Added ${rows.length} specifications`);
+                  }}>Add these specs</button>
+              </div>
+            </details>
             <div className="mt-4 space-y-3">
               {f.specs.length === 0 && (
                 <button type="button" onClick={() => set({ specs: [{ key: '', value: '' }] })} className="w-full rounded-xl border-2 border-dashed border-gray-300 bg-white px-4 py-5 text-sm font-semibold text-gray-500 hover:border-[#D71920] hover:text-[#D71920]">Add the first technical specification</button>
