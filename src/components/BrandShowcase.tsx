@@ -31,14 +31,14 @@ export function BrandShowcase() {
   return (
     <section className="bg-white py-14 sm:py-20 border-y border-gray-100" aria-labelledby="brands-title">
       <div className="max-w-7xl mx-auto px-4">
-        <h2 id="brands-title" className="text-center font-heading font-light uppercase text-[#1d2a24] text-2xl sm:text-4xl tracking-[0.35em] sm:tracking-[0.45em] pl-[0.35em]">
+        <h2 id="brands-title" className="text-center font-heading font-light uppercase text-[#1d2a24] brand-heading text-2xl sm:text-4xl tracking-[0.35em] sm:tracking-[0.45em] pl-[0.35em]">
           Our Brands
         </h2>
         <p className="mt-3 text-center text-xs sm:text-sm text-gray-500 tracking-wide">Genuine products from the names you trust</p>
       </div>
       <div className="brand-marquee group relative mt-10 sm:mt-14 overflow-hidden">
-        <div className="pointer-events-none absolute inset-y-0 left-0 w-12 sm:w-32 z-10 bg-gradient-to-r from-white to-transparent" />
-        <div className="pointer-events-none absolute inset-y-0 right-0 w-12 sm:w-32 z-10 bg-gradient-to-l from-white to-transparent" />
+        <div className="pointer-events-none absolute inset-y-0 left-0 w-12 sm:w-32 z-10 bg-gradient-to-r from-white to-transparent brand-fade" />
+        <div className="pointer-events-none absolute inset-y-0 right-0 w-12 sm:w-32 z-10 bg-gradient-to-l from-white to-transparent brand-fade" />
         <div className="brand-marquee-inner flex w-max">
           {row(0)}
           {row(1)}

@@ -194,7 +194,7 @@ export function Header() {
         </div>
       </nav>
 
-      <nav className="hidden lg:block bg-[#F4F5F7]/80 border-t border-gray-200/80 relative">
+      <nav className="main-navbar hidden lg:block bg-[#F4F5F7]/80 border-t border-gray-200/80 relative">
         <div className="max-w-7xl mx-auto px-4 flex items-center justify-between h-11 text-sm font-medium">
           <div className="flex items-center gap-6">
             <MegaMenu />

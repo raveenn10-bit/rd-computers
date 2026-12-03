@@ -414,3 +414,12 @@ html.dark img { filter: none; }
 html.dark .spec-chip { background: var(--d-soft) !important; border: 1px solid var(--d-line); }
 html.dark .bg-\[\#101114\]:not(.spec-chip) { background-color: #05060A !important; }
 html.dark .xmas-offers { background: var(--d-bg) !important; }
+html.dark .main-navbar { background: var(--d-surface) !important; border-color: var(--d-line) !important; }
+html.dark .main-navbar a:not(.bg-\[\#D71920\]), html.dark .main-navbar button:not(.bg-\[\#D71920\]) { color: var(--d-text); }
+html.dark .main-navbar .bg-white, html.dark .main-navbar .bg-white a { color: var(--d-text); }
+html.dark header.bg-white\/95 { background-color: color-mix(in srgb, var(--d-bg) 95%, transparent) !important; }
+html.dark .brand-heading { color: var(--d-text) !important; }
+html.dark .brand-fade.from-white { --tw-gradient-from: var(--d-surface) var(--tw-gradient-from-position) !important; --tw-gradient-to: transparent var(--tw-gradient-to-position) !important; --tw-gradient-stops: var(--tw-gradient-from), var(--tw-gradient-to) !important; }
+html.dark .brand-mono { filter: invert(1) brightness(1.6) !important; opacity: .85; }
+html.dark header img[alt*="RD"], html.dark footer img[alt*="RD"] { filter: drop-shadow(0 0 0 transparent); }
+html.dark header a[href="/"] img { filter: brightness(1.15) contrast(1.05); }
