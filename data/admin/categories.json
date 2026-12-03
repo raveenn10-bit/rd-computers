@@ -14,6 +14,16 @@
       "slug": "brand-new-monitors",
       "name": "Brand New Monitors",
       "parent": "monitors-displays"
+    },
+    {
+      "slug": "assembled-pcs",
+      "name": "Assembled PCs",
+      "parent": "desktops"
+    },
+    {
+      "slug": "branded-pcs",
+      "name": "Branded PCs",
+      "parent": "desktops"
     }
   ]
 }

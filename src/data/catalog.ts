@@ -232,6 +232,8 @@ const CATEGORY_META: Record<string, Meta> = {
   'brand-new-laptops': { image: IMG.laptop, description: 'Brand new ASUS, Dell & HP laptops', icon: 'Laptop' },
   'gaming-laptops': { image: IMG.gaming, description: 'Gaming laptops', icon: 'Gamepad2' },
   'used-laptops': { image: IMG.laptop, description: 'Used laptops', icon: 'Laptop' },
+  'assembled-pcs': { image: '/images/hero-pc-builder.webp', description: 'Custom assembled desktop PCs', icon: 'Cpu' },
+  'branded-pcs': { image: '/images/promo-office-pcs.webp', description: 'Branded desktop PCs (Dell, HP, Lenovo)', icon: 'Monitor' },
   desktops: { image: IMG.desktop, description: 'Pre-built desktop computers', icon: 'Computer' },
   'accessories-cables': { image: IMG.periph, description: 'Accessories, cables & adapters', icon: 'Cable', navLabel: 'Accessories' },
   'computer-components': { image: IMG.board, description: 'CPUs, GPUs, RAM, storage and more', icon: 'Cpu', navLabel: 'Components' },
