@@ -395,3 +395,22 @@ html.lenis, html.lenis body { height: auto; }
 @media (prefers-reduced-motion: reduce) {
   .tree-twinkle, .tree-star-glow, .xmas-bells, .xmas-bell-l, .xmas-bell-r { animation: none; }
 }
+
+/* ===== Dark mode (system auto + manual switch). Palettes chosen in admin ===== */
+html { --d-bg:#0B0D12; --d-surface:#161A22; --d-soft:#1D222C; --d-line:#2A303C; --d-text:#ECEEF2; --d-muted:#9AA3B2; }
+html[data-palette="graphite"] { --d-bg:#121212; --d-surface:#1E1E1E; --d-soft:#262626; --d-line:#333333; --d-text:#EDEDED; --d-muted:#A3A3A3; }
+html[data-palette="navy"] { --d-bg:#0A1220; --d-surface:#13203A; --d-soft:#1A2A48; --d-line:#26375A; --d-text:#E8EEF8; --d-muted:#93A3BE; }
+html[data-palette="wine"] { --d-bg:#140A0C; --d-surface:#24121A; --d-soft:#2E1821; --d-line:#3E2430; --d-text:#F3E9EC; --d-muted:#B49AA3; }
+html.dark { color-scheme: dark; }
+html.dark body { background: var(--d-bg) !important; color: var(--d-text) !important; }
+html.dark .bg-white, html.dark .bg-gray-50, html.dark .bg-white\/90, html.dark .bg-white\/95 { background-color: var(--d-surface) !important; }
+html.dark .bg-\[\#F4F5F7\], html.dark .bg-gray-100, html.dark .bg-gray-200 { background-color: var(--d-soft) !important; }
+html.dark .text-\[\#101114\], html.dark .text-gray-900, html.dark .text-gray-800 { color: var(--d-text) !important; }
+html.dark .text-gray-700, html.dark .text-gray-600, html.dark .text-gray-500 { color: var(--d-muted) !important; }
+html.dark .border-gray-100, html.dark .border-gray-200, html.dark .border-gray-300 { border-color: var(--d-line) !important; }
+html.dark .text-\[\#D71920\] { color: #FF4D55 !important; }
+html.dark input, html.dark select, html.dark textarea { background-color: var(--d-soft); color: var(--d-text); border-color: var(--d-line); }
+html.dark img { filter: none; }
+html.dark .spec-chip { background: var(--d-soft) !important; border: 1px solid var(--d-line); }
+html.dark .bg-\[\#101114\]:not(.spec-chip) { background-color: #05060A !important; }
+html.dark .xmas-offers { background: var(--d-bg) !important; }

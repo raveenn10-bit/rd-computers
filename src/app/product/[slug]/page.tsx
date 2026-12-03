@@ -111,7 +111,7 @@ export default async function ProductDetailPage({ params }: { params: Promise<{ 
 
           <div className="mt-4 flex flex-wrap gap-2">
             {product.highlights.map((h) => (
-              <span key={h} className="px-3 py-1 rounded-full bg-[#F4F5F7] text-xs font-semibold text-[#101114]">
+              <span key={h} className="spec-chip px-3.5 py-2 rounded-lg bg-[#101114] text-white text-xs sm:text-sm font-semibold shadow-sm">
                 {h}
               </span>
             ))}

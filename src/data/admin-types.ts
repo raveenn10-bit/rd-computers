@@ -76,6 +76,7 @@ export interface SiteFile {
     cardPaymentUrl: string;
     kokoPaymentUrl: string;
   }>;
+  darkPalette?: string;
   christmas: Partial<Record<'snow' | 'lights' | 'trees' | 'bells' | 'gifts' | 'bokeh', boolean>>;
 }
 

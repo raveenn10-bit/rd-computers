@@ -10,6 +10,7 @@ import { useLiveProducts } from '@/components/LiveCatalogProvider';
 import { MegaMenu } from '@/components/nav/MegaMenu';
 import { MainNav, MobileMainNav } from '@/components/nav/MainNav';
 import { MobileCategoryNav } from '@/components/nav/MobileCategoryNav';
+import { ThemeSwitch } from '@/components/ThemeSwitch';
 import { SnowSwitch } from '@/components/christmas/SnowSwitch';
 import { FestiveLogo } from '@/components/christmas/FestiveLogo';
 import { CategoryIcon } from '@/components/CategoryIcon';
@@ -235,6 +236,7 @@ export function Header() {
                 <MobileCategoryNav onNavigate={() => setMobileMenuOpen(false)} />
                 <div className="pt-3"><LanguageSwitcher compact /></div>
                 <SnowSwitch />
+                <ThemeSwitch />
               </div>
             </div>
             <div className="pt-4 border-t border-gray-200 text-xs text-gray-500">
