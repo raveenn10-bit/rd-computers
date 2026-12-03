@@ -88,5 +88,152 @@
       "hidden": false
     }
   },
-  "added": []
+  "added": [
+    {
+      "slug": "used-monitor-19-square",
+      "name": "Used 19\" Square Monitor",
+      "price": 7500,
+      "category": "used-monitors",
+      "brand": "",
+      "images": [
+        "/images/products/monitors/01-monitor-19-square.webp"
+      ],
+      "keySpecs": [
+        "19\" square screen",
+        "Used"
+      ],
+      "createdAt": "2026-12-03T11:10:00Z"
+    },
+    {
+      "slug": "used-monitor-20-wide",
+      "name": "Used 20\" Wide Monitor",
+      "price": 8500,
+      "category": "used-monitors",
+      "brand": "",
+      "images": [
+        "/images/products/monitors/02-monitor-20-wide.webp"
+      ],
+      "keySpecs": [
+        "20\" widescreen",
+        "Used"
+      ],
+      "createdAt": "2026-12-03T11:10:00Z"
+    },
+    {
+      "slug": "used-monitor-22-led-vga",
+      "name": "Used 22\" LED VGA Monitor",
+      "price": 10000,
+      "category": "used-monitors",
+      "brand": "",
+      "images": [
+        "/images/products/monitors/03-monitor-22-led-vga.webp"
+      ],
+      "keySpecs": [
+        "22\" LED",
+        "VGA input",
+        "Used"
+      ],
+      "createdAt": "2026-12-03T11:10:00Z"
+    },
+    {
+      "slug": "used-monitor-22-led-hdmi",
+      "name": "Used 22\" LED HDMI Monitor",
+      "price": 10500,
+      "category": "used-monitors",
+      "brand": "",
+      "images": [
+        "/images/products/monitors/04-monitor-22-led-hdmi.webp"
+      ],
+      "keySpecs": [
+        "22\" LED",
+        "HDMI input",
+        "Used"
+      ],
+      "createdAt": "2026-12-03T11:10:00Z"
+    },
+    {
+      "slug": "used-monitor-24-led-hdmi",
+      "name": "Used 24\" LED HDMI Monitor",
+      "price": 14500,
+      "category": "used-monitors",
+      "brand": "",
+      "images": [
+        "/images/products/monitors/05-monitor-24-led-hdmi.webp"
+      ],
+      "keySpecs": [
+        "24\" LED",
+        "HDMI input",
+        "Used"
+      ],
+      "createdAt": "2026-12-03T11:10:00Z"
+    },
+    {
+      "slug": "used-monitor-24-ips-frameless",
+      "name": "Used 24\" IPS FHD Frameless Monitor",
+      "price": 19500,
+      "category": "used-monitors",
+      "brand": "",
+      "images": [
+        "/images/products/monitors/06-monitor-24-ips-frameless.webp"
+      ],
+      "keySpecs": [
+        "24\" IPS",
+        "Full HD",
+        "Frameless",
+        "Used"
+      ],
+      "createdAt": "2026-12-03T11:10:00Z"
+    },
+    {
+      "slug": "used-monitor-22-ips-frameless",
+      "name": "Used 22\" IPS FHD Frameless Monitor",
+      "price": 16500,
+      "category": "used-monitors",
+      "brand": "",
+      "images": [
+        "/images/products/monitors/07-monitor-22-ips-frameless.webp"
+      ],
+      "keySpecs": [
+        "22\" IPS",
+        "Full HD",
+        "Frameless",
+        "Used"
+      ],
+      "createdAt": "2026-12-03T11:10:00Z"
+    },
+    {
+      "slug": "used-monitor-27-ips-frameless",
+      "name": "Used 27\" IPS FHD Frameless Monitor",
+      "price": 29000,
+      "category": "used-monitors",
+      "brand": "",
+      "images": [
+        "/images/products/monitors/08-monitor-27-ips-frameless.webp"
+      ],
+      "keySpecs": [
+        "27\" IPS",
+        "Full HD",
+        "Frameless",
+        "Used"
+      ],
+      "createdAt": "2026-12-03T11:10:00Z"
+    },
+    {
+      "slug": "used-monitor-29-ips-ultrawide",
+      "name": "Used 29\" IPS FHD Ultra Wide Monitor",
+      "price": 34000,
+      "category": "used-monitors",
+      "brand": "",
+      "images": [
+        "/images/products/monitors/09-monitor-29-ips-ultrawide.webp"
+      ],
+      "keySpecs": [
+        "29\" IPS",
+        "Full HD",
+        "Ultra wide",
+        "Used"
+      ],
+      "createdAt": "2026-12-03T11:10:00Z"
+    }
+  ]
 }
