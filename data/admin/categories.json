@@ -12,7 +12,8 @@
     "mouse-mats": "Mouse Mat",
     "laptop-cooling-pads": "Cooling Pad",
     "webcams": "Web Cam",
-    "external-hard-drives": "External Hard Disk"
+    "external-hard-drives": "External Hard Disk",
+    "computer-components": "Components"
   },
   "added": [
     {
@@ -68,6 +69,12 @@
   ],
   "moved": {
     "gaming-chairs": "gaming-gear",
-    "gaming-controllers": "gaming-gear"
+    "gaming-controllers": "gaming-gear",
+    "computer-components": "pos-items",
+    "accessories-cables": "pos-items",
+    "peripherals": "pos-items",
+    "gaming-gear": "pos-items",
+    "network-accessories": "pos-items",
+    "cctv": "pos-items"
   }
 }
