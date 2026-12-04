@@ -352,6 +352,541 @@
         "Brand New"
       ],
       "createdAt": "2026-12-03T11:20:00Z"
+    },
+    {
+      "slug": "sample-asus-tuf-gaming-f15-core-i5-rtx-3050-laptop",
+      "name": "ASUS TUF Gaming F15 Core i5 RTX 3050 Laptop",
+      "price": 289000,
+      "category": "gaming-laptops",
+      "brand": "ASUS",
+      "images": [
+        "/images/products/samples/gaming-laptops.webp"
+      ],
+      "keySpecs": [
+        "Core i5",
+        "RTX 3050",
+        "16GB RAM",
+        "512GB SSD"
+      ],
+      "createdAt": "2026-12-04T07:40:00Z"
+    },
+    {
+      "slug": "sample-hp-85a-compatible-toner-cartridge",
+      "name": "HP 85A Compatible Toner Cartridge",
+      "price": 3500,
+      "category": "toners",
+      "brand": "HP",
+      "images": [
+        "/images/products/samples/toners.webp"
+      ],
+      "keySpecs": [
+        "CE285A",
+        "Black",
+        "1,600 pages"
+      ],
+      "createdAt": "2026-12-04T07:40:00Z"
+    },
+    {
+      "slug": "sample-canon-pg-47-black-ink-cartridge",
+      "name": "Canon PG-47 Black Ink Cartridge",
+      "price": 3200,
+      "category": "cartridges",
+      "brand": "Canon",
+      "images": [
+        "/images/products/samples/cartridges.webp"
+      ],
+      "keySpecs": [
+        "PG-47",
+        "Black"
+      ],
+      "createdAt": "2026-12-04T07:40:00Z"
+    },
+    {
+      "slug": "sample-epson-003-ink-bottle-black",
+      "name": "Epson 003 Ink Bottle (Black)",
+      "price": 2100,
+      "category": "ink-bottles",
+      "brand": "Epson",
+      "images": [
+        "/images/products/samples/ink-bottles.webp"
+      ],
+      "keySpecs": [
+        "003",
+        "65ml",
+        "Black"
+      ],
+      "createdAt": "2026-12-04T07:40:00Z"
+    },
+    {
+      "slug": "sample-intel-core-i5-12400f-processor",
+      "name": "Intel Core i5-12400F Processor",
+      "price": 42500,
+      "category": "processors",
+      "brand": "Intel",
+      "images": [
+        "/images/products/samples/processors.webp"
+      ],
+      "keySpecs": [
+        "6 Cores",
+        "12 Threads",
+        "LGA1700"
+      ],
+      "createdAt": "2026-12-04T07:40:00Z"
+    },
+    {
+      "slug": "sample-seagate-barracuda-1tb-desktop-hdd",
+      "name": "Seagate BarraCuda 1TB Desktop HDD",
+      "price": 14500,
+      "category": "hard-disk-drives",
+      "brand": "Seagate",
+      "images": [
+        "/images/products/samples/hard-disk-drives.webp"
+      ],
+      "keySpecs": [
+        "1TB",
+        "7200RPM",
+        "SATA"
+      ],
+      "createdAt": "2026-12-04T07:40:00Z"
+    },
+    {
+      "slug": "sample-deepcool-ag400-cpu-air-cooler",
+      "name": "DeepCool AG400 CPU Air Cooler",
+      "price": 7500,
+      "category": "cpu-coolers",
+      "brand": "DeepCool",
+      "images": [
+        "/images/products/samples/cpu-coolers.webp"
+      ],
+      "keySpecs": [
+        "120mm fan",
+        "Intel / AMD"
+      ],
+      "createdAt": "2026-12-04T07:40:00Z"
+    },
+    {
+      "slug": "sample-kingston-nv2-512gb-nvme-ssd",
+      "name": "Kingston NV2 512GB NVMe SSD",
+      "price": 11500,
+      "category": "solid-state-drives",
+      "brand": "Kingston",
+      "images": [
+        "/images/products/samples/solid-state-drives.webp"
+      ],
+      "keySpecs": [
+        "512GB",
+        "NVMe Gen4"
+      ],
+      "createdAt": "2026-12-04T07:40:00Z"
+    },
+    {
+      "slug": "sample-msi-pro-h610m-e-ddr4-motherboard",
+      "name": "MSI PRO H610M-E DDR4 Motherboard",
+      "price": 24500,
+      "category": "motherboards",
+      "brand": "MSI",
+      "images": [
+        "/images/products/samples/motherboards.webp"
+      ],
+      "keySpecs": [
+        "LGA1700",
+        "DDR4",
+        "Micro-ATX"
+      ],
+      "createdAt": "2026-12-04T07:40:00Z"
+    },
+    {
+      "slug": "sample-antec-atom-v550-550w-power-supply",
+      "name": "Antec ATOM V550 550W Power Supply",
+      "price": 11500,
+      "category": "power-supplies",
+      "brand": "Antec",
+      "images": [
+        "/images/products/samples/power-supplies.webp"
+      ],
+      "keySpecs": [
+        "550W",
+        "80mm fan"
+      ],
+      "createdAt": "2026-12-04T07:40:00Z"
+    },
+    {
+      "slug": "sample-kingston-fury-8gb-ddr4-3200mhz-ram",
+      "name": "Kingston Fury 8GB DDR4 3200MHz RAM",
+      "price": 7500,
+      "category": "memory-ram",
+      "brand": "Kingston",
+      "images": [
+        "/images/products/samples/memory-ram.webp"
+      ],
+      "keySpecs": [
+        "8GB",
+        "DDR4",
+        "3200MHz"
+      ],
+      "createdAt": "2026-12-04T07:40:00Z"
+    },
+    {
+      "slug": "sample-asus-24x-dvd-writer-internal",
+      "name": "ASUS 24x DVD Writer (Internal)",
+      "price": 5500,
+      "category": "optical-disk-drives",
+      "brand": "ASUS",
+      "images": [
+        "/images/products/samples/optical-disk-drives.webp"
+      ],
+      "keySpecs": [
+        "DVD-RW",
+        "SATA"
+      ],
+      "createdAt": "2026-12-04T07:40:00Z"
+    },
+    {
+      "slug": "sample-gaming-chair-with-lumbar-support",
+      "name": "Gaming Chair with Lumbar Support",
+      "price": 39500,
+      "category": "gaming-chairs",
+      "brand": "Generic",
+      "images": [
+        "/images/products/samples/gaming-chairs.webp"
+      ],
+      "keySpecs": [
+        "Reclining",
+        "Lumbar pillow"
+      ],
+      "createdAt": "2026-12-04T07:40:00Z"
+    },
+    {
+      "slug": "sample-gaming-mouse-mat-large",
+      "name": "Gaming Mouse Mat (Large)",
+      "price": 1500,
+      "category": "mouse-mats",
+      "brand": "Generic",
+      "images": [
+        "/images/products/samples/mouse-mats.webp"
+      ],
+      "keySpecs": [
+        "800 x 300mm",
+        "Anti-slip"
+      ],
+      "createdAt": "2026-12-04T07:40:00Z"
+    },
+    {
+      "slug": "sample-4-port-usb-3-0-hub",
+      "name": "4-Port USB 3.0 Hub",
+      "price": 2500,
+      "category": "usb-rgb-hubs",
+      "brand": "Generic",
+      "images": [
+        "/images/products/samples/usb-rgb-hubs.webp"
+      ],
+      "keySpecs": [
+        "4 ports",
+        "USB 3.0"
+      ],
+      "createdAt": "2026-12-04T07:40:00Z"
+    },
+    {
+      "slug": "sample-rgb-led-strip-5m-with-remote",
+      "name": "RGB LED Strip 5m with Remote",
+      "price": 2900,
+      "category": "led-strips",
+      "brand": "Generic",
+      "images": [
+        "/images/products/samples/led-strips.webp"
+      ],
+      "keySpecs": [
+        "5m",
+        "RGB",
+        "Remote"
+      ],
+      "createdAt": "2026-12-04T07:40:00Z"
+    },
+    {
+      "slug": "sample-arctic-mx-4-thermal-paste-4g",
+      "name": "Arctic MX-4 Thermal Paste 4g",
+      "price": 2500,
+      "category": "thermal-paste",
+      "brand": "Arctic",
+      "images": [
+        "/images/products/samples/thermal-paste.webp"
+      ],
+      "keySpecs": [
+        "4g"
+      ],
+      "createdAt": "2026-12-04T07:40:00Z"
+    },
+    {
+      "slug": "sample-120mm-argb-case-fan",
+      "name": "120mm ARGB Case Fan",
+      "price": 1800,
+      "category": "cooling-fans",
+      "brand": "Generic",
+      "images": [
+        "/images/products/samples/cooling-fans.webp"
+      ],
+      "keySpecs": [
+        "120mm",
+        "ARGB"
+      ],
+      "createdAt": "2026-12-04T07:40:00Z"
+    },
+    {
+      "slug": "sample-1080p-hdmi-video-capture-card",
+      "name": "1080p HDMI Video Capture Card",
+      "price": 4500,
+      "category": "streaming-devices",
+      "brand": "Generic",
+      "images": [
+        "/images/products/samples/streaming-devices.webp"
+      ],
+      "keySpecs": [
+        "1080p",
+        "USB"
+      ],
+      "createdAt": "2026-12-04T07:40:00Z"
+    },
+    {
+      "slug": "sample-laptop-cooling-pad-5-fans",
+      "name": "Laptop Cooling Pad (5 Fans)",
+      "price": 3900,
+      "category": "laptop-cooling-pads",
+      "brand": "Generic",
+      "images": [
+        "/images/products/samples/laptop-cooling-pads.webp"
+      ],
+      "keySpecs": [
+        "5 fans",
+        "Up to 17\""
+      ],
+      "createdAt": "2026-12-04T07:40:00Z"
+    },
+    {
+      "slug": "sample-laptop-gaming-backpack-15-6",
+      "name": "Laptop Gaming Backpack 15.6\"",
+      "price": 6500,
+      "category": "gaming-backpacks",
+      "brand": "Generic",
+      "images": [
+        "/images/products/samples/gaming-backpacks.webp"
+      ],
+      "keySpecs": [
+        "15.6\"",
+        "Water resistant"
+      ],
+      "createdAt": "2026-12-04T07:40:00Z"
+    },
+    {
+      "slug": "sample-gaming-headset-with-microphone",
+      "name": "Gaming Headset with Microphone",
+      "price": 5500,
+      "category": "headsets",
+      "brand": "Generic",
+      "images": [
+        "/images/products/samples/headsets.webp"
+      ],
+      "keySpecs": [
+        "3.5mm / USB",
+        "Mic"
+      ],
+      "createdAt": "2026-12-04T07:40:00Z"
+    },
+    {
+      "slug": "sample-rgb-headset-stand",
+      "name": "RGB Headset Stand",
+      "price": 3500,
+      "category": "headset-stands",
+      "brand": "Generic",
+      "images": [
+        "/images/products/samples/headset-stands.webp"
+      ],
+      "keySpecs": [
+        "RGB",
+        "USB"
+      ],
+      "createdAt": "2026-12-04T07:40:00Z"
+    },
+    {
+      "slug": "sample-wireless-gaming-controller-pc",
+      "name": "Wireless Gaming Controller (PC)",
+      "price": 6500,
+      "category": "gaming-controllers",
+      "brand": "Generic",
+      "images": [
+        "/images/products/samples/gaming-controllers.webp"
+      ],
+      "keySpecs": [
+        "Wireless",
+        "PC / Android"
+      ],
+      "createdAt": "2026-12-04T07:40:00Z"
+    },
+    {
+      "slug": "sample-seagate-1tb-portable-external-hard-disk",
+      "name": "Seagate 1TB Portable External Hard Disk",
+      "price": 19500,
+      "category": "external-hard-drives",
+      "brand": "Seagate",
+      "images": [
+        "/images/products/samples/external-hard-drives.webp"
+      ],
+      "keySpecs": [
+        "1TB",
+        "USB 3.0"
+      ],
+      "createdAt": "2026-12-04T07:40:00Z"
+    },
+    {
+      "slug": "sample-logitech-c270-hd-web-cam",
+      "name": "Logitech C270 HD Web Cam",
+      "price": 8500,
+      "category": "webcams",
+      "brand": "Logitech",
+      "images": [
+        "/images/products/samples/webcams.webp"
+      ],
+      "keySpecs": [
+        "720p",
+        "Mic"
+      ],
+      "createdAt": "2026-12-04T07:40:00Z"
+    },
+    {
+      "slug": "sample-usb-condenser-microphone",
+      "name": "USB Condenser Microphone",
+      "price": 7500,
+      "category": "microphones",
+      "brand": "Generic",
+      "images": [
+        "/images/products/samples/microphones.webp"
+      ],
+      "keySpecs": [
+        "USB",
+        "Cardioid"
+      ],
+      "createdAt": "2026-12-04T07:40:00Z"
+    },
+    {
+      "slug": "sample-core-i5-12th-gen-assembled-desktop-pc",
+      "name": "Core i5 12th Gen Assembled Desktop PC",
+      "price": 145000,
+      "category": "assembled-pcs",
+      "brand": "RD Computers",
+      "images": [
+        "/images/products/samples/assembled-pcs.webp"
+      ],
+      "keySpecs": [
+        "Core i5-12400",
+        "16GB RAM",
+        "512GB SSD"
+      ],
+      "createdAt": "2026-12-04T07:40:00Z"
+    },
+    {
+      "slug": "sample-dell-optiplex-core-i5-desktop-pc",
+      "name": "Dell OptiPlex Core i5 Desktop PC",
+      "price": 165000,
+      "category": "branded-pcs",
+      "brand": "Dell",
+      "images": [
+        "/images/products/samples/branded-pcs.webp"
+      ],
+      "keySpecs": [
+        "Core i5",
+        "8GB RAM",
+        "512GB SSD"
+      ],
+      "createdAt": "2026-12-04T07:40:00Z"
+    },
+    {
+      "slug": "sample-usb-barcode-scanner",
+      "name": "USB Barcode Scanner",
+      "price": 8500,
+      "category": "pos-items",
+      "brand": "Generic",
+      "images": [
+        "/images/products/samples/pos-items.webp"
+      ],
+      "keySpecs": [
+        "1D / 2D",
+        "USB"
+      ],
+      "createdAt": "2026-12-04T07:40:00Z"
+    },
+    {
+      "slug": "sample-gaming-steering-wheel-with-pedals",
+      "name": "Gaming Steering Wheel with Pedals",
+      "price": 24500,
+      "category": "gaming-steering-wheels",
+      "brand": "Generic",
+      "images": [
+        "/images/products/samples/gaming-steering-wheels.webp"
+      ],
+      "keySpecs": [
+        "Pedals",
+        "PC / PS"
+      ],
+      "createdAt": "2026-12-04T07:40:00Z"
+    },
+    {
+      "slug": "sample-tp-link-8-port-gigabit-switch",
+      "name": "TP-Link 8-Port Gigabit Switch",
+      "price": 6900,
+      "category": "network-switches",
+      "brand": "TP-Link",
+      "images": [
+        "/images/products/samples/network-switches.webp"
+      ],
+      "keySpecs": [
+        "8 ports",
+        "Gigabit"
+      ],
+      "createdAt": "2026-12-04T07:40:00Z"
+    },
+    {
+      "slug": "sample-tp-link-usb-wi-fi-adapter",
+      "name": "TP-Link USB Wi-Fi Adapter",
+      "price": 3500,
+      "category": "network-adapters",
+      "brand": "TP-Link",
+      "images": [
+        "/images/products/samples/network-adapters.webp"
+      ],
+      "keySpecs": [
+        "USB",
+        "Dual band"
+      ],
+      "createdAt": "2026-12-04T07:40:00Z"
+    },
+    {
+      "slug": "sample-hikvision-2mp-dome-cctv-camera",
+      "name": "Hikvision 2MP Dome CCTV Camera",
+      "price": 6500,
+      "category": "cctv-cameras",
+      "brand": "Hikvision",
+      "images": [
+        "/images/products/samples/cctv-cameras.webp"
+      ],
+      "keySpecs": [
+        "2MP",
+        "Night vision"
+      ],
+      "createdAt": "2026-12-04T07:40:00Z"
+    },
+    {
+      "slug": "sample-cctv-power-supply-12v-10a",
+      "name": "CCTV Power Supply 12V 10A",
+      "price": 3500,
+      "category": "cctv-accessories",
+      "brand": "Generic",
+      "images": [
+        "/images/products/samples/cctv-accessories.webp"
+      ],
+      "keySpecs": [
+        "12V",
+        "10A"
+      ],
+      "createdAt": "2026-12-04T07:40:00Z"
     }
   ]
 }
