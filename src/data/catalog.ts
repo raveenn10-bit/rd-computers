@@ -11,12 +11,14 @@ const ADMIN_PRODUCTS = productsAdminFile as unknown as ProductsFile;
 const ADMIN_CATEGORIES = categoriesAdminFile as unknown as CategoriesFile;
 
 /** Catalogue categories + ones created in the admin panel. */
-const categoriesData = [
+const categoriesDataRaw = [
   ...categoriesBase,
   ...(ADMIN_CATEGORIES.added ?? [])
     .filter((a) => a.slug && a.name && !categoriesBase.some((c) => c.slug === a.slug))
     .map((a) => ({ slug: a.slug, name: a.name, parent: a.parent || null, aliases: [] as string[], alsoIn: [] as string[] })),
 ] as Array<{ slug: string; name: string; parent: string | null; aliases: string[]; alsoIn: string[] }>;
+const MOVED = ((ADMIN_CATEGORIES as unknown as { moved?: Record<string, string> }).moved) ?? {};
+const categoriesData = categoriesDataRaw.map((c) => (MOVED[c.slug] ? { ...c, parent: MOVED[c.slug] } : c));
 
 export type StockStatus = 'In Stock' | 'Pre-Order' | 'Out of Stock' | 'Ask for Availability';
 
@@ -232,6 +234,12 @@ const CATEGORY_META: Record<string, Meta> = {
   'brand-new-laptops': { image: IMG.laptop, description: 'Brand new ASUS, Dell & HP laptops', icon: 'Laptop' },
   'gaming-laptops': { image: IMG.gaming, description: 'Gaming laptops', icon: 'Gamepad2' },
   'used-laptops': { image: IMG.laptop, description: 'Used laptops', icon: 'Laptop' },
+  'pos-items': { image: IMG.printer, description: 'POS systems, barcode scanners, receipt printers and cash drawers', icon: 'Printer' },
+  'gaming-steering-wheels': { image: IMG.periph, description: 'Gaming steering wheels', icon: 'Gamepad2' },
+  'network-switches': { image: '/images/hero-cctv-networking.webp', description: 'Network switches', icon: 'Network' },
+  'network-adapters': { image: '/images/hero-cctv-networking.webp', description: 'Network adapters', icon: 'Network' },
+  'cctv-cameras': { image: '/images/hero-cctv-networking.webp', description: 'CCTV cameras', icon: 'Webcam' },
+  'cctv-accessories': { image: '/images/hero-cctv-networking.webp', description: 'CCTV accessories', icon: 'Webcam' },
   'assembled-pcs': { image: '/images/hero-pc-builder.webp', description: 'Custom assembled desktop PCs', icon: 'Cpu' },
   'branded-pcs': { image: '/images/promo-office-pcs.webp', description: 'Branded desktop PCs (Dell, HP, Lenovo)', icon: 'Monitor' },
   desktops: { image: IMG.desktop, description: 'Pre-built desktop computers', icon: 'Computer' },
@@ -277,7 +285,7 @@ const CATEGORY_META: Record<string, Meta> = {
   webcams: { image: IMG.periph, description: 'Webcams', icon: 'Webcam' },
   microphones: { image: IMG.periph, description: 'Microphones', icon: 'Mic' },
   ups: { image: '/images/products/ups/48-dcp-1200va-ups.webp', description: 'UPS power backup for PCs & offices', icon: 'BatteryCharging' },
-  cctv: { image: '/images/products/cctv/56-ezviz-h8c-pro-4g.webp', description: 'CCTV & security cameras', icon: 'Cctv' },
+  cctv: { image: '/images/products/cctv/56-ezviz-h8c-pro-4g.webp', description: 'CCTV & security cameras', icon: 'Webcam' },
 };
 
 /** Children of a category, including cross-listed ones (alsoIn). */

@@ -3,7 +3,16 @@
   "hidden": [],
   "renamed": {
     "monitors-displays": "Monitors",
-    "mice": "Mouse"
+    "mice": "Mouse",
+    "computer-casing": "Casing",
+    "cpu-coolers": "Coolers",
+    "accessories-cables": "Accessories",
+    "network-accessories": "Networking",
+    "cooling-fans": "Fans",
+    "mouse-mats": "Mouse Mat",
+    "laptop-cooling-pads": "Cooling Pad",
+    "webcams": "Web Cam",
+    "external-hard-drives": "External Hard Disk"
   },
   "added": [
     {
@@ -25,6 +34,40 @@
       "slug": "branded-pcs",
       "name": "Branded PCs",
       "parent": "desktops"
+    },
+    {
+      "slug": "pos-items",
+      "name": "POS Items",
+      "parent": null
+    },
+    {
+      "slug": "gaming-steering-wheels",
+      "name": "Gaming Steering Wheels",
+      "parent": "gaming-gear"
+    },
+    {
+      "slug": "network-switches",
+      "name": "Network Switches",
+      "parent": "network-accessories"
+    },
+    {
+      "slug": "network-adapters",
+      "name": "Network Adapters",
+      "parent": "network-accessories"
+    },
+    {
+      "slug": "cctv-cameras",
+      "name": "CCTV Cameras",
+      "parent": "cctv"
+    },
+    {
+      "slug": "cctv-accessories",
+      "name": "CCTV Accessories",
+      "parent": "cctv"
     }
-  ]
+  ],
+  "moved": {
+    "gaming-chairs": "gaming-gear",
+    "gaming-controllers": "gaming-gear"
+  }
 }
