@@ -83,10 +83,10 @@ export function Dashboard({ ctx }: { ctx: AdminCtx }) {
     return (
     <button type="button" onClick={() => view && ctx.go(view)} className="group text-left rounded-2xl bg-white border border-gray-200 p-3.5 sm:p-5 hover:border-[#D71920]/40 hover:shadow-[0_18px_40px_-28px_rgba(215,25,32,0.55)] transition">
       <span className="flex items-center justify-between gap-3">
-        <span className="text-sm font-semibold text-gray-600">{label}</span>
+        <span className="text-xs sm:text-sm font-semibold text-gray-600 leading-tight">{label}</span>
         <span className="w-9 h-9 rounded-xl bg-[#D71920]/8 text-[#D71920] grid place-items-center group-hover:bg-[#D71920] group-hover:text-white transition"><Icon className="w-4 h-4" /></span>
       </span>
-      <p className="mt-4 font-heading text-4xl font-bold tracking-tight text-[#101114]">{value}</p>
+      <p className="mt-2 sm:mt-4 font-heading text-2xl sm:text-4xl font-bold tracking-tight text-[#101114]">{value}</p>
       <p className="mt-2 text-xs text-gray-500">{note}</p>
     </button>
     );
@@ -111,7 +111,7 @@ export function Dashboard({ ctx }: { ctx: AdminCtx }) {
           <div><h2 className="font-heading text-xl font-bold">Today’s Performance</h2><p className="text-xs text-gray-500">Sri Lanka time · based on saved sales records</p></div>
           <button type="button" onClick={() => ctx.go('sales')} className="text-sm font-semibold text-[#D71920]">View records</button>
         </div>
-        <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
+        <div className="grid grid-cols-2 gap-3 sm:gap-4 xl:grid-cols-4">
           {([
             ['Today Sales', money(todaySales.revenue), `${todaySales.orders} orders`, CircleDollarSign, 'bg-sky-50 text-sky-700'],
             ['Gross Profit', money(todaySales.grossProfit), 'Sales minus product cost', TrendingUp, 'bg-emerald-50 text-emerald-700'],
@@ -119,7 +119,7 @@ export function Dashboard({ ctx }: { ctx: AdminCtx }) {
             ['Sales Count', String(todaySales.orders), 'Transactions recorded today', ShoppingCart, 'bg-amber-50 text-amber-700'],
           ] as const).map(([label, value, note, Icon, tone]) => (
             <button key={label} type="button" onClick={() => ctx.go('sales')} className="rounded-2xl border border-gray-200 bg-white p-5 text-left transition hover:-translate-y-0.5 hover:shadow-lg">
-              <span className="flex items-center justify-between gap-3"><span className="text-sm font-semibold text-gray-600">{label}</span><span className={`grid h-10 w-10 place-items-center rounded-xl ${tone}`}><Icon className="h-5 w-5" /></span></span>
+              <span className="flex items-center justify-between gap-3"><span className="text-xs sm:text-sm font-semibold text-gray-600 leading-tight">{label}</span><span className={`grid h-10 w-10 place-items-center rounded-xl ${tone}`}><Icon className="h-5 w-5" /></span></span>
               <span className="mt-4 block font-heading text-2xl font-bold sm:text-3xl">{salesLoading ? 'Loading…' : value}</span>
               <span className="mt-1 block text-xs text-gray-500">{note}</span>
             </button>
@@ -127,7 +127,7 @@ export function Dashboard({ ctx }: { ctx: AdminCtx }) {
         </div>
       </section>
 
-      <div className="mt-7 grid sm:grid-cols-2 xl:grid-cols-4 gap-3">
+      <div className="mt-7 grid grid-cols-2 xl:grid-cols-4 gap-3">
         {quick.map((q) => (
           <button key={q.label} type="button" onClick={() => ctx.go(q.view, q.q)} className={`${q.tone} relative overflow-hidden text-left rounded-2xl border border-black/5 px-4 py-4 hover:-translate-y-0.5 hover:shadow-md transition`}>
             <span className="absolute inset-y-0 left-0 w-1 bg-[#D71920]" />
