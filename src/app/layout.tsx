@@ -106,7 +106,7 @@ const ORG_JSON_LD = {
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="en-LK" suppressHydrationWarning data-palette={SITE.darkPalette} className={`${spaceGrotesk.variable} ${inter.variable}`}>
-      <head><script dangerouslySetInnerHTML={{ __html: "(function(){try{var t=localStorage.getItem('rd-theme')||'system';var d=t==='dark'||(t==='system'&&matchMedia('(prefers-color-scheme: dark)').matches);document.documentElement.classList.toggle('dark',d);}catch(e){}})()" }} /></head>
+      <head><script dangerouslySetInnerHTML={{ __html: "(function(){try{var t=localStorage.getItem('rd-theme')||'system';var d=location.pathname.indexOf('/admin')!==0&&(t==='dark'||(t==='system'&&matchMedia('(prefers-color-scheme: dark)').matches));document.documentElement.classList.toggle('dark',d);}catch(e){}})()" }} /></head>
       <body className="min-h-screen overflow-x-clip bg-white text-[#101114] antialiased pb-16 md:pb-0">
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(ORG_JSON_LD) }} />
         <XmasDefs />

@@ -159,6 +159,15 @@ export function AdminApp() {
 
   const authedReady = Boolean(status?.authed && ctx);
 
+  // Admin always uses the light theme, even when the website is in dark mode.
+  useEffect(() => {
+    const root = document.documentElement;
+    const was = root.classList.contains('dark');
+    root.classList.remove('dark');
+    root.classList.add('admin-light');
+    return () => { root.classList.remove('admin-light'); if (was) root.classList.add('dark'); };
+  }, []);
+
   return (
     <div data-lenis-prevent className="fixed inset-0 z-[100] overflow-y-auto text-[#101114] bg-[#f3f4f6]">
       <div className="mx-auto max-w-[1500px] p-0 lg:p-5">

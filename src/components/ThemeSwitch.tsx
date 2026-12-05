@@ -4,6 +4,7 @@ import { Monitor, Moon, Sun } from 'lucide-react';
 
 type Mode = 'system' | 'light' | 'dark';
 const apply = (m: Mode) => {
+  if (document.documentElement.classList.contains('admin-light')) return;
   const d = m === 'dark' || (m === 'system' && matchMedia('(prefers-color-scheme: dark)').matches);
   document.documentElement.classList.toggle('dark', d);
 };

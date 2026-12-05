@@ -81,7 +81,7 @@ export function Dashboard({ ctx }: { ctx: AdminCtx }) {
   const stat = (label: string, value: number | string, note: string, view?: string) => {
     const Icon = statIcons[statIndex++ % statIcons.length];
     return (
-    <button type="button" onClick={() => view && ctx.go(view)} className="group text-left rounded-2xl bg-white border border-gray-200 p-5 hover:border-[#D71920]/40 hover:shadow-[0_18px_40px_-28px_rgba(215,25,32,0.55)] transition">
+    <button type="button" onClick={() => view && ctx.go(view)} className="group text-left rounded-2xl bg-white border border-gray-200 p-3.5 sm:p-5 hover:border-[#D71920]/40 hover:shadow-[0_18px_40px_-28px_rgba(215,25,32,0.55)] transition">
       <span className="flex items-center justify-between gap-3">
         <span className="text-sm font-semibold text-gray-600">{label}</span>
         <span className="w-9 h-9 rounded-xl bg-[#D71920]/8 text-[#D71920] grid place-items-center group-hover:bg-[#D71920] group-hover:text-white transition"><Icon className="w-4 h-4" /></span>
