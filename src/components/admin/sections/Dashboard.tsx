@@ -111,7 +111,7 @@ export function Dashboard({ ctx }: { ctx: AdminCtx }) {
           <div><h2 className="font-heading text-xl font-bold">Today’s Performance</h2><p className="text-xs text-gray-500">Sri Lanka time · based on saved sales records</p></div>
           <button type="button" onClick={() => ctx.go('sales')} className="text-sm font-semibold text-[#D71920]">View records</button>
         </div>
-        <div className="grid grid-cols-2 gap-3 sm:gap-4 xl:grid-cols-4">
+        <div className="grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4">
           {([
             ['Today Sales', money(todaySales.revenue), `${todaySales.orders} orders`, CircleDollarSign, 'bg-sky-50 text-sky-700'],
             ['Gross Profit', money(todaySales.grossProfit), 'Sales minus product cost', TrendingUp, 'bg-emerald-50 text-emerald-700'],
@@ -127,7 +127,7 @@ export function Dashboard({ ctx }: { ctx: AdminCtx }) {
         </div>
       </section>
 
-      <div className="mt-7 grid grid-cols-2 xl:grid-cols-4 gap-3">
+      <div className="mt-7 grid grid-cols-2 lg:grid-cols-4 gap-3">
         {quick.map((q) => (
           <button key={q.label} type="button" onClick={() => ctx.go(q.view, q.q)} className={`${q.tone} relative overflow-hidden text-left rounded-2xl border border-black/5 px-4 py-4 hover:-translate-y-0.5 hover:shadow-md transition`}>
             <span className="absolute inset-y-0 left-0 w-1 bg-[#D71920]" />
@@ -137,9 +137,9 @@ export function Dashboard({ ctx }: { ctx: AdminCtx }) {
         ))}
       </div>
 
-      <div className="mt-6 grid xl:grid-cols-[1fr_320px] gap-4">
-        <div className="space-y-4">
-          <div className="grid grid-cols-2 md:grid-cols-3 gap-4">
+      <div className="mt-6 grid grid-cols-1 xl:grid-cols-[minmax(0,1fr)_320px] gap-4">
+        <div className="min-w-0 space-y-4">
+          <div className="grid grid-cols-2 md:grid-cols-3 gap-3 sm:gap-4">
             {stat('Products on website', live.length, `${items.length - live.length} hidden`, 'products')}
             {stat('On sale', onSale.length, 'Have an old price shown', 'prices')}
             {stat('In stock', stock['in-stock'], `${stock['pre-order']} pre-order · ${stock['out-of-stock']} out`, 'prices')}
@@ -148,12 +148,12 @@ export function Dashboard({ ctx }: { ctx: AdminCtx }) {
             {stat('Christmas decor', `${decorOn}/6`, 'Decorations switched on', 'christmas')}
           </div>
 
-          <div className="rounded-2xl bg-white border border-gray-200 p-5 sm:p-6">
+          <div className="min-w-0 rounded-2xl bg-white border border-gray-200 p-4 sm:p-6">
             <div className="flex items-center justify-between">
               <h2 className="font-semibold">Products by category</h2>
               <span className="text-xs text-gray-500">{live.length} total</span>
             </div>
-            <div className="mt-6 h-56 flex items-end gap-2 sm:gap-4" role="img" aria-label="Number of products in each category">
+            <div className="mt-6 h-48 sm:h-56 flex items-end gap-1.5 sm:gap-4" role="img" aria-label="Number of products in each category">
               {perCat.map((c) => (
                 <div key={c.name} className="flex-1 min-w-0 h-full flex flex-col justify-end items-center gap-2">
                   <span className="text-xs font-semibold text-gray-600">{c.n}</span>
@@ -165,7 +165,7 @@ export function Dashboard({ ctx }: { ctx: AdminCtx }) {
           </div>
         </div>
 
-        <div className="space-y-4">
+        <div className="min-w-0 space-y-4 md:grid md:grid-cols-2 md:gap-4 md:space-y-0 xl:block xl:space-y-4">
           <div className="rounded-2xl bg-white border border-gray-200 p-5">
             <h2 className="font-semibold">Stock overview</h2>
             <ul className="mt-4 space-y-3">

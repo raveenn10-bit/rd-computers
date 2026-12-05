@@ -493,3 +493,18 @@ html.dark [data-lenis-prevent] :is(.text-\[\#101114\], .text-gray-900, .text-gra
 html.dark [data-lenis-prevent] :is(.text-gray-700, .text-gray-600, .text-gray-500) { color: #4b5563 !important; }
 html.dark [data-lenis-prevent] :is(.border-gray-100, .border-gray-200, .border-gray-300) { border-color: #e5e7eb !important; }
 html.dark [data-lenis-prevent] :is(input, select, textarea) { background: #fff; color: #101114; border-color: #d1d5db; }
+
+/* Admin: fit phone/tablet screens edge to edge (notch + rounded corners, Safari & Chrome) */
+[data-lenis-prevent] {
+  height: 100vh; height: 100dvh;
+  padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
+  -webkit-overflow-scrolling: touch; overscroll-behavior: contain;
+  -webkit-text-size-adjust: 100%; text-size-adjust: 100%;
+}
+[data-lenis-prevent] * { min-width: 0; }
+[data-lenis-prevent] img, [data-lenis-prevent] video { max-width: 100%; }
+@media (max-width: 767px) {
+  /* iOS Safari zooms into inputs smaller than 16px */
+  [data-lenis-prevent] :is(input, select, textarea) { font-size: 16px !important; }
+  [data-lenis-prevent] table { display: block; overflow-x: auto; }
+}
