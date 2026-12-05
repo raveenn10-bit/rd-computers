@@ -77,6 +77,8 @@ export interface SiteFile {
     kokoPaymentUrl: string;
   }>;
   darkPalette?: string;
+  /** Show the maintenance page to visitors (admin still works). */
+  maintenance?: boolean;
   christmas: Partial<Record<'snow' | 'lights' | 'trees' | 'bells' | 'gifts' | 'bokeh', boolean>>;
 }
 

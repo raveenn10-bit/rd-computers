@@ -1,8 +1,9 @@
 import { NextResponse, type NextRequest } from 'next/server';
+import { SITE } from '@/data/site';
 
 /** Maintenance mode: every public page shows the maintenance screen. Admin, API and static files keep working.
- *  To switch off: set MAINTENANCE_MODE = false (or env MAINTENANCE_MODE=off) and redeploy. */
-const MAINTENANCE_MODE = process.env.MAINTENANCE_MODE !== 'off';
+ *  Switched on/off from Admin → Shop Details (env MAINTENANCE_MODE=on/off overrides). */
+const MAINTENANCE_MODE = process.env.MAINTENANCE_MODE === 'on' || (SITE.maintenance && process.env.MAINTENANCE_MODE !== 'off');
 
 export function middleware(req: NextRequest) {
   if (!MAINTENANCE_MODE) return NextResponse.next();

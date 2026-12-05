@@ -37,6 +37,16 @@ export function ShopInfoSection({ ctx }: { ctx: AdminCtx }) {
   return (
     <div>
       <SectionHeader title="Shop Details" sub="Manage phone, WhatsApp, address, opening hours and social links. Leave a field empty to keep the current value shown in grey." onBack={ctx.back} />
+      <Card className={`flex items-center justify-between gap-4 ${draft.maintenance ? 'border-2 border-[#D71920]' : ''}`}>
+        <div>
+          <h2 className="font-heading font-bold text-lg">Maintenance mode</h2>
+          <p className="text-sm text-gray-500">{draft.maintenance ? 'ON — visitors see the "Under maintenance" page. Admin still works.' : 'OFF — the website is open to everyone.'} Save to apply (about 1–2 minutes).</p>
+        </div>
+        <button type="button" role="switch" aria-checked={!!draft.maintenance} onClick={() => setDraft({ ...draft, maintenance: !draft.maintenance })}
+          className={`relative h-8 w-14 shrink-0 rounded-full transition ${draft.maintenance ? 'bg-[#D71920]' : 'bg-gray-300'}`}>
+          <span className={`absolute top-1 h-6 w-6 rounded-full bg-white shadow transition-all ${draft.maintenance ? 'left-7' : 'left-1'}`} />
+        </button>
+      </Card>
       <Card className="grid sm:grid-cols-2 gap-4">
         {FIELDS.map((f) => (
           <Field key={f.key} label={f.label} hint={f.hint}>
