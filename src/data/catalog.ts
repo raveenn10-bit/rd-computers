@@ -17,8 +17,8 @@ const categoriesDataRaw = [
     .filter((a) => a.slug && a.name && !categoriesBase.some((c) => c.slug === a.slug))
     .map((a) => ({ slug: a.slug, name: a.name, parent: a.parent || null, aliases: [] as string[], alsoIn: [] as string[] })),
 ] as Array<{ slug: string; name: string; parent: string | null; aliases: string[]; alsoIn: string[] }>;
-const MOVED = ((ADMIN_CATEGORIES as unknown as { moved?: Record<string, string> }).moved) ?? {};
-const categoriesData = categoriesDataRaw.map((c) => (MOVED[c.slug] ? { ...c, parent: MOVED[c.slug] } : c));
+const MOVED = ((ADMIN_CATEGORIES as unknown as { moved?: Record<string, string | null> }).moved) ?? {};
+const categoriesData = categoriesDataRaw.map((c) => (c.slug in MOVED ? { ...c, parent: MOVED[c.slug] } : c));
 
 export type StockStatus = 'In Stock' | 'Pre-Order' | 'Out of Stock' | 'Ask for Availability';
 

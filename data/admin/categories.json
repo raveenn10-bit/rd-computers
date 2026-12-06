@@ -75,6 +75,7 @@
     "peripherals": "pos-items",
     "gaming-gear": "pos-items",
     "network-accessories": "pos-items",
-    "cctv": "pos-items"
+    "cctv": "pos-items",
+    "printer-accessories": null
   }
 }
