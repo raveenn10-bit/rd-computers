@@ -493,3 +493,62 @@ html.dark { scrollbar-color: #3A3A42 var(--d-bg); }
   [data-lenis-prevent] :is(input, select, textarea) { font-size: 16px !important; }
   [data-lenis-prevent] table { display: block; overflow-x: auto; }
 }
+
+
+/* Carbon Red Pro — storefront only, no light-mode changes */
+@media screen {
+html.dark body {
+  background: radial-gradient(ellipse at 85% 0%, #320b12 0%, transparent 35rem), repeating-linear-gradient(135deg,#ffffff03 0 1px,transparent 1px 8px), #09090c !important;
+  background-attachment: scroll !important;
+}
+html.dark header.sticky {position: sticky; top:0; background:rgba(12,12,16,.96)!important; border-bottom:1px solid #76242b!important;}
+html.dark .main-navbar {background:linear-gradient(110deg,#19191f,#261016,#15151a)!important;}
+html.dark header .xmas-bar {background:linear-gradient(90deg,#660b15,#1b0b10,#3c1017)!important;}
+html.dark main > div > section:has(.hero-line) {
+  border-bottom:2px solid #bd202d;
+  box-shadow:0 16px 65px #a3132029;
+}
+html.dark main > div > section:has(.hero-line) h1 {
+  font-size:clamp(2.3rem,5.5vw,5.2rem); letter-spacing:-.055em;
+  text-shadow:0 4px 30px #000a;
+}
+html.dark .hero-line:last-child .hero-rise {color:#ff6a70;}
+html.dark main > div > section:has(.hero-line) .hero-rise a {border-radius:6px;}
+html.dark [data-fx="hero-out"] {border-block:1px solid #4a252b;}
+html.dark .hero-copy h2 {letter-spacing:-.045em;}
+html.dark main > div > section:has(.rail-cat) {padding-block:3.5rem;}
+html.dark .rail-cat > a {background:linear-gradient(145deg,#27272e,#111116)!important;border:1px solid #414149!important;border-radius:10px;box-shadow:0 8px 22px #0005;}
+html.dark .rail-cat > a > div {background:#e9eaed!important;border:1px solid #b9bcc4!important;border-radius:7px;}
+html.dark main .group.relative.h-full.flex.flex-col {
+  background:linear-gradient(150deg,#25252d,#111116 65%)!important;
+  border:1px solid #45454e!important;border-radius:12px;
+  box-shadow:0 8px 24px #0007;
+}
+html.dark main .group.relative.h-full.flex.flex-col > .aspect-square {
+  background:radial-gradient(ellipse at 50% 25%,#fff,#e2e4e9)!important;
+  border-bottom:3px solid #b6222d!important;
+}
+html.dark main .group.relative.h-full.flex.flex-col > .aspect-square > a {border-radius:7px;}
+html.dark main .group.relative.h-full.flex.flex-col .grid-cols-5 .bg-\[\#101114\] {
+  background:linear-gradient(115deg,#ae1520,#d71920)!important;
+  border:1px solid #ff626b55;
+}
+html.dark main .group.relative.h-full.flex.flex-col .bg-\[\#fff8e1\] {background:#382c16!important;border:1px solid #735821;}
+html.dark .xmas-badge.text-\[\#101114\],html.dark .bg-\[\#FFB800\].text-\[\#101114\] {color:#19140b!important;}
+html.dark main .xmas-offers {background:radial-gradient(ellipse at 80% 0%,#60121c55,transparent 60%),linear-gradient(130deg,#1b1015,#0c0c10)!important;border-block:1px solid #64252c;}
+html.dark main section.bg-\[\#F4F5F7\]:not(.xmas-offers) {background:linear-gradient(110deg,#15151b,#1d1117 50%,#111116)!important;}
+html.dark main h2.font-heading {letter-spacing:-.035em;}
+html.dark main .text-gray-400 {color:#a7a9b1!important;}
+html.dark .pay-strip {background:#18181e!important;border-color:#45454e!important;}
+html.dark .pay-strip img {background:white;border-radius:6px;}
+html.dark .koko-row,.koko-box:where(html.dark *) {background:#332916!important;border-color:#735821!important;}
+html.dark footer {background:radial-gradient(ellipse at 80% 100%,#51101b,transparent 65%),#08080b!important;}
+html.dark :focus-visible {outline:2px solid #ff747b;outline-offset:3px;}
+@media (hover:hover) and (prefers-reduced-motion:no-preference) {
+ html.dark .rail-cat > a:hover,html.dark main .group.relative.h-full.flex.flex-col:hover {border-color:#f44853!important;box-shadow:0 0 0 1px #f4485355,0 10px 32px #b81c2833;}
+}
+@media(max-width:767px) {
+ html.dark main > div > section:has(.rail-cat) {padding-block:2rem;}
+ html.dark main .group.relative.h-full.flex.flex-col {border-radius:9px;}
+}
+}
