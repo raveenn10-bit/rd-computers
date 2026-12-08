@@ -424,75 +424,60 @@ html.dark .brand-mono { filter: invert(1) brightness(1.6) !important; opacity: .
 html.dark header img[alt*="RD"], html.dark footer img[alt*="RD"] { filter: drop-shadow(0 0 0 transparent); }
 html.dark header a[href="/"] img { filter: brightness(1.15) contrast(1.05); }
 
-/* ===== Crimson Night palette (default dark): charcoal fading into deep crimson + silver lines ===== */
-html[data-palette="crimson"] { --d-bg:#151213; --d-surface:#1F1A1C; --d-soft:#2A2225; --d-line:#3A3034; --d-text:#D8D6D7; --d-muted:#ABABAB; --d-accent:#C42759; }
-html.dark[data-palette="crimson"] body {
-  background:
-    radial-gradient(1200px 700px at 85% 0%, rgba(85,4,22,.55), transparent 60%),
-    linear-gradient(180deg, #151213 0%, #1A1416 45%, #2C0107 80%, #550416 100%) fixed !important;
-  color: var(--d-text) !important;
-}
-html.dark[data-palette="crimson"] section.bg-white,
-html.dark[data-palette="crimson"] section.bg-\[\#F4F5F7\],
-html.dark[data-palette="crimson"] .xmas-offers { background: transparent !important; }
-html.dark[data-palette="crimson"] .text-\[\#D71920\] { color: #E0436F !important; }
-/* silver hairlines */
-html.dark[data-palette="crimson"] header,
-html.dark[data-palette="crimson"] section.border-y,
-html.dark[data-palette="crimson"] footer { border-color: transparent !important; position: relative; }
-html.dark[data-palette="crimson"] header::after,
-html.dark[data-palette="crimson"] section.border-y::before,
-html.dark[data-palette="crimson"] footer::before {
-  content: ""; position: absolute; left: 0; right: 0; height: 1px; pointer-events: none;
-  background: linear-gradient(90deg, transparent, #797878 15%, #D8D6D7 50%, #797878 85%, transparent);
-  opacity: .7;
-}
-html.dark[data-palette="crimson"] header::after { bottom: 0; }
-html.dark[data-palette="crimson"] section.border-y::before, html.dark[data-palette="crimson"] footer::before { top: 0; }
-html.dark[data-palette="crimson"] .bg-white:not(section), html.dark[data-palette="crimson"] .bg-\[\#F4F5F7\]:not(section) {
-  background: linear-gradient(160deg, rgba(42,34,37,.92), rgba(31,26,28,.92)) !important;
-  border-color: rgba(195,195,195,.14) !important;
-}
-html.dark[data-palette="crimson"] .bg-white:not(section):hover { border-color: rgba(216,214,215,.35) !important; }
-html.dark[data-palette="crimson"] .main-navbar { background: rgba(31,26,28,.85) !important; }
-
 .logo-on-dark { display: none !important; }
 html.dark .logo-on-dark { display: block !important; }
 html.dark .logo-on-light { display: none !important; }
 
-/* Crimson v2: maroon textured background from client reference */
-html[data-palette="crimson"] { --d-bg:#1E0A10; --d-surface:#2A0F17; --d-soft:#35131D; --d-line:#4A1E2A; }
-html.dark[data-palette="crimson"] body {
-  background:
-    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 .4 0 0 0 0 .5 0 0 0 .09 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"),
-    radial-gradient(1000px 700px at 80% 10%, rgba(120,20,48,.45), transparent 65%),
-    linear-gradient(100deg, #1A080D 0%, #2B0D16 42%, #14060A 44.5%, #3F0E1E 47%, #561429 100%) fixed !important;
+/* ===== RD "Carbon Red" dark theme — black + brand red + silver (applies to every palette) ===== */
+html.dark, html.dark[data-palette] {
+  --d-bg:#0A0A0C; --d-surface:#141417; --d-soft:#1C1C20; --d-line:#2B2B31;
+  --d-text:#F2F2F4; --d-muted:#A9ABB3; --d-silver:#C9CCD3; --d-red:#E5252D; --d-red-soft:#FF4A52;
 }
-/* payment logos + KOKO visible on dark */
-html.dark .pay-strip { background: rgba(255,255,255,.04) !important; border-color: rgba(216,214,215,.18) !important; }
-html.dark .pay-strip p { color: var(--d-text) !important; }
-html.dark .pay-strip li, html.dark .pay-strip img { background: #fff; border-radius: 8px; }
-html.dark .koko-row { background: linear-gradient(90deg, rgba(245,197,66,.14), transparent) !important; }
-html.dark .koko-row span { color: var(--d-text) !important; }
-html.dark .koko-box { background: rgba(0,0,0,.35) !important; border-color: rgba(245,197,66,.35) !important; }
-html.dark .koko-box span:last-child { color: #F07896 !important; }
-
-/* Dark mode: cover remaining light surfaces (admin excluded) */
-html.dark body :is(.bg-gray-50\/70, .bg-gray-50\/60, .bg-\[\#F6F7F9\], .bg-\[\#F4F5F7\]\/80, .bg-gray-300) { background-color: var(--d-soft) !important; }
-html.dark body .text-gray-400 { color: #8E8A8C !important; }
-html.dark body .bg-red-50 { background-color: rgba(215,25,32,.15) !important; }
-html.dark body .bg-sky-50 { background-color: rgba(56,189,248,.12) !important; color: #BAE6FD !important; }
-html.dark body .bg-amber-50 { background-color: rgba(245,197,66,.12) !important; color: #FDE68A !important; }
-html.dark body .bg-green-50 { background-color: rgba(34,197,94,.12) !important; }
-html.dark body :is(th, td, dt, dd, h1, h2, h3, h4, label) { border-color: var(--d-line); }
-/* keep admin panel light */
-html.dark [data-lenis-prevent] { color-scheme: light; }
-html.dark [data-lenis-prevent] :is(.bg-white, .bg-gray-50, .bg-gray-100, .bg-\[\#F4F5F7\], .bg-gray-50\/70) { background: #fff !important; }
-html.dark [data-lenis-prevent] .bg-\[\#f3f4f6\] { background: #f3f4f6 !important; }
-html.dark [data-lenis-prevent] :is(.text-\[\#101114\], .text-gray-900, .text-gray-800) { color: #101114 !important; }
-html.dark [data-lenis-prevent] :is(.text-gray-700, .text-gray-600, .text-gray-500) { color: #4b5563 !important; }
-html.dark [data-lenis-prevent] :is(.border-gray-100, .border-gray-200, .border-gray-300) { border-color: #e5e7eb !important; }
-html.dark [data-lenis-prevent] :is(input, select, textarea) { background: #fff; color: #101114; border-color: #d1d5db; }
+html.dark body {
+  background:
+    radial-gradient(900px 520px at 100% -5%, rgba(229,37,45,.14), transparent 60%),
+    radial-gradient(700px 480px at -10% 105%, rgba(201,204,211,.06), transparent 60%),
+    var(--d-bg) !important;
+  background-attachment: fixed !important;
+  color: var(--d-text) !important;
+}
+/* sections flow on the one background; cards are raised graphite */
+html.dark :is(section.bg-white, section.bg-gray-50, section.bg-\[\#F4F5F7\], .xmas-offers) { background: transparent !important; }
+html.dark :is(.bg-white, .bg-gray-50, .bg-\[\#F4F5F7\]):not(section):not(header):not(.main-navbar) {
+  background: linear-gradient(180deg, #17171B, #121215) !important;
+  border-color: var(--d-line) !important;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.04);
+}
+html.dark :is(.bg-white, .bg-gray-50):not(section):hover { border-color: rgba(201,204,211,.28) !important; }
+html.dark .hover\:bg-\[\#F4F5F7\]:hover, html.dark .hover\:bg-gray-50:hover, html.dark .hover\:bg-gray-100:hover { background-color: var(--d-soft) !important; }
+/* brand red stays brand red (brighter for contrast on black) */
+html.dark .text-\[\#D71920\] { color: var(--d-red-soft) !important; }
+html.dark .bg-\[\#D71920\] { background-color: var(--d-red) !important; color: #fff !important; }
+html.dark .bg-\[\#D71920\]:hover, html.dark .bg-\[\#B01218\] { background-color: #C8161E !important; }
+html.dark .border-\[\#D71920\] { border-color: var(--d-red) !important; }
+html.dark .border-\[\#101114\] { border-color: var(--d-silver) !important; }
+html.dark .text-gray-400 { color: #8A8C94 !important; }
+/* header / nav / footer: glass black with silver hairline */
+html.dark header { background-color: rgba(10,10,12,.86) !important; backdrop-filter: saturate(140%) blur(12px); border-color: transparent !important; position: relative; }
+html.dark .main-navbar { background: rgba(20,20,23,.92) !important; border-color: var(--d-line) !important; }
+html.dark footer { background: #060607 !important; border-color: transparent !important; position: relative; }
+html.dark header::after, html.dark footer::before, html.dark section.border-y::before {
+  content: ""; position: absolute; left: 0; right: 0; height: 1px; pointer-events: none;
+  background: linear-gradient(90deg, transparent, #6B6E76 18%, var(--d-silver) 50%, #6B6E76 82%, transparent);
+  opacity: .55;
+}
+html.dark header::after { bottom: 0; }
+html.dark footer::before, html.dark section.border-y::before { top: 0; }
+html.dark section.border-y { border-color: transparent !important; position: relative; }
+/* forms */
+html.dark :is(input, select, textarea):not([type="checkbox"]):not([type="radio"]) { background-color: var(--d-soft) !important; color: var(--d-text) !important; border-color: var(--d-line) !important; }
+html.dark :is(input, textarea)::placeholder { color: #7C7F87; }
+html.dark :is(input, select, textarea):focus { border-color: var(--d-red) !important; outline: none; box-shadow: 0 0 0 3px rgba(229,37,45,.25) !important; }
+html.dark :focus-visible { outline-color: var(--d-red-soft); }
+/* product images sit on soft white tiles so photos with white backgrounds don't look pasted */
+html.dark :is(.bg-white, .bg-gray-50, .bg-\[\#F4F5F7\]) > img[class*="object-contain"] { background: #F4F5F7; border-radius: 10px; }
+html.dark ::selection { background: rgba(229,37,45,.45); color: #fff; }
+html.dark { scrollbar-color: #3A3A42 var(--d-bg); }
 
 /* Admin: fit phone/tablet screens edge to edge (notch + rounded corners, Safari & Chrome) */
 [data-lenis-prevent] {
