@@ -19,7 +19,7 @@
   }
 
   h1, h2, h3, h4, h5, h6 {
-    font-family: var(--font-space-grotesk), system-ui, sans-serif;
+    font-family: var(--font-display), var(--font-space-grotesk), system-ui, sans-serif;
   }
 }
 
@@ -594,3 +594,31 @@ main section h2.font-heading { white-space: nowrap; overflow: hidden; text-overf
 main section .flex > div:has(> h2.font-heading) { min-width: 0; }
 @media (max-width: 639px) { main section h2.font-heading { font-size: clamp(1.05rem, 5.4vw, 1.5rem); } }
 .main-navbar :is(a, button), main section a.inline-flex, main section a.rounded-full { white-space: nowrap; }
+
+/* ===== Premium typography system (both themes) =====
+   Display: Sora · Body: Manrope · Labels/nav/buttons/prices: Space Grotesk · Spec chips: JetBrains Mono */
+body { font-feature-settings: "ss01", "cv11"; -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility; }
+:is(h1, h2).font-heading { font-weight: 700; letter-spacing: -0.035em; line-height: 1.08; }
+h3.font-heading, .font-heading.font-bold.text-sm { letter-spacing: -0.015em; }
+p { line-height: 1.65; }
+main .uppercase.tracking-widest, .xmas-badge, .main-navbar :is(a, button), :is(a, button).rounded-xl, :is(a, button).rounded-full, footer h3, footer h4 { font-family: var(--font-space-grotesk), system-ui, sans-serif; }
+main .uppercase.tracking-widest { letter-spacing: .2em !important; font-weight: 600; }
+.price-tag { font-family: var(--font-space-grotesk), system-ui, sans-serif; font-variant-numeric: tabular-nums; letter-spacing: -0.01em; }
+.spec-chip, main .group.relative.h-full.flex.flex-col span[class*="text-[10px]"], main .group.relative.h-full.flex.flex-col span[class*="text-[11px]"] { font-family: var(--font-mono), ui-monospace, monospace; letter-spacing: -0.01em; }
+
+/* ===== Dark-mode text colours: white, silver, champagne, rose ===== */
+html.dark { --t-white:#FFFFFF; --t-silver:#D6D9E0; --t-muted:#A8ACB7; --t-champagne:#E2C38F; --t-rose:#F1A7B9; }
+html.dark :is(h1, h2).font-heading { color: var(--t-white) !important; text-shadow: 0 1px 0 rgba(201,204,211,.15), 0 12px 40px rgba(142,27,58,.35); }
+html.dark h3, html.dark .font-heading.font-bold.text-sm, html.dark .text-\[\#101114\].font-heading { color: #F4F5F8 !important; }
+html.dark p, html.dark .text-gray-700, html.dark .text-gray-600 { color: var(--t-silver) !important; }
+html.dark .text-gray-500, html.dark .text-gray-400, html.dark main .text-gray-400 { color: var(--t-muted) !important; }
+html.dark main .uppercase.tracking-widest.text-\[\#D71920\], html.dark main span.uppercase.tracking-widest { color: var(--t-champagne) !important; }
+html.dark .text-\[\#D71920\] { color: var(--t-rose) !important; }
+html.dark .price-tag { color: #FFFFFF !important; text-shadow: 0 0 18px rgba(226,195,143,.18); }
+html.dark .line-through { color: #8C909B !important; }
+html.dark .spec-chip, html.dark main .group.relative.h-full.flex.flex-col span[class*="text-[10px]"] { color: var(--t-silver) !important; }
+html.dark .main-navbar a:not(.bg-\[\#D71920\]), html.dark .main-navbar button:not(.bg-\[\#D71920\]) { color: var(--t-silver) !important; }
+html.dark .main-navbar a:hover { color: #FFFFFF !important; }
+html.dark footer :is(h3, h4) { color: var(--t-champagne) !important; letter-spacing: .14em; text-transform: uppercase; font-size: .8rem; }
+html.dark footer :is(p, li, a) { color: var(--t-muted) !important; }
+html.dark footer a:hover { color: #FFFFFF !important; }

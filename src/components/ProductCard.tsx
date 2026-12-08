@@ -142,7 +142,7 @@ export function ProductCard({ product, onQuickView }: ProductCardProps) {
 
         <div className="mt-3 pt-3 border-t border-gray-100">
           <div className="flex flex-wrap items-baseline gap-x-2 gap-y-0.5 mb-2.5">
-            <span className={`font-heading font-bold text-[#D71920] ${product.priceLkr === null ? 'text-sm' : 'text-base whitespace-nowrap'}`}>
+            <span className={`price-tag font-heading font-bold text-[#D71920] ${product.priceLkr === null ? 'text-sm' : 'text-base whitespace-nowrap'}`}>
               {priceLabel(product)}
             </span>
             {product.originalPriceLkr && (
