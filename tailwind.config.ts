@@ -21,7 +21,6 @@ const config: Config = {
       fontFamily: {
         heading: ['var(--font-display)', 'var(--font-space-grotesk)', 'sans-serif'],
         label: ['var(--font-space-grotesk)', 'sans-serif'],
-        mono: ['var(--font-mono)', 'ui-monospace', 'monospace'],
         sans: ['var(--font-inter)', 'sans-serif'],
       },
     },

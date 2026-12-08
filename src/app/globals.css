@@ -596,7 +596,7 @@ main section .flex > div:has(> h2.font-heading) { min-width: 0; }
 .main-navbar :is(a, button), main section a.inline-flex, main section a.rounded-full { white-space: nowrap; }
 
 /* ===== Premium typography system (both themes) =====
-   Display: Sora · Body: Manrope · Labels/nav/buttons/prices: Space Grotesk · Spec chips: JetBrains Mono */
+   Display: Sora · Body: Manrope · Labels/nav/buttons/prices: Space Grotesk · Spec chips: Space Grotesk */
 body { font-feature-settings: "ss01", "cv11"; -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility; }
 :is(h1, h2).font-heading { font-weight: 700; letter-spacing: -0.035em; line-height: 1.08; }
 h3.font-heading, .font-heading.font-bold.text-sm { letter-spacing: -0.015em; }
@@ -604,7 +604,7 @@ p { line-height: 1.65; }
 main .uppercase.tracking-widest, .xmas-badge, .main-navbar :is(a, button), :is(a, button).rounded-xl, :is(a, button).rounded-full, footer h3, footer h4 { font-family: var(--font-space-grotesk), system-ui, sans-serif; }
 main .uppercase.tracking-widest { letter-spacing: .2em !important; font-weight: 600; }
 .price-tag { font-family: var(--font-space-grotesk), system-ui, sans-serif; font-variant-numeric: tabular-nums; letter-spacing: -0.01em; }
-.spec-chip, main .group.relative.h-full.flex.flex-col span[class*="text-[10px]"], main .group.relative.h-full.flex.flex-col span[class*="text-[11px]"] { font-family: var(--font-mono), ui-monospace, monospace; letter-spacing: -0.01em; }
+.spec-chip, main .group.relative.h-full.flex.flex-col span[class*="text-[10px]"], main .group.relative.h-full.flex.flex-col span[class*="text-[11px]"] { font-family: var(--font-space-grotesk), system-ui, sans-serif; letter-spacing: 0; }
 
 /* ===== Dark-mode text colours: white, silver, champagne, rose ===== */
 html.dark { --t-white:#FFFFFF; --t-silver:#D6D9E0; --t-muted:#A8ACB7; --t-champagne:#E2C38F; --t-rose:#F1A7B9; }

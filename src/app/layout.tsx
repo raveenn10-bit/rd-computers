@@ -1,7 +1,7 @@
 import { SITE } from '@/data/site';
 import type { Metadata } from 'next';
 import { BUSINESS_INFO } from '@/data/catalog';
-import { Space_Grotesk, Sora, Manrope, JetBrains_Mono } from 'next/font/google';
+import { Space_Grotesk, Sora, Manrope } from 'next/font/google';
 import './globals.css';
 import { Header } from '@/components/Header';
 import { Footer } from '@/components/Footer';
@@ -33,15 +33,7 @@ const inter = Manrope({
 
 const sora = Sora({
   subsets: ['latin'],
-  weight: ['500', '600', '700', '800'],
   variable: '--font-display',
-  display: 'swap',
-});
-
-const mono = JetBrains_Mono({
-  subsets: ['latin'],
-  weight: ['500', '600'],
-  variable: '--font-mono',
   display: 'swap',
 });
 
@@ -121,7 +113,7 @@ const ORG_JSON_LD = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en-LK" suppressHydrationWarning data-palette={SITE.darkPalette} className={`${spaceGrotesk.variable} ${inter.variable} ${sora.variable} ${mono.variable}`}>
+    <html lang="en-LK" suppressHydrationWarning data-palette={SITE.darkPalette} className={`${spaceGrotesk.variable} ${inter.variable} ${sora.variable}`}>
       <head><script dangerouslySetInnerHTML={{ __html: "(function(){try{var t=localStorage.getItem('rd-theme')||'system';var d=location.pathname.indexOf('/admin')!==0&&(t==='dark'||(t==='system'&&matchMedia('(prefers-color-scheme: dark)').matches));document.documentElement.classList.toggle('dark',d);}catch(e){}})()" }} /></head>
       <body className="min-h-screen overflow-x-clip bg-white text-[#101114] antialiased pb-16 md:pb-0">
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(ORG_JSON_LD) }} />
