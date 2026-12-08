@@ -19,8 +19,9 @@ const mergedPageRedirects = [
 
 const nextConfig: NextConfig = {
   images: {
-    formats: ['image/avif', 'image/webp'],
-    unoptimized: false,
+    // Vercel Hobby image-optimisation quota is exhausted (402 OPTIMIZED_IMAGE_REQUEST_PAYMENT_REQUIRED),
+    // so serve the already-compressed files directly instead of through /_next/image.
+    unoptimized: true,
     // Original product photos are served from the live WordPress media library.
     remotePatterns: [
       { protocol: 'https', hostname: 'rdcomputers.lk', pathname: '/wp-content/uploads/**' },
