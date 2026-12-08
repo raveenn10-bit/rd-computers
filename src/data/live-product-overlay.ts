@@ -66,6 +66,21 @@ function addedProduct(item: AddedProduct): Product {
   return applyEdit(product, item);
 }
 
+/** Local photos for products whose saved image is a dead WordPress link or a generic sample icon.
+ *  A real photo uploaded later from the admin panel (any other URL) still wins. */
+const P = '/images/products/accessories-components';
+const LOCAL_PHOTOS: Record<string, string[]> = {
+  'gamdias-aura-gc5-elite-with-digital-display-argb-mid-tower-case-white': [`${P}/gamdias-aura-gc5-1.webp`, `${P}/gamdias-aura-gc5-2.webp`, `${P}/gamdias-aura-gc5-3.webp`],
+  'sample-deepcool-ag400-cpu-air-cooler': [`${P}/deepcool-ag400.webp`],
+};
+const isPlaceholder = (src?: string) => !src || src.includes('/wp-content/') || src.includes('/images/products/samples/') || src === FALLBACK_IMAGE;
+export function withLocalPhotos(product: Product): Product {
+  const photos = LOCAL_PHOTOS[product.slug];
+  if (!photos || !isPlaceholder(product.image)) return product;
+  const g = gallery(photos);
+  return { ...product, image: g[0], gallery: g };
+}
+
 export function productsFromAdminDocument(document: ProductsFile): Product[] {
   const base = ALL_PRODUCTS_FOR_ADMIN.map((product) => applyEdit(product, document.edits[product.slug]));
   const known = new Set(base.map((product) => product.slug));
@@ -74,5 +89,5 @@ export function productsFromAdminDocument(document: ProductsFile): Product[] {
     const edit = document.edits[product.slug];
     const source = document.added.find((item) => item.slug === product.slug);
     return !edit?.hidden && !edit?.deleted && !source?.hidden && !source?.deleted;
-  });
+  }).map(withLocalPhotos);
 }
