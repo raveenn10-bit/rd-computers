@@ -16,6 +16,7 @@ import { useLiveProducts } from '@/components/LiveCatalogProvider';
 import { BrandShowcase } from '@/components/BrandShowcase';
 import { ChristmasCampaignBanners } from '@/components/ChristmasCampaignBanners';
 import { FaqSection } from '@/components/FaqSection';
+import { CarbonHero, CarbonCategoryGrid, CarbonBuilderVisual, CarbonRepairLead } from '@/components/carbon/CarbonRed';
 
 export default function HomePage() {
   const [quickViewProduct, setQuickViewProduct] = useState<Product | null>(null);
@@ -30,8 +31,11 @@ export default function HomePage() {
     <div>
       <PromoVideoHero />
 
-      <div data-fx="hero-out" className="overflow-hidden">
+      <div data-fx="hero-out" className="light-only overflow-hidden">
         <HeroSlider />
+      </div>
+      <div className="carbon-only">
+        <CarbonHero />
       </div>
 
       <section className="bg-[#101114] text-white border-y border-gray-800">
@@ -53,7 +57,7 @@ export default function HomePage() {
             View All <ArrowRight className="w-4 h-4" />
           </Link>
         </div>
-        <div data-fx="stagger3d" className="m-rail rail-cat flex gap-4 overflow-x-auto no-scrollbar pb-2 pt-2">
+        <div data-fx="stagger3d" className="light-only m-rail rail-cat flex gap-4 overflow-x-auto no-scrollbar pb-2 pt-2">
           {TOP_LEVEL_CATEGORIES.map((cat) => (
             <Link
               key={cat.slug}
@@ -67,6 +71,9 @@ export default function HomePage() {
               <p className="text-[11px] text-gray-500">{cat.count} items</p>
             </Link>
           ))}
+        </div>
+        <div className="carbon-only">
+          <CarbonCategoryGrid />
         </div>
       </section>
 
@@ -177,8 +184,11 @@ export default function HomePage() {
             <span className="text-[11px] font-bold uppercase tracking-widest text-[#D71920]">04 / Interactive Configurator</span>
             <h2 className="font-heading font-bold text-2xl sm:text-3xl text-[#101114] tracking-tight">Custom PC Builder</h2>
           </div>
-          <div data-fx="rise3d">
-            <CustomPCBuilder />
+          <div className="carbon-builder-grid">
+            <CarbonBuilderVisual />
+            <div data-fx="rise3d" className="min-w-0">
+              <CustomPCBuilder />
+            </div>
           </div>
         </div>
       </section>
@@ -191,6 +201,7 @@ export default function HomePage() {
           </div>
           <Link href="/services" className="text-sm font-semibold text-[#D71920]">All Services →</Link>
         </div>
+        <CarbonRepairLead />
         <div data-fx="stagger3d" className="m-rail rail-wide grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
           {SERVICES.slice(0, 6).map((svc) => (
             <div key={svc.id} className="bg-white border border-gray-200 rounded-2xl overflow-hidden shadow-sm flex flex-col">
