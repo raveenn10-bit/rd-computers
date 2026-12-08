@@ -72,6 +72,7 @@ const P = '/images/products/accessories-components';
 const LOCAL_PHOTOS: Record<string, string[]> = {
   'gamdias-aura-gc5-elite-with-digital-display-argb-mid-tower-case-white': [`${P}/gamdias-aura-gc5-1.webp`, `${P}/gamdias-aura-gc5-2.webp`, `${P}/gamdias-aura-gc5-3.webp`],
   'sample-deepcool-ag400-cpu-air-cooler': [`${P}/deepcool-ag400.webp`],
+  'hp-smart-tank-520-photo-copy-scan-print-out-3in1-printer': ['/images/products/printers/45-hp-smart-tank-520.webp'],
 };
 const isPlaceholder = (src?: string) => !src || src.includes('/wp-content/') || src.includes('/images/products/samples/') || src === FALLBACK_IMAGE;
 export function withLocalPhotos(product: Product): Product {
