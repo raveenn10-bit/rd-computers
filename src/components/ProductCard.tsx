@@ -126,7 +126,7 @@ export function ProductCard({ product, onQuickView }: ProductCardProps) {
             </span>
             <StockBadge status={product.stockStatus} compact />
           </div>
-          <Link href={`/product/${product.slug}`} className="font-heading font-bold text-sm text-[#101114] hover:text-[#D71920] line-clamp-2">
+          <Link href={`/product/${product.slug}`} className="font-heading font-bold text-sm text-[#101114] hover:text-[#D71920] line-clamp-1" title={product.name}>
             {product.name}
           </Link>
           {product.keySpecs.length > 0 && (
