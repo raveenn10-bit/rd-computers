@@ -4,18 +4,18 @@ import Image from 'next/image';
 import Link from 'next/link';
 import { Trash2, ArrowRight, FileText } from 'lucide-react';
 import { useStore } from '@/store/useStore';
-import { formatLkr, buildWhatsAppOrderUrl, calcOrderTotals } from '@/data/catalog';
+import { formatLkr, buildWhatsAppOrderUrl, CARD_FEE_PERCENT } from '@/data/catalog';
 import { SocialIcon } from '@/components/BrandLogo';
 
 export default function CartPage() {
   const { cart, updateQty, removeFromCart, clearCart } = useStore();
   const subtotal = cart.reduce((sum, item) => sum + (item.product.priceLkr ?? 0) * item.quantity, 0);
-  const { onlineFee, total } = calcOrderTotals(subtotal);
+  const total = subtotal;
 
   const waOrderUrl = buildWhatsAppOrderUrl(
     `Hello RD Computers Minuwangoda, I would like to place an order:\n\n` +
       cart.map((c) => `• ${c.product.name}${c.product.stockStatus === 'Pre-Order' ? ' [PRE-ORDER]' : ''} x${c.quantity} — ${formatLkr((c.product.priceLkr ?? 0) * c.quantity)}`).join('\n') +
-      `\n\nSubtotal: ${formatLkr(subtotal)}\nOnline Order Fee (3%): ${formatLkr(onlineFee)}\nEstimated Total: ${formatLkr(total)}\nPlease confirm stock and payment/delivery options.`
+      `\n\nSubtotal: ${formatLkr(subtotal)}\nEstimated Total: ${formatLkr(total)}\nPlease confirm stock and payment/delivery options.`
   );
 
   return (
@@ -72,10 +72,7 @@ export default function CartPage() {
               <span className="text-gray-400">Subtotal</span>
               <span className="font-bold">{formatLkr(subtotal)}</span>
             </div>
-            <div className="flex justify-between text-sm py-2 border-b border-gray-800">
-              <span className="text-gray-400">Online Order Fee (3%)</span>
-              <span className="font-bold">{formatLkr(onlineFee)}</span>
-            </div>
+            <p className="text-xs text-gray-400 py-2 border-b border-gray-800">A {CARD_FEE_PERCENT}% card fee is added at checkout only if you choose to pay by card.</p>
             <div className="flex justify-between text-base py-4">
               <span className="font-semibold">Estimated Total</span>
               <span className="font-heading font-bold text-xl text-[#FFB800]">{formatLkr(total)}</span>

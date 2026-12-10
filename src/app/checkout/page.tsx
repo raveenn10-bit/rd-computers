@@ -4,7 +4,7 @@ import { useState } from 'react';
 import { Banknote, Copy, CreditCard, Info, Landmark, ShieldCheck } from 'lucide-react';
 import { useStore } from '@/store/useStore';
 import { PaymentMethodLogo } from '@/components/PaymentLogos';
-import { formatLkr, buildWhatsAppOrderUrl, calcOrderTotals, PAYMENT_METHODS } from '@/data/catalog';
+import { formatLkr, buildWhatsAppOrderUrl, calcOrderTotals, CARD_FEE_PERCENT, PAYMENT_METHODS } from '@/data/catalog';
 import { SocialIcon } from '@/components/BrandLogo';
 import { getPaymentUnitPrice } from '@/components/PaymentPriceTable';
 import { SITE } from '@/data/site';
@@ -26,9 +26,16 @@ export default function CheckoutPage() {
   const cashSubtotal = cart.reduce((sum, item) => sum + (item.product.priceLkr ?? 0) * item.quantity, 0);
   const subtotal = cart.reduce((sum, item) => sum + (getPaymentUnitPrice(item.product, paymentMethod) ?? 0) * item.quantity, 0);
   const paymentAdjustment = Math.max(0, subtotal - cashSubtotal);
-  const { onlineFee, total } = paymentMethod === 'cash' || paymentMethod === 'koko'
-    ? { onlineFee: 0, total: subtotal }
-    : calcOrderTotals(subtotal);
+  // 3% card fee only on card payments, and only on items without their own card price / card adjustment.
+  const cardFeeBase = paymentMethod === 'card'
+    ? cart.reduce((sum, item) => {
+        const cash = item.product.priceLkr ?? 0;
+        const unit = getPaymentUnitPrice(item.product, 'card') ?? 0;
+        return unit === cash ? sum + cash * item.quantity : sum;
+      }, 0)
+    : 0;
+  const { onlineFee } = calcOrderTotals(cardFeeBase, paymentMethod);
+  const total = subtotal + onlineFee;
   const paymentLabel = PAYMENT_METHODS.find((m) => m.id === paymentMethod)?.label ?? 'Cash';
   const kokoMonthly = paymentMethod === 'koko' ? Math.ceil(total / 3) : null;
   const advanceAmount = Math.ceil(total * advancePercent / 100);
@@ -43,7 +50,7 @@ export default function CheckoutPage() {
     `Hello RD Computers, Order Request:\n` +
       `Customer: ${name || 'Customer'}\nPhone: ${phone || 'N/A'}\nDelivery: ${deliveryMethod}\nPayment: ${paymentLabel}${paymentMethod === 'cash' ? ` (${cashPlan === 'advance' ? `${advancePercent}% advance` : 'full cash'})` : ''}\nAddress: ${address || 'Minuwangoda Pickup'}\n\nItems:\n` +
       cart.map((c) => `• ${c.product.name}${c.product.stockStatus === 'Pre-Order' ? ' [PRE-ORDER]' : ''} x${c.quantity} (${formatLkr((getPaymentUnitPrice(c.product, paymentMethod) ?? 0) * c.quantity)})`).join('\n') +
-      `\n\nCash Subtotal: ${formatLkr(cashSubtotal)}\n${paymentAdjustment ? `${paymentLabel} adjustment: ${formatLkr(paymentAdjustment)}\n` : ''}${onlineFee > 0 ? `Online Order Fee: ${formatLkr(onlineFee)}\n` : ''}Order Total: ${formatLkr(total)}${paymentMethod === 'cash' && cashPlan === 'advance' ? `\nAdvance Payable: ${formatLkr(advanceAmount)}\nBalance: ${formatLkr(balanceAmount)}` : ''}${kokoMonthly ? `\nKOKO: 3 x ${formatLkr(kokoMonthly)}` : ''}`
+      `\n\nCash Subtotal: ${formatLkr(cashSubtotal)}\n${paymentAdjustment ? `${paymentLabel} adjustment: ${formatLkr(paymentAdjustment)}\n` : ''}${onlineFee > 0 ? `Card Payment Fee (${CARD_FEE_PERCENT}%): ${formatLkr(onlineFee)}\n` : ''}Order Total: ${formatLkr(total)}${paymentMethod === 'cash' && cashPlan === 'advance' ? `\nAdvance Payable: ${formatLkr(advanceAmount)}\nBalance: ${formatLkr(balanceAmount)}` : ''}${kokoMonthly ? `\nKOKO: 3 x ${formatLkr(kokoMonthly)}` : ''}`
   );
 
   const copyBankDetails = async () => {
@@ -151,7 +158,7 @@ export default function CheckoutPage() {
           <div className="space-y-2 text-base">
             <div className="flex justify-between"><span className="text-gray-400">Cash subtotal</span><span>{formatLkr(cashSubtotal)}</span></div>
             {paymentAdjustment > 0 && <div className="flex justify-between"><span className="text-gray-400">{paymentLabel} adjustment</span><span>{formatLkr(paymentAdjustment)}</span></div>}
-            {onlineFee > 0 && <div className="flex justify-between"><span className="text-gray-400">Online order fee</span><span>{formatLkr(onlineFee)}</span></div>}
+            {onlineFee > 0 && <div className="flex justify-between"><span className="text-gray-400">Card payment fee ({CARD_FEE_PERCENT}%)</span><span>{formatLkr(onlineFee)}</span></div>}
             <div className="flex justify-between"><span className="text-gray-400">Payment</span><span>{paymentLabel}</span></div>
           </div>
           <div className="flex justify-between items-baseline border-t border-gray-800 pt-4">

@@ -91,7 +91,7 @@ export function quoteWhatsAppText(q: Quote, link?: string) {
     `Name: ${q.customer.name || '-'}\nPhone: ${q.customer.phone || '-'}\n\n` +
     lines.join('\n') +
     `\n\nSubtotal: ${formatLkr(t.subtotal)}` +
-    (q.includeOnlineFee ? `\nOnline Order Fee (3%): ${formatLkr(t.onlineFee)}` : '') +
+    (q.includeOnlineFee ? `\nCard Payment Fee (3%): ${formatLkr(t.onlineFee)}` : '') +
     `\nTotal: ${formatLkr(t.total)}${t.hasUnpriced ? ' + items priced on request' : ''}` +
     `\nValid until: ${formatQuoteDate(quoteValidUntil(q.date))} (${QUOTE_VALID_DAYS} days)` +
     `\n\nPlease confirm availability.` +
@@ -289,7 +289,7 @@ export async function buildQuotePdf(q: Quote): Promise<Blob> {
     y += bold ? 8 : 6;
   };
   row('Subtotal', money(t.subtotal));
-  if (q.includeOnlineFee) row('Online Order Fee (3%)', money(t.onlineFee));
+  if (q.includeOnlineFee) row('Card Payment Fee (3%)', money(t.onlineFee));
   doc.setDrawColor(...RED);
   doc.setLineWidth(0.6);
   doc.line(W - M - 62, y - 3, W - M, y - 3);
@@ -332,7 +332,7 @@ export async function buildQuotePdf(q: Quote): Promise<Blob> {
     `This quotation is valid for ${QUOTE_VALID_DAYS} days from the date of issue (until ${formatQuoteDate(quoteValidUntil(q.date))}), subject to stock availability.`,
     'Prices are in Sri Lankan Rupees (LKR).',
     'This quotation was generated online by the customer. Please confirm with RD Computers before purchase.',
-    q.includeOnlineFee ? 'A 3% online order fee applies to orders placed through the website.' : '',
+    q.includeOnlineFee ? 'A 3% card payment fee applies only when paying by card.' : '',
   ].filter(Boolean);
   y += 5;
   for (const line of terms) {

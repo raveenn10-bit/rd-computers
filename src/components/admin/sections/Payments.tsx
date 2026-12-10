@@ -106,7 +106,7 @@ export function PaymentsSection({ ctx }: { ctx: AdminCtx }) {
           </div>
         </Card>
         <Card>
-          <Field label="Online order fee (%)" hint="Added to website orders. Use 0 for no fee.">
+          <Field label="Card payment fee (%)" hint="Added only when the customer pays by card at checkout. Not added to quotations or other payment methods. Use 0 for no fee.">
             <input type="number" min={0} max={20} step={0.5} className={`${inputCls} max-w-[160px]`}
               value={fee ?? ''} placeholder="3"
               onChange={(e) => setDraft({ ...draft, onlineFeePercent: e.target.value === '' ? null : Math.max(0, Math.min(20, Number(e.target.value))) })} />

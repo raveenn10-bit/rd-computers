@@ -148,8 +148,10 @@ export const BUSINESS_INFO = (() => {
   return b;
 })();
 
-/** Extra charge added to orders placed through the website (3%). */
+/** Card payment fee (3% by default). Applied only when the customer pays by card at checkout —
+ *  never on cart totals, quotations or other payment methods. */
 export const ONLINE_ORDER_FEE_RATE = SITE.onlineFeePercent / 100;
+export const CARD_FEE_PERCENT = SITE.onlineFeePercent;
 
 const ALL_PAYMENT_METHODS = [
   { id: 'cash', label: 'Cash', note: 'Pay in-store or cash on delivery' },
@@ -161,8 +163,8 @@ const ALL_PAYMENT_METHODS = [
 /** Payment methods switched on in the admin panel. */
 export const PAYMENT_METHODS = ALL_PAYMENT_METHODS.filter((m) => SITE.payments[m.id] !== false);
 
-export function calcOrderTotals(subtotal: number) {
-  const onlineFee = Math.round(subtotal * ONLINE_ORDER_FEE_RATE);
+export function calcOrderTotals(subtotal: number, paymentMethod?: string) {
+  const onlineFee = paymentMethod === 'card' ? Math.round(subtotal * ONLINE_ORDER_FEE_RATE) : 0;
   return { subtotal, onlineFee, total: subtotal + onlineFee };
 }
 

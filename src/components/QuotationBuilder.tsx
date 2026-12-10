@@ -38,7 +38,7 @@ export function QuotationBuilder() {
   const [items, setItems] = useState<QuoteItem[]>([]);
   const [ready, setReady] = useState(false);
   const [customer, setCustomer] = useState<QuoteCustomer>(EMPTY_CUSTOMER);
-  const [includeOnlineFee, setIncludeOnlineFee] = useState(true);
+  const [includeOnlineFee, setIncludeOnlineFee] = useState(false);
   const [busy, setBusy] = useState(false);
   // Quote number/date are random/time-based: create them on the client only (avoids a hydration mismatch).
   const [meta, setMeta] = useState<{ number: string; date: Date }>({ number: 'RD-Q-……', date: new Date('2026-01-01T00:00:00+05:30') });
@@ -207,7 +207,7 @@ export function QuotationBuilder() {
           </div>
           <label className="flex items-center gap-2 text-sm text-gray-700 pt-1">
             <input type="checkbox" checked={includeOnlineFee} onChange={(e) => setIncludeOnlineFee(e.target.checked)} className="accent-[#D71920] w-4 h-4" />
-            Include 3% online order fee (for orders placed online)
+            Add 3% card payment fee (only if the customer will pay by card)
           </label>
         </div>
 

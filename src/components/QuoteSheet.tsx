@@ -81,7 +81,7 @@ export function QuoteSheet({ quote, emptyText = 'No items — add products to bu
             <div className="mt-5 ml-auto max-w-xs space-y-1.5 text-sm">
               <div className="flex justify-between text-gray-500"><span>Subtotal</span><span className="text-[#101114]">{formatLkr(totals.subtotal)}</span></div>
               {quote.includeOnlineFee && (
-                <div className="flex justify-between text-gray-500"><span>Online Order Fee (3%)</span><span className="text-[#101114]">{formatLkr(totals.onlineFee)}</span></div>
+                <div className="flex justify-between text-gray-500"><span>Card Payment Fee (3%)</span><span className="text-[#101114]">{formatLkr(totals.onlineFee)}</span></div>
               )}
               <div className="flex justify-between border-t-2 border-[#D71920] pt-2 font-heading font-bold text-lg">
                 <span>Total</span><span>{formatLkr(totals.total)}</span>
@@ -105,7 +105,7 @@ export function QuoteSheet({ quote, emptyText = 'No items — add products to bu
                 <p>• Valid for {QUOTE_VALID_DAYS} days from the date of issue (until {formatQuoteDate(quoteValidUntil(quote.date))}), subject to stock availability.</p>
                 <p>• Prices are in Sri Lankan Rupees (LKR).</p>
                 <p>• Generated online by the customer — please confirm with RD Computers before purchase.</p>
-                {quote.includeOnlineFee && <p>• A 3% online order fee applies to orders placed through the website.</p>}
+                {quote.includeOnlineFee && <p>• A 3% card payment fee applies only when paying by card.</p>}
               </div>
               <div className="sm:col-span-2">
                 <p className="font-semibold text-[#101114] text-xs mb-1">Terms &amp; Conditions</p>
