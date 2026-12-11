@@ -17,6 +17,15 @@ export function CategoriesSection({ ctx }: { ctx: AdminCtx }) {
     ...added.filter((a) => !ctx.categories.some((c) => c.slug === a.slug)).map((a) => ({ slug: a.slug, name: a.name, parent: a.parent, count: 0 })),
   ];
   const tops = all.filter((c) => !c.parent);
+  // Main cards: every top-level category, plus any category that has its own sub-categories
+  // (e.g. Components under POS Items) so it also shows as a main category with its sub-categories.
+  const groups: typeof all = [];
+  const addGroup = (c: (typeof all)[number]) => {
+    if (groups.some((g) => g.slug === c.slug)) return;
+    groups.push(c);
+    all.filter((k) => k.parent === c.slug && all.some((x) => x.parent === k.slug)).forEach(addGroup);
+  };
+  tops.forEach(addGroup);
   const isAdded = (slug: string) => added.some((a) => a.slug === slug);
   const addCategory = () => {
     const name = newName.trim();
@@ -62,14 +71,14 @@ export function CategoriesSection({ ctx }: { ctx: AdminCtx }) {
           <input className={inputCls} placeholder="Category name, e.g. Routers" value={newName} onChange={(e) => setNewName(e.target.value)} />
           <select className={`${inputCls} sm:max-w-[260px]`} value={newParent} onChange={(e) => setNewParent(e.target.value)} aria-label="Put it under">
             <option value="">Main menu (top level)</option>
-            {tops.map((t) => <option key={t.slug} value={t.slug}>Under: {t.name}</option>)}
+            {groups.map((t) => <option key={t.slug} value={t.slug}>Under: {t.name}</option>)}
           </select>
           <button type="button" onClick={addCategory} className="h-11 px-5 shrink-0 rounded-lg bg-[#101114] text-white text-sm font-bold">Add</button>
         </div>
         <p className="mt-2 text-xs text-gray-500">Built-in categories can be hidden; categories you add can be deleted.</p>
       </Card>
       <div className="space-y-4">
-        {tops.map((t) => (
+        {groups.map((t) => (
           <Card key={t.slug} className="divide-y divide-gray-100">
             {row({ slug: t.slug, name: t.name, count: t.count })}
             {all.filter((c) => c.parent === t.slug).map((c) => row({ slug: c.slug, name: c.name, count: c.count, child: true }))}
