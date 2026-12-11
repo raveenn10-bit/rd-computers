@@ -6,6 +6,17 @@ import { ArrowRight, ChevronDown, ChevronRight, Percent } from 'lucide-react';
 import { TOP_LEVEL_CATEGORIES, getSubcategories } from '@/data/catalog';
 import { CategoryIcon } from '@/components/CategoryIcon';
 
+// Client's order (same as the Games Street style list): left column first, then right.
+const SUB_ORDER: Record<string, string[]> = {
+  'computer-components': ['processors', 'cpu-coolers', 'motherboards', 'memory-ram', 'optical-disk-drives', 'monitors-displays', 'hard-disk-drives', 'solid-state-drives', 'power-supplies', 'computer-casing', 'graphics-cards'],
+};
+function sortSubs<T extends { slug: string }>(parent: string, list: T[]): T[] {
+  const order = SUB_ORDER[parent];
+  if (!order) return list;
+  const rank = (s: string) => { const i = order.indexOf(s); return i < 0 ? order.length : i; };
+  return [...list].sort((a, b) => rank(a.slug) - rank(b.slug));
+}
+
 /** Desktop "All Categories" mega menu: top-level rail on the left, sub-categories of the hovered item on the right. */
 export function MegaMenu() {
   const [open, setOpen] = useState(false);
@@ -34,7 +45,7 @@ export function MegaMenu() {
   }, [open]);
 
   const activeCat = TOP_LEVEL_CATEGORIES.find((c) => c.slug === active) ?? TOP_LEVEL_CATEGORIES[0];
-  const subs = activeCat ? getSubcategories(activeCat.slug) : [];
+  const subs = activeCat ? sortSubs(activeCat.slug, getSubcategories(activeCat.slug)) : [];
 
   return (
     <div ref={wrapRef} className="relative" onMouseEnter={show} onMouseLeave={hide}>
@@ -97,30 +108,25 @@ export function MegaMenu() {
                   </Link>
                 </div>
                 {subs.length > 0 ? (
-                  <div className="mt-4 grid grid-cols-2 xl:grid-cols-3 gap-1.5">
+                  <ul className="mt-4 columns-2 gap-10">
                     {subs.map((s) => (
-                      <div key={s.slug}>
+                      <li key={s.slug} className="break-inside-avoid">
                         <Link
                           href={`/category/${s.slug}`}
                           onClick={() => setOpen(false)}
-                          className="group flex items-center gap-2.5 rounded-xl px-3 py-2.5 hover:bg-[#F6F7F9] transition"
+                          className="group flex items-center gap-2.5 py-2.5 text-[13px] font-semibold uppercase tracking-[0.06em] text-[#101114] hover:text-[#D71920] transition"
                         >
-                          <span className="grid place-items-center w-8 h-8 rounded-lg bg-[#F4F5F7] text-gray-600 group-hover:bg-[#D71920] group-hover:text-white transition">
-                            <CategoryIcon name={s.icon} className="w-4 h-4" />
-                          </span>
-                          <span className="flex-1 min-w-0">
-                            <span className="block text-sm font-medium leading-snug text-[#101114] group-hover:text-[#D71920]">{s.name}</span>
-                            <span className="block text-[11px] text-gray-400">{s.count > 0 ? `${s.count} product${s.count > 1 ? 's' : ''}` : 'Ask for availability'}</span>
-                          </span>
+                          <ChevronRight className="w-3.5 h-3.5 shrink-0 text-gray-400 group-hover:text-[#D71920] group-hover:translate-x-0.5 transition" />
+                          <span className="truncate">{s.name}</span>
                         </Link>
-                        {getSubcategories(s.slug).map((g) => (
-                          <Link key={g.slug} href={`/category/${g.slug}`} onClick={() => setOpen(false)} className="block ml-[3.4rem] py-0.5 text-xs text-gray-500 hover:text-[#D71920]">
+                        {activeCat.slug !== 'computer-components' && getSubcategories(s.slug).map((g) => (
+                          <Link key={g.slug} href={`/category/${g.slug}`} onClick={() => setOpen(false)} className="block pl-6 pb-1.5 text-xs text-gray-500 hover:text-[#D71920]">
                             {g.name}
                           </Link>
                         ))}
-                      </div>
+                      </li>
                     ))}
-                  </div>
+                  </ul>
                 ) : (
                   <p className="mt-6 text-sm text-gray-500">
                     Browse all {activeCat.name.toLowerCase()} or{' '}
