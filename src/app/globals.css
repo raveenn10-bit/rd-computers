@@ -622,3 +622,10 @@ html.dark .main-navbar a:hover { color: #FFFFFF !important; }
 html.dark footer :is(h3, h4) { color: var(--t-champagne) !important; letter-spacing: .14em; text-transform: uppercase; font-size: .8rem; }
 html.dark footer :is(p, li, a) { color: var(--t-muted) !important; }
 html.dark footer a:hover { color: #FFFFFF !important; }
+
+/* Dark mode: mega menu rail + other #F6F7F9 surfaces (were staying light with light text) */
+html.dark .bg-\[\#F6F7F9\] { background: #1C0C14 !important; }
+html.dark .hover\:bg-\[\#F6F7F9\]:hover { background-color: var(--d-soft) !important; }
+html.dark .bg-\[\#F6F7F9\] a { color: var(--d-text); }
+html.dark .bg-\[\#F6F7F9\] a:hover, html.dark .bg-\[\#F6F7F9\] a.text-\[\#D71920\] { color: #E8879D; }
+html.dark .border-gray-200\/70 { border-color: var(--d-line) !important; }
