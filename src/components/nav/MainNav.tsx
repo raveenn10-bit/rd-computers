@@ -96,7 +96,7 @@ function NavDropdown({ item, isCurrent }: { item: NavItem; isCurrent: (h: string
         }`}
       >
         <div role="menu" aria-label={item.label}
-          className="w-72 rounded-2xl border border-gray-200 bg-white p-2 shadow-[0_24px_60px_-20px_rgba(16,17,20,0.4)]">
+          className={`${item.columns === 2 ? 'w-[520px] grid grid-flow-col grid-rows-6 gap-x-2' : 'w-72'} rounded-2xl border border-gray-200 bg-white p-2 shadow-[0_24px_60px_-20px_rgba(16,17,20,0.4)]`}>
           {item.items.map((l) => (
             <DropdownLink key={l.label} link={l} current={isCurrent(l.href, true)} onNavigate={() => setOpen(false)} />
           ))}
