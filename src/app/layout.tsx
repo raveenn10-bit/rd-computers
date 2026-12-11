@@ -9,13 +9,9 @@ import { MobileBottomNav } from '@/components/MobileBottomNav';
 import { CompareBar } from '@/components/CompareBar';
 import { WhatsAppFloat } from '@/components/WhatsAppFloat';
 import { ScrollFX } from '@/components/ScrollFX';
-import { SmoothScroll } from '@/components/motion/SmoothScroll';
+import { DeferredDecor } from '@/components/DeferredDecor';
 import { ScrollProgress } from '@/components/motion/ScrollProgress';
-import { SnowFall } from '@/components/christmas/SnowFall';
-import { SantaFlight } from '@/components/christmas/SantaFlight';
-import { GoldSparkles } from '@/components/christmas/GoldSparkles';
 import { XmasDefs } from '@/components/christmas/Decor';
-import { Suspense } from 'react';
 import { SEO_KEYWORDS, SITE_URL } from '@/lib/seo';
 import { LiveCatalogProvider } from '@/components/LiveCatalogProvider';
 
@@ -128,13 +124,8 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           <MobileBottomNav />
           <WhatsAppFloat />
         </LiveCatalogProvider>
-        <Suspense>
-          <SnowFall />
-        </Suspense>
-        <SantaFlight />
-        <GoldSparkles />
+        <DeferredDecor />
         <ScrollFX />
-        <SmoothScroll />
         <ScrollProgress />
       </body>
     </html>

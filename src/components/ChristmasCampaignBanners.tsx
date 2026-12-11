@@ -46,7 +46,7 @@ export function ChristmasCampaignBanners() {
   return (
     <section aria-label="Christmas promotions" className="max-w-[1500px] mx-auto px-3 sm:px-4 py-8 sm:py-12">
       <div className="space-y-4 sm:space-y-6">
-        {campaigns.map((campaign, index) => (
+        {campaigns.map((campaign) => (
           <Link
             key={campaign.id}
             href={campaign.href}
@@ -57,7 +57,6 @@ export function ChristmasCampaignBanners() {
                 src={campaign.mobile}
                 alt={campaign.title}
                 fill
-                priority={index === 0}
                 sizes="100vw"
                 className="object-cover transition-transform duration-700 ease-out group-hover:scale-[1.015]"
               />
@@ -67,7 +66,6 @@ export function ChristmasCampaignBanners() {
                 src={campaign.desktop}
                 alt={campaign.title}
                 fill
-                priority={index === 0}
                 sizes="(max-width: 1536px) 100vw, 1500px"
                 className="object-cover transition-transform duration-700 ease-out group-hover:scale-[1.015]"
               />

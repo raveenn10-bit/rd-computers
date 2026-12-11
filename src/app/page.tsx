@@ -1,21 +1,22 @@
 'use client';
 
 import Image from 'next/image';
+import dynamic from 'next/dynamic';
 import Link from 'next/link';
 import { useState } from 'react';
 import { ArrowRight, Gift, ShieldCheck, Laptop, Cpu } from 'lucide-react';
 import { HeroSlider } from '@/components/HeroSlider';
 import { ProductCard } from '@/components/ProductCard';
-import { QuickViewModal } from '@/components/QuickViewModal';
-import { CustomPCBuilder } from '@/components/CustomPCBuilder';
+const QuickViewModal = dynamic(() => import('@/components/QuickViewModal').then((m) => m.QuickViewModal), { ssr: false });
+const CustomPCBuilder = dynamic(() => import('@/components/CustomPCBuilder').then((m) => m.CustomPCBuilder));
 import { ChristmasSale } from '@/components/christmas/ChristmasSale';
 import { Bells, Bokeh, ChristmasTree, FairyLights, GiftStack } from '@/components/christmas/Decor';
 import { PromoVideoHero } from '@/components/PromoVideoHero';
 import { TOP_LEVEL_CATEGORIES, SERVICES, Product } from '@/data/catalog';
 import { useLiveProducts } from '@/components/LiveCatalogProvider';
-import { BrandShowcase } from '@/components/BrandShowcase';
-import { ChristmasCampaignBanners } from '@/components/ChristmasCampaignBanners';
-import { FaqSection } from '@/components/FaqSection';
+const BrandShowcase = dynamic(() => import('@/components/BrandShowcase').then((m) => m.BrandShowcase));
+const ChristmasCampaignBanners = dynamic(() => import('@/components/ChristmasCampaignBanners').then((m) => m.ChristmasCampaignBanners));
+const FaqSection = dynamic(() => import('@/components/FaqSection').then((m) => m.FaqSection));
 
 export default function HomePage() {
   const [quickViewProduct, setQuickViewProduct] = useState<Product | null>(null);
@@ -214,7 +215,7 @@ export default function HomePage() {
       </section>
 
       <FaqSection />
-      <QuickViewModal product={quickViewProduct} onClose={() => setQuickViewProduct(null)} />
+      {quickViewProduct && <QuickViewModal product={quickViewProduct} onClose={() => setQuickViewProduct(null)} />}
     </div>
   );
 }
