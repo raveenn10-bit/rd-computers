@@ -40,7 +40,7 @@ export function ShopInfoSection({ ctx }: { ctx: AdminCtx }) {
       <Card className={`flex items-center justify-between gap-4 ${draft.maintenance ? 'border-2 border-[#D71920]' : ''}`}>
         <div>
           <h2 className="font-heading font-bold text-lg">Maintenance mode</h2>
-          <p className="text-sm text-gray-500">{draft.maintenance ? 'ON — visitors see the "Under maintenance" page. Admin still works.' : 'OFF — the website is open to everyone.'} Save to apply (about 1–2 minutes).</p>
+          <p className="text-sm text-gray-500">{draft.maintenance ? 'ON — visitors see the "Under maintenance" page. Admin still works.' : 'OFF — the website is open to everyone.'} Save to apply (within about 20 seconds).</p>
         </div>
         <button type="button" role="switch" aria-checked={!!draft.maintenance} onClick={() => setDraft({ ...draft, maintenance: !draft.maintenance })}
           className={`relative h-8 w-14 shrink-0 rounded-full transition ${draft.maintenance ? 'bg-[#D71920]' : 'bg-gray-300'}`}>
