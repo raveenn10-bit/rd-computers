@@ -3,6 +3,7 @@
 import Image from 'next/image';
 import { useMemo, useState } from 'react';
 import type { AdminCtx, CatalogItem } from '@/components/admin/AdminApp';
+import { categoryGroups } from '@/lib/admin/category-options';
 import type { AddedProduct, ProductEdit, ProductsFile, StockCode } from '@/data/admin-types';
 import { Card, Field, SaveBar, SectionHeader, STOCK_FROM_LABEL, STOCK_OPTIONS, Toggle, fmtRs, inputCls, parseRs, textareaCls, useDraft } from '@/components/admin/ui';
 
@@ -175,25 +176,11 @@ export function ProductsSection({ ctx }: { ctx: AdminCtx }) {
             <Field label="Brand"><input className={inputCls} value={f.brand} onChange={(e) => set({ brand: e.target.value })} placeholder="e.g. HP" /></Field>
             <Field label="Category">
               <select className={inputCls} value={f.category} onChange={(e) => set({ category: e.target.value })}>
-                {ctx.categories.filter((c) => !c.parent).map((top) => {
-                  // Show every level (e.g. POS Items → Components → Processors), not just direct children.
-                  const rows: { slug: string; name: string; depth: number }[] = [];
-                  const walk = (parent: string, depth: number, seen: Set<string>) => {
-                    for (const c of ctx.categories.filter((x) => x.parent === parent)) {
-                      if (seen.has(c.slug)) continue;
-                      seen.add(c.slug);
-                      rows.push({ slug: c.slug, name: c.name, depth });
-                      walk(c.slug, depth + 1, seen);
-                    }
-                  };
-                  walk(top.slug, 0, new Set([top.slug]));
-                  return (
-                    <optgroup key={top.slug} label={top.name}>
-                      <option value={top.slug}>{top.name} (general)</option>
-                      {rows.map((c) => <option key={c.slug} value={c.slug}>{`${'   '.repeat(c.depth)}${c.depth ? '↳ ' : ''}${c.name}`}</option>)}
-                    </optgroup>
-                  );
-                })}
+                {categoryGroups(ctx.categories).map((g) => (
+                  <optgroup key={g.key} label={g.label}>
+                    {g.options.map((o) => <option key={o.value} value={o.value}>{o.label}</option>)}
+                  </optgroup>
+                ))}
               </select>
             </Field>
           </div>
