@@ -3,7 +3,7 @@
 import Link from 'next/link';
 import { usePathname, useSearchParams } from 'next/navigation';
 import { useEffect, useRef, useState } from 'react';
-import { ChevronDown, ChevronRight } from 'lucide-react';
+import { ChevronDown } from 'lucide-react';
 import { MAIN_NAV, type NavItem, type NavLink } from '@/data/nav';
 import { CategoryIcon } from '@/components/CategoryIcon';
 import { SocialIcon } from '@/components/BrandLogo';
@@ -96,14 +96,8 @@ function NavDropdown({ item, isCurrent }: { item: NavItem; isCurrent: (h: string
         }`}
       >
         <div role="menu" aria-label={item.label}
-          className={`${item.columns === 2 ? 'w-[460px] grid grid-flow-col grid-rows-6 gap-x-6 px-5 py-3' : 'w-72 p-2'} rounded-2xl border border-gray-200 bg-white shadow-[0_24px_60px_-20px_rgba(16,17,20,0.4)]`}>
-          {item.items.map((l) => item.columns === 2 ? (
-            <Link key={l.label} role="menuitem" href={l.href} onClick={() => setOpen(false)}
-              className={`group/c flex items-center gap-2 h-10 text-[13px] font-semibold uppercase tracking-[0.06em] whitespace-nowrap transition hover:text-[#D71920] ${isCurrent(l.href, true) ? 'text-[#D71920]' : 'text-[#101114]'}`}>
-              <ChevronRight className="w-3.5 h-3.5 shrink-0 text-gray-400 transition group-hover/c:translate-x-0.5 group-hover/c:text-[#D71920]" aria-hidden />
-              {l.label}
-            </Link>
-          ) : (
+          className={`${item.columns === 2 ? 'w-[520px] grid grid-flow-col grid-rows-6 gap-x-2' : 'w-72'} rounded-2xl border border-gray-200 bg-white p-2 shadow-[0_24px_60px_-20px_rgba(16,17,20,0.4)]`}>
+          {item.items.map((l) => (
             <DropdownLink key={l.label} link={l} current={isCurrent(l.href, true)} onNavigate={() => setOpen(false)} />
           ))}
         </div>
