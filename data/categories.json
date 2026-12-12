@@ -565,6 +565,22 @@
     "note": "New category requested by client (not on live site)"
   },
   {
+    "slug": "pen-drives",
+    "name": "Pen Drives",
+    "parent": "peripherals",
+    "aliases": [
+      "usb flash drive",
+      "flash drive",
+      "pendrive"
+    ],
+    "alsoIn": [],
+    "wpId": null,
+    "productCount": 0,
+    "sourceUrl": null,
+    "newPath": "/category/pen-drives",
+    "note": "New category requested by client (Aloka, 2026-12-12)"
+  },
+  {
     "slug": "ups",
     "name": "UPS",
     "parent": null,

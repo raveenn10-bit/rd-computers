@@ -284,6 +284,7 @@ const CATEGORY_META: Record<string, Meta> = {
   'headset-stands': { image: IMG.periph, description: 'Headset stands', icon: 'Headset' },
   'gaming-controllers': { image: IMG.periph, description: 'Gaming controllers', icon: 'Gamepad2' },
   'external-hard-drives': { image: IMG.periph, description: 'External hard drives', icon: 'HardDrive' },
+  'pen-drives': { image: IMG.periph, description: 'USB pen drives and flash drives', icon: 'Usb' },
   webcams: { image: IMG.periph, description: 'Webcams', icon: 'Webcam' },
   microphones: { image: IMG.periph, description: 'Microphones', icon: 'Mic' },
   ups: { image: '/images/products/ups/48-dcp-1200va-ups.webp', description: 'UPS power backup for PCs & offices', icon: 'BatteryCharging' },
