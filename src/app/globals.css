@@ -629,6 +629,3 @@ html.dark .hover\:bg-\[\#F6F7F9\]:hover { background-color: var(--d-soft) !impor
 html.dark .bg-\[\#F6F7F9\] a { color: var(--d-text); }
 html.dark .bg-\[\#F6F7F9\] a:hover, html.dark .bg-\[\#F6F7F9\] a.text-\[\#D71920\] { color: #E8879D; }
 html.dark .border-gray-200\/70 { border-color: var(--d-line) !important; }
-
-/* Elegant serif for main headings only (hero + section titles); body, nav, prices stay sans */
-:is(h1, h2).font-heading, main section h1 { font-family: var(--font-elegant), Georgia, serif !important; font-weight: 600; letter-spacing: -0.012em; }
