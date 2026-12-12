@@ -642,3 +642,13 @@ html.dark .border-gray-200\/70 { border-color: var(--d-line) !important; }
 .admin-selvo .bg-\[\#D71920\]\/10 { background-color: #DDF6E7; }
 .admin-selvo .border-\[\#D71920\] { border-color: #34C77B; }
 @media (prefers-reduced-motion: reduce) { .admin-selvo .admin-fade { animation: none; } }
+/* Admin mobile: same Selvo look on phones */
+@media (max-width: 1023px) {
+  .admin-selvo > div { padding: 10px; }
+  .admin-selvo header { margin: 0 0 12px; border: 1px solid #E4E7E1; border-radius: 18px; background: rgba(255,255,255,.85); }
+  .admin-selvo main { padding-left: 4px !important; padding-right: 4px !important; padding-top: 4px !important; }
+  .admin-selvo aside > div { border-radius: 0 22px 22px 0; box-shadow: 0 20px 60px -20px rgba(0,0,0,.4); }
+  .admin-selvo aside:not(.hidden) > div { animation: adminSlide .25s cubic-bezier(.2,.7,.2,1) both; }
+  .admin-selvo .grid { gap: 10px; }
+}
+@keyframes adminSlide { from { transform: translateX(-24px); opacity: 0; } to { transform: none; opacity: 1; } }

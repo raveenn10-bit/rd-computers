@@ -96,9 +96,9 @@ export function Dashboard({ ctx }: { ctx: AdminCtx }) {
     <div className="max-w-[1180px]">
       <div className="flex flex-wrap items-center justify-between gap-4">
         <div>
-          <span className="inline-flex items-center gap-2 text-[11px] font-bold uppercase tracking-[0.18em] text-[#D71920]"><span className="w-1.5 h-1.5 rounded-full bg-[#D71920]" />Store overview</span>
-          <h1 className="mt-2 font-heading font-bold text-3xl sm:text-4xl tracking-tight">Dashboard</h1>
-          <p className="mt-1 text-sm sm:text-base text-gray-500">Welcome back. Here is what is happening across your website today.</p>
+          <span className="text-xs text-gray-500" suppressHydrationWarning>{new Date().toLocaleDateString('en-GB', { weekday: 'long', day: 'numeric', month: 'long', timeZone: 'Asia/Colombo' })}</span>
+          <h1 className="mt-1 font-heading font-semibold text-[26px] sm:text-4xl tracking-[-0.02em]" suppressHydrationWarning>{greeting()} 👋</h1>
+          <p className="mt-1 text-sm sm:text-base text-gray-500">Here is what is happening across RD Computers today.</p>
         </div>
         <div className="flex flex-wrap gap-2">
           <button type="button" onClick={() => ctx.go('products', '__new__')} className="h-11 px-5 rounded-xl border border-gray-300 bg-white text-sm font-semibold hover:border-[#101114] transition">+ New Product</button>
@@ -206,4 +206,11 @@ export function Dashboard({ ctx }: { ctx: AdminCtx }) {
       <p className="mt-6 text-xs text-gray-400">Sales and profit figures use the records saved under Sales & Profit. Product and category figures use the live website catalogue.</p>
     </div>
   );
+}
+
+function greeting() {
+  const h = Number(new Date().toLocaleString('en-GB', { hour: 'numeric', hour12: false, timeZone: 'Asia/Colombo' }));
+  if (h < 12) return 'Good morning';
+  if (h < 17) return 'Good afternoon';
+  return 'Good evening';
 }
