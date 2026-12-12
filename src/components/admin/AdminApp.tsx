@@ -169,41 +169,41 @@ export function AdminApp() {
   }, []);
 
   return (
-    <div data-lenis-prevent className="fixed inset-0 z-[100] overflow-y-auto text-[#101114] bg-[#f3f4f6]">
+    <div data-lenis-prevent className="admin-selvo fixed inset-0 z-[100] overflow-y-auto text-[#101114] bg-[#EEF0EB]">
       <div className="mx-auto max-w-[1500px] p-0 lg:p-5">
-        <div className="min-h-screen lg:min-h-[calc(100vh-40px)] lg:rounded-[26px] lg:bg-white lg:border lg:border-gray-200 lg:shadow-[0_24px_70px_-38px_rgba(16,17,20,0.45)] lg:grid lg:grid-cols-[270px_1fr] overflow-hidden">
+        <div className="min-h-screen lg:min-h-[calc(100vh-40px)] lg:grid lg:grid-cols-[240px_1fr] lg:gap-4">
           {/* Sidebar */}
           <aside className={`${authedReady ? '' : 'lg:hidden'} ${navOpen ? 'fixed inset-0 z-[140] bg-black/40 lg:static lg:bg-transparent' : 'hidden lg:block'}`} onClick={(e) => e.target === e.currentTarget && setNavOpen(false)}>
-            <div className="h-full w-[270px] lg:w-auto bg-white border-r border-gray-100 p-5 flex flex-col">
+            <div className="h-full lg:h-[calc(100vh-40px)] lg:sticky lg:top-5 w-[250px] lg:w-auto bg-white lg:rounded-[22px] lg:border lg:border-[#E4E7E1] lg:shadow-[0_10px_40px_-30px_rgba(16,17,20,0.35)] p-4 flex flex-col overflow-y-auto">
               <div className="flex items-center gap-3 px-2 py-1">
-                <Image src="/images/rd-logo-stacked.webp" alt="RD Computers" width={640} height={317} className="h-10 w-auto" />
+                <Image src="/images/rd-logo-stacked.webp" alt="RD Computers" width={640} height={317} className="h-8 w-auto" />
                 <span className="rounded-full bg-[#D71920]/10 px-2.5 py-1 text-[10px] font-bold text-[#D71920] uppercase tracking-[0.16em]">Admin</span>
               </div>
-              <p className="mt-8 px-3 text-[10px] font-bold uppercase tracking-[0.18em] text-gray-400">Workspace</p>
-              <nav className="mt-3 space-y-1.5" aria-label="Admin sections">
+              <p className="mt-6 px-3 text-[10px] font-semibold uppercase tracking-[0.16em] text-gray-400">Workspace</p>
+              <nav className="mt-2 space-y-0.5" aria-label="Admin sections">
                 {TILES.map((t) => {
                   const active = view === t.id;
                   return (
                     <button key={t.id} type="button" onClick={() => { ctx?.go(t.id); setNavOpen(false); }}
-                      className={`w-full flex items-center gap-3 h-11 px-3.5 rounded-xl text-sm font-semibold transition ${active ? 'bg-[#101114] text-white shadow-lg shadow-black/10' : 'text-gray-600 hover:bg-gray-100 hover:text-[#101114]'}`}>
-                      <CategoryIcon name={t.icon} className="w-[18px] h-[18px]" /> {t.title}
+                      className={`w-full flex items-center gap-2.5 h-9 px-3 rounded-[10px] text-[13px] font-medium transition-all duration-200 ${active ? 'bg-[#101114] text-white shadow-md shadow-black/15' : 'text-gray-600 hover:bg-[#F1F3EF] hover:text-[#101114]'}`}>
+                      <CategoryIcon name={t.icon} className="w-4 h-4" /> {t.title}
                       {t.id === 'products' && ctx && <span className={`ml-auto text-xs ${active ? 'text-white/70' : 'text-gray-400'}`}>{ctx.catalog.length}</span>}
                     </button>
                   );
                 })}
               </nav>
               <div className="mt-auto pt-6 space-y-2">
-                <button type="button" onClick={() => { ctx?.go('products', '__new__'); setNavOpen(false); }} className="w-full h-11 rounded-xl bg-[#D71920] text-white text-sm font-semibold hover:bg-[#B01218] transition shadow-lg shadow-red-900/10">+ Add Product</button>
+                <button type="button" onClick={() => { ctx?.go('products', '__new__'); setNavOpen(false); }} className="w-full h-10 rounded-full bg-[#101114] text-white text-sm font-semibold hover:bg-black transition shadow-md shadow-black/15">+ Add Product</button>
                 <a href="/" target="_blank" rel="noopener noreferrer" className="block text-center text-sm font-semibold text-gray-500 hover:text-[#101114] py-2">View website ↗</a>
                 <button type="button" onClick={logout} className="w-full text-sm font-semibold text-gray-500 hover:text-red-600 py-2">Log out</button>
               </div>
             </div>
           </aside>
 
-          <div className="min-w-0">
+          <div className="min-w-0 lg:rounded-[22px] lg:bg-[#F7F8F5] lg:border lg:border-[#E4E7E1] lg:shadow-[0_10px_40px_-30px_rgba(16,17,20,0.35)] lg:overflow-hidden">
             {/* Top bar */}
-            <header className="sticky top-0 z-20 bg-white/90 backdrop-blur-xl border-b border-gray-100">
-              <div className="px-4 sm:px-6 lg:px-8 h-16 lg:h-20 flex items-center gap-3">
+            <header className="sticky top-0 z-20 bg-[#F7F8F5]/85 backdrop-blur-xl border-b border-[#E4E7E1]">
+              <div className="px-4 sm:px-6 lg:px-8 h-16 flex items-center gap-3">
                 {authedReady && (
                   <button type="button" onClick={() => setNavOpen(true)} className="lg:hidden w-10 h-10 rounded-lg border border-gray-200 grid place-items-center" aria-label="Open menu">☰</button>
                 )}
@@ -211,12 +211,12 @@ export function AdminApp() {
                 {authedReady && (
                   <form className="ml-auto flex-1 max-w-sm" onSubmit={(e) => { e.preventDefault(); const q = new FormData(e.currentTarget).get('q') as string; ctx?.go('products', q); }}>
                     <input name="q" placeholder="Search products…" aria-label="Search products"
-                      className="w-full h-11 px-4 rounded-full bg-white border border-gray-200 text-sm focus:outline-none focus:ring-2 focus:ring-[#D71920]/30" />
+                      className="w-full h-9 px-4 rounded-full bg-white border border-[#E4E7E1] text-[13px] focus:outline-none focus:ring-2 focus:ring-[#9BE5B8]" />
                   </form>
                 )}
                 {authedReady && (
                   <div className="hidden sm:flex items-center gap-2 pl-2">
-                    <span className="w-10 h-10 rounded-full bg-[#D71920] text-white grid place-items-center font-bold">A</span>
+                    <span className="w-9 h-9 rounded-full bg-[#C9F2D8] text-[#0F5132] grid place-items-center text-sm font-bold ring-2 ring-white">A</span>
                     <span className="leading-tight"><span className="block text-sm font-semibold">Admin</span><span className="block text-xs text-gray-500">RD Computers</span></span>
                   </div>
                 )}
@@ -229,7 +229,7 @@ export function AdminApp() {
               )}
             </header>
 
-            <main className="px-4 sm:px-6 lg:px-8 py-6 pb-32">
+            <main key={view} className="admin-fade px-4 sm:px-6 lg:px-8 py-6 pb-32">
               {!status && <p className="text-gray-500">Loading…</p>}
               {status && !status.configured.password && <SetupNotice />}
 

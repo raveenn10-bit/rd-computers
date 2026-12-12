@@ -629,3 +629,16 @@ html.dark .hover\:bg-\[\#F6F7F9\]:hover { background-color: var(--d-soft) !impor
 html.dark .bg-\[\#F6F7F9\] a { color: var(--d-text); }
 html.dark .bg-\[\#F6F7F9\] a:hover, html.dark .bg-\[\#F6F7F9\] a.text-\[\#D71920\] { color: #E8879D; }
 html.dark .border-gray-200\/70 { border-color: var(--d-line) !important; }
+
+/* Admin: "Selvo" style — soft off-white, black pills, mint accents, gentle page fade */
+.admin-selvo { font-feature-settings: 'cv11', 'ss01'; }
+.admin-selvo .admin-fade { animation: adminFade .35s cubic-bezier(.2,.7,.2,1) both; }
+@keyframes adminFade { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+.admin-selvo input:not([type=checkbox]):not([type=radio]), .admin-selvo select, .admin-selvo textarea { border-color: #E4E7E1; border-radius: 12px; }
+.admin-selvo input:focus, .admin-selvo select:focus, .admin-selvo textarea:focus { --tw-ring-color: #9BE5B8 !important; border-color: #9BE5B8; }
+.admin-selvo .bg-\[\#D71920\] { background-color: #101114; }
+.admin-selvo .hover\:bg-\[\#B01218\]:hover { background-color: #000; }
+.admin-selvo .text-\[\#D71920\] { color: #1F9D5C; }
+.admin-selvo .bg-\[\#D71920\]\/10 { background-color: #DDF6E7; }
+.admin-selvo .border-\[\#D71920\] { border-color: #34C77B; }
+@media (prefers-reduced-motion: reduce) { .admin-selvo .admin-fade { animation: none; } }

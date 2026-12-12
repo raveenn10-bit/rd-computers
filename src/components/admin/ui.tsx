@@ -32,7 +32,7 @@ export function Toggle({ checked, onChange, label, hint }: { checked: boolean; o
         <span className="block text-sm font-semibold text-[#101114]">{label}</span>
         {hint && <span className="block text-xs text-gray-500 mt-0.5">{hint}</span>}
       </span>
-      <span className={`relative shrink-0 w-12 h-7 rounded-full transition ${checked ? 'bg-emerald-500' : 'bg-gray-300'}`}>
+      <span className={`relative shrink-0 w-12 h-7 rounded-full transition ${checked ? 'bg-[#34C77B]' : 'bg-gray-300'}`}>
         <span className={`absolute top-0.5 w-6 h-6 rounded-full bg-white shadow transition-all ${checked ? 'left-[22px]' : 'left-0.5'}`} />
       </span>
     </button>
@@ -46,10 +46,10 @@ export function SaveBar({ dirty, saving, onSave, onReset, disabled }: { dirty: b
       <div className="max-w-4xl mx-auto flex items-center justify-between gap-3">
         <p className="text-sm font-medium text-[#101114]">You have unsaved changes</p>
         <div className="flex gap-2">
-          <button type="button" onClick={onReset} disabled={saving} className="h-11 px-4 rounded-lg border border-gray-300 text-sm font-semibold hover:bg-gray-50 disabled:opacity-50">
+          <button type="button" onClick={onReset} disabled={saving} className="h-10 px-4 rounded-full border border-[#E4E7E1] bg-white text-sm font-medium hover:bg-[#F1F3EF] disabled:opacity-50">
             Undo
           </button>
-          <button type="button" onClick={onSave} disabled={saving || disabled} className="h-11 px-5 rounded-lg bg-[#D71920] text-white text-sm font-bold hover:bg-[#B01218] disabled:opacity-50">
+          <button type="button" onClick={onSave} disabled={saving || disabled} className="h-10 px-5 rounded-full bg-[#101114] text-white text-sm font-semibold hover:bg-black disabled:opacity-50">
             {saving ? 'Saving…' : 'Save & publish'}
           </button>
         </div>
@@ -61,15 +61,15 @@ export function SaveBar({ dirty, saving, onSave, onReset, disabled }: { dirty: b
 export function SectionHeader({ title, sub, onBack }: { title: string; sub?: string; onBack: () => void }) {
   return (
     <div className="mb-6">
-      <button type="button" onClick={onBack} className="text-sm font-semibold text-[#D71920] hover:underline">← Back to dashboard</button>
-      <h1 className="mt-2 font-heading font-bold text-2xl sm:text-3xl text-[#101114]">{title}</h1>
+      <button type="button" onClick={onBack} className="text-xs font-medium text-gray-500 hover:text-[#101114]">← Workspace / <span className="text-[#101114]">Dashboard</span></button>
+      <h1 className="mt-2 font-heading font-semibold tracking-[-0.02em] text-2xl sm:text-[28px] text-[#101114]">{title}</h1>
       {sub && <p className="mt-1 text-sm text-gray-600">{sub}</p>}
     </div>
   );
 }
 
 export function Card({ children, className = '' }: { children: ReactNode; className?: string }) {
-  return <div className={`rounded-2xl border border-gray-200 bg-white p-4 sm:p-6 ${className}`}>{children}</div>;
+  return <div className={`rounded-[18px] border border-[#E4E7E1] bg-white p-4 sm:p-6 shadow-[0_8px_30px_-26px_rgba(16,17,20,0.4)] ${className}`}>{children}</div>;
 }
 
 export const STOCK_OPTIONS = [
