@@ -49,6 +49,7 @@ export default async function ProductDetailPage({ params }: { params: Promise<{ 
         '@type': 'Offer',
         priceCurrency: 'LKR',
         price: product.priceLkr,
+        priceValidUntil: `${new Date().getFullYear() + 1}-12-31`,
         availability: STOCK_META[product.stockStatus].schema,
         itemCondition: product.condition === 'Used' ? 'https://schema.org/UsedCondition' : 'https://schema.org/NewCondition',
         url: `${SITE_URL}/product/${product.slug}`,
