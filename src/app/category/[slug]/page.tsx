@@ -1,7 +1,8 @@
 import type { Metadata } from 'next';
 import { SITE_URL } from '@/lib/seo';
 import { notFound } from 'next/navigation';
-import { getCategoryPath, CATEGORIES } from '@/data/catalog';
+import { getCategoryPath, CATEGORIES, getDescendantSlugs } from '@/data/catalog';
+import { getLiveProducts } from '@/lib/live-products';
 import { CatalogBrowser } from '@/components/CatalogBrowser';
 
 export function generateStaticParams() {
@@ -31,9 +32,21 @@ export default async function CategoryPage({ params }: { params: Promise<{ slug:
     })),
   };
 
+  // ItemList schema: lets Google / AI answers see which products (and prices) this category has.
+  const slugs = new Set([category.slug, ...getDescendantSlugs(category.slug)]);
+  const items = (await getLiveProducts().catch(() => [])).filter((p) => slugs.has(p.categorySlug)).slice(0, 30);
+  const itemListLd = {
+    '@context': 'https://schema.org',
+    '@type': 'ItemList',
+    name: `${category.name} prices in Sri Lanka — RD Computers`,
+    numberOfItems: items.length,
+    itemListElement: items.map((p, i) => ({ '@type': 'ListItem', position: i + 1, url: `${SITE_URL}/product/${p.slug}`, name: p.name })),
+  };
+
   return (
     <>
     <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbLd) }} />
+    {items.length > 0 && <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(itemListLd) }} />}
     <CatalogBrowser
       title={category.name}
       subtitle={category.description}

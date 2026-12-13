@@ -68,6 +68,22 @@ export default async function ProductDetailPage({ params }: { params: Promise<{ 
     ].map((c, i) => ({ '@type': 'ListItem', position: i + 1, ...c })),
   };
 
+  // AEO / AI answers: short, question-based facts about this product (visible + FAQPage schema).
+  const priceText = product.priceLkr === null ? 'available on request (call or WhatsApp 077 393 5750)' : formatLkr(product.priceLkr);
+  const stockText = product.stockStatus === 'In Stock' ? 'in stock' : product.stockStatus === 'Pre-Order' ? 'available on pre-order (arranged within 1 day)' : 'currently out of stock — ask us for the next arrival';
+  const faqs = [
+    { q: `What is the price of ${product.name} in Sri Lanka?`, a: `The ${product.name} price in Sri Lanka at RD Computers, Minuwangoda is ${priceText}. Prices are updated on this page.` },
+    { q: `Is ${product.name} available in stock?`, a: `${product.name} is ${stockText} at RD Computers, 21/A Siriwardhana Road, Minuwangoda. Opening hours: 9.30 AM – 6.30 PM.` },
+    { q: `Where can I buy ${product.name} near Gampaha or Negombo?`, a: `You can buy it at RD Computers in Minuwangoda (Gampaha District), or order online on rdcomputers.lk and via WhatsApp with island-wide delivery.` },
+    { q: `Can I buy ${product.name} on installments?`, a: `Yes. RD Computers accepts cash, bank transfer, card and KOKO (pay in 3 installments).` },
+    ...(product.keySpecs.length ? [{ q: `What are the main specs of ${product.name}?`, a: `${product.keySpecs.join(', ')}.` }] : []),
+  ];
+  const faqLd = {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: faqs.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })),
+  };
+
   const waUrl = buildWhatsAppOrderUrl(
     `Hello RD Computers, I want to order:\n• ${product.name}\n• ${product.priceLkr === null ? 'Please send the price and availability' : `Price: ${formatLkr(product.priceLkr)}`}`
   );
@@ -76,6 +92,7 @@ export default async function ProductDetailPage({ params }: { params: Promise<{ 
     <div className="max-w-7xl mx-auto px-4 py-10">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbLd) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqLd) }} />
       <div className="text-xs text-gray-500 mb-6 flex items-center gap-2">
         <Link href="/" className="hover:text-[#D71920]">Home</Link>
         <span>/</span>
@@ -92,6 +109,7 @@ export default async function ProductDetailPage({ params }: { params: Promise<{ 
             {product.brand && <BrandLogo brand={product.brand} size={18} />}{product.condition && <span>{product.condition}</span>}
           </span>
           <h1 className="font-heading font-bold text-3xl text-[#101114] mt-1">{product.name}</h1>
+          <p className="mt-2 text-sm text-gray-600">{product.name} price in Sri Lanka: <strong className="text-[#101114]">{priceText}</strong> at RD Computers, Minuwangoda — {stockText}.</p>
           {product.keySpecs.length > 0 && (
             <ul className="mt-3 flex flex-wrap gap-2" aria-label="Key specifications">
               {product.keySpecs.map((k) => (
@@ -149,6 +167,20 @@ export default async function ProductDetailPage({ params }: { params: Promise<{ 
           </div>
         </div>
       </div>
+
+      <section className="mt-12 max-w-3xl" aria-labelledby="product-faq">
+        <h2 id="product-faq" className="font-heading font-bold text-xl text-[#101114]">Questions about {product.name}</h2>
+        <div className="mt-4 divide-y divide-gray-200 border-y border-gray-200">
+          {faqs.map((f) => (
+            <details key={f.q} className="group py-3">
+              <summary className="cursor-pointer list-none flex justify-between gap-4 text-sm font-semibold text-[#101114]">
+                {f.q}<span className="text-gray-400 group-open:rotate-45 transition">+</span>
+              </summary>
+              <p className="mt-2 text-sm text-gray-600">{f.a}</p>
+            </details>
+          ))}
+        </div>
+      </section>
     </div>
   );
 }
