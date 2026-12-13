@@ -73,7 +73,7 @@ export default async function ProductDetailPage({ params }: { params: Promise<{ 
   const stockText = product.stockStatus === 'In Stock' ? 'in stock' : product.stockStatus === 'Pre-Order' ? 'available on pre-order (arranged within 1 day)' : 'currently out of stock — ask us for the next arrival';
   const faqs = [
     { q: `What is the price of ${product.name} in Sri Lanka?`, a: `The ${product.name} price in Sri Lanka at RD Computers, Minuwangoda is ${priceText}. Prices are updated on this page.` },
-    { q: `Is ${product.name} available in stock?`, a: `${product.name} is ${stockText} at RD Computers, 21/A Siriwardhana Road, Minuwangoda. Opening hours: 9.30 AM – 6.30 PM.` },
+    { q: `Is ${product.name} available in stock?`, a: `${product.name} is ${stockText} at RD Computers, 21/A Siriwardhana Road, Minuwangoda. Open every day, 9.30 AM – 6.30 PM.` },
     { q: `Where can I buy ${product.name} near Gampaha or Negombo?`, a: `You can buy it at RD Computers in Minuwangoda (Gampaha District), or order online on rdcomputers.lk and via WhatsApp with island-wide delivery.` },
     { q: `Can I buy ${product.name} on installments?`, a: `Yes. RD Computers accepts cash, bank transfer, card and KOKO (pay in 3 installments).` },
     ...(product.keySpecs.length ? [{ q: `What are the main specs of ${product.name}?`, a: `${product.keySpecs.join(', ')}.` }] : []),

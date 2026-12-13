@@ -89,7 +89,7 @@ const ORG_JSON_LD = {
       address: { '@type': 'PostalAddress', streetAddress: '21/A, Siriwardhana Road', addressLocality: 'Minuwangoda', addressRegion: 'Western Province', postalCode: '11550', addressCountry: 'LK' },
       areaServed: [{ '@type': 'City', name: 'Minuwangoda' }, { '@type': 'AdministrativeArea', name: 'Gampaha District' }, { '@type': 'Country', name: 'Sri Lanka' }],
       hasMap: BUSINESS_INFO.mapsUrl,
-      openingHoursSpecification: [{ '@type': 'OpeningHoursSpecification', opens: '09:30', closes: '18:30' }],
+      openingHoursSpecification: [{ '@type': 'OpeningHoursSpecification', dayOfWeek: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'], opens: '09:30', closes: '18:30' }],
       paymentAccepted: 'Cash, Credit Card, Bank Transfer, KOKO',
       currenciesAccepted: 'LKR',
       sameAs: [BUSINESS_INFO.facebook, BUSINESS_INFO.instagram, BUSINESS_INFO.tiktok],
