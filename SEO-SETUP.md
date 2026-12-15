@@ -8,10 +8,10 @@
 - No ratings, reviews, GTINs, shipping or return details are output. Add them only when they are real and visible on the site.
 
 ## URLs
-- Sitemap: https://rdcomputers.lk/sitemap.xml
-- Robots: https://rdcomputers.lk/robots.txt
-- Merchant feed: https://rdcomputers.lk/feed.xml
-- Canonical host is `https://rdcomputers.lk`. `www.rdcomputers.lk` now redirects there with a 301.
+- Sitemap: https://www.rdcomputers.lk/sitemap.xml
+- Robots: https://www.rdcomputers.lk/robots.txt
+- Merchant feed: https://www.rdcomputers.lk/feed.xml
+- Canonical host is `https://www.rdcomputers.lk` (Vercel redirects the apex `rdcomputers.lk` to www with a 308).
 
 ## Keep the data good (most important)
 - Set **stock status** for every product in Admin. "Ask for Availability" is sent to Google as LimitedAvailability and is **left out of the Merchant feed**.
@@ -32,7 +32,7 @@
 2. Verify and claim `rdcomputers.lk` (it can use the Search Console link).
 3. Add business info, a contact phone and the return policy (only the shop's real policy).
 4. Set up shipping in Merchant Center itself (real rates only).
-5. Products → Add products → **Scheduled fetch** → `https://rdcomputers.lk/feed.xml`, daily.
+5. Products → Add products → **Scheduled fetch** → `https://www.rdcomputers.lk/feed.xml`, daily.
 6. Do not turn on paid Shopping ads unless the owner approves.
 
 ## Rollback

@@ -1,5 +1,5 @@
 /** Canonical production domain — every canonical URL, sitemap entry and schema id uses this. */
-export const SITE_URL = 'https://rdcomputers.lk';
+export const SITE_URL = 'https://www.rdcomputers.lk';
 
 /** Target search phrases (Sri Lanka, Minuwangoda / Gampaha local + product long-tail). */
 export const SEO_KEYWORDS = [
