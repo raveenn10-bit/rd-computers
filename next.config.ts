@@ -33,7 +33,9 @@ const nextConfig: NextConfig = {
     '/q/[data]/opengraph-image': ['./public/images/rd-logo-quote.png'],
   },
   async redirects() {
-    return [...mergedPageRedirects, ...legacyRedirects];
+    // One canonical host: www → apex (all canonicals, schema and the sitemap use https://rdcomputers.lk).
+    const wwwToApex = { source: '/:path*', has: [{ type: 'host' as const, value: 'www.rdcomputers.lk' }], destination: 'https://rdcomputers.lk/:path*', permanent: true };
+    return [wwwToApex, ...mergedPageRedirects, ...legacyRedirects];
   },
 };
 

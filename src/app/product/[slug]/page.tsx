@@ -4,12 +4,13 @@ import type { Metadata } from 'next';
 import { SITE_URL } from '@/lib/seo';
 import { notFound } from 'next/navigation';
 import { PaymentPriceTable } from '@/components/PaymentPriceTable';
-import { PRODUCTS, BUSINESS_INFO, formatLkr, buildWhatsAppOrderUrl, priceLabel, STOCK_META, getCategoryPath } from '@/data/catalog';
+import { PRODUCTS, formatLkr, buildWhatsAppOrderUrl, priceLabel, getCategoryPath } from '@/data/catalog';
 import { StockBadge } from '@/components/StockBadge';
 import { ProductDetailActions } from '@/components/ProductDetailActions';
 import { PaymentBadgesInline } from '@/components/PaymentLogos';
 import { BrandLogo } from '@/components/BrandLogo';
 import { getLiveProducts } from '@/lib/live-products';
+import { productJsonLd, productTitle, productDescription, productImages, productUrl } from '@/lib/product-seo';
 
 export function generateStaticParams() {
   return PRODUCTS.map((p) => ({ slug: p.slug }));
@@ -18,14 +19,17 @@ export function generateStaticParams() {
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
   const { slug } = await params;
   const product = (await getLiveProducts()).find((p) => p.slug === slug);
-  if (!product) return {};
-  const price = product.priceLkr ? ` Rs. ${product.priceLkr.toLocaleString('en-LK')}.` : '';
-  const description = `${product.name} price in Sri Lanka at RD Computers Minuwangoda.${price} ${product.highlights.slice(0, 3).join(', ')}`.replace(/\s+/g, ' ').slice(0, 158);
+  if (!product) return { robots: { index: false } };
+  const title = productTitle(product);
+  const description = productDescription(product);
+  const images = productImages(product).slice(0, 1).map((url) => ({ url, alt: product.name }));
   return {
-    title: `${product.name} Price in Sri Lanka`,
+    title,
     description,
     alternates: { canonical: `/product/${product.slug}` },
-    openGraph: { title: product.name, description, images: [{ url: product.image }], type: 'website' },
+    openGraph: { title: `${title} | RD Computers`, description, url: productUrl(product), images, type: 'website', siteName: 'RD Computers', locale: 'en_LK' },
+    twitter: { card: 'summary_large_image', title: `${title} | RD Computers`, description, images: images.map((i) => i.url) },
+    robots: { index: true, follow: true, 'max-image-preview': 'large' },
   };
 }
 
@@ -34,29 +38,7 @@ export default async function ProductDetailPage({ params }: { params: Promise<{ 
   const product = (await getLiveProducts()).find((p) => p.slug === slug);
   if (!product) notFound();
 
-  const jsonLd = {
-    '@context': 'https://schema.org',
-    '@type': 'Product',
-    name: product.name,
-    ...(product.brand ? { brand: { '@type': 'Brand', name: product.brand } } : {}),
-    description: product.highlights.join('. '),
-    image: product.gallery,
-    url: `${SITE_URL}/product/${product.slug}`,
-    sku: product.slug,
-    category: product.category,
-    ...(product.priceLkr !== null && {
-      offers: {
-        '@type': 'Offer',
-        priceCurrency: 'LKR',
-        price: product.priceLkr,
-        priceValidUntil: `${new Date().getFullYear() + 1}-12-31`,
-        availability: STOCK_META[product.stockStatus].schema,
-        itemCondition: product.condition === 'Used' ? 'https://schema.org/UsedCondition' : 'https://schema.org/NewCondition',
-        url: `${SITE_URL}/product/${product.slug}`,
-        seller: { '@id': `${SITE_URL}/#store` },
-      },
-    }),
-  };
+  const jsonLd = productJsonLd(product);
 
   const breadcrumbLd = {
     '@context': 'https://schema.org',
