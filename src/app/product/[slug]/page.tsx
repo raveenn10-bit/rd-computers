@@ -166,3 +166,11 @@ export default async function ProductDetailPage({ params }: { params: Promise<{ 
     </div>
   );
 }
+
+/** Google limits sku to 50 chars: keep short ids as-is, shorten long ones with a stable hash suffix. */
+function shortSku(id: string): string {
+  if (id.length <= 50) return id;
+  let h = 5381;
+  for (let i = 0; i < id.length; i++) h = ((h << 5) + h + id.charCodeAt(i)) >>> 0;
+  return `${id.slice(0, 40)}-${h.toString(36)}`.slice(0, 50);
+}
