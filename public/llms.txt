@@ -11,12 +11,12 @@
 - Prices are in Sri Lankan Rupees (LKR) and are listed on each product page.
 
 ## Main pages
-- [Shop all products](https://rdcomputers.lk/shop)
-- [Special offers](https://rdcomputers.lk/shop?tab=offers)
-- [Laptops](https://rdcomputers.lk/category/laptops)
-- [Printers](https://rdcomputers.lk/category/printers)
-- [Repair & CCTV services](https://rdcomputers.lk/services)
-- [Get a quotation (PDF, valid 90 days)](https://rdcomputers.lk/services?tab=quotation)
-- [Warranty information](https://rdcomputers.lk/about?tab=warranty)
-- [Contact & directions](https://rdcomputers.lk/contact)
-- [Sitemap](https://rdcomputers.lk/sitemap.xml)
+- [Shop all products](https://www.rdcomputers.lk/shop)
+- [Special offers](https://www.rdcomputers.lk/shop?tab=offers)
+- [Laptops](https://www.rdcomputers.lk/category/laptops)
+- [Printers](https://www.rdcomputers.lk/category/printers)
+- [Repair & CCTV services](https://www.rdcomputers.lk/services)
+- [Get a quotation (PDF, valid 90 days)](https://www.rdcomputers.lk/services?tab=quotation)
+- [Warranty information](https://www.rdcomputers.lk/about?tab=warranty)
+- [Contact & directions](https://www.rdcomputers.lk/contact)
+- [Sitemap](https://www.rdcomputers.lk/sitemap.xml)
